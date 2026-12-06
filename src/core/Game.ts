@@ -163,6 +163,13 @@ export abstract class Game {
     if (p.auditing || !this.coach.visible) return;
     const s = this.coachSpec(f);
     if (!s) return;
+    // Land on the exact centre of the nearest drawn disc or ring. A slider start is already exact.
+    const hit = s.kind === "dragH" && findTrack(this, f.top, f.bottom) ? null : p.nearestShape(s.x, s.y, 110);
+    if (hit) {
+      s.x = hit.x;
+      s.y = hit.y;
+      s.r = hit.r;
+    }
     this.coach.draw(p, c, s, { x0: 0, x1: this.w, y0: f.top - 10, y1: f.bottom + 10 });
   }
 

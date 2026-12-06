@@ -17,6 +17,8 @@ export interface CoachSpec {
   /** Half the length of a drag, in css px. */
   span: number;
   label: string;
+  /** Radius of the shape the ghost sits on, so the label can stay clear of it. */
+  r?: number;
 }
 
 const DELAY = 1.3;
@@ -97,8 +99,11 @@ export class Coach {
     p.disc(fx, fy, 2.5, c.ink, 0.9 * a);
     const font = Type.body(12, 400);
     const tw = p.measure(s.label, font);
-    const lx = clamp(s.kind === "dragV" ? s.x + 34 + tw / 2 : s.x, bounds.x0 + tw / 2 + 10, bounds.x1 - tw / 2 - 10);
-    const ly = clamp(s.kind === "dragV" ? s.y : s.y + 38, bounds.y0 + 10, bounds.y1 - 10);
+    const lx = clamp(s.x, bounds.x0 + tw / 2 + 10, bounds.x1 - tw / 2 - 10);
+    const below = s.kind === "dragV" ? s.span + 30 : Math.max(38, (s.r ?? 0) + 24);
+    let ly = s.y + below;
+    if (ly > bounds.y1 - 10) ly = s.y - below;
+    ly = clamp(ly, bounds.y0 + 10, bounds.y1 - 10);
     p.rect(lx - tw / 2 - 8, ly - 11, tw + 16, 22, c.ground, 0.82 * a);
     p.text(s.label, lx, ly, { font, color: c.ink, align: "center", base: "middle", alpha: a });
   }
