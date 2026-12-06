@@ -31,6 +31,19 @@ export class ZermeloSpragueGrundyGame extends Lesson<number[]> {
     return [`Piles of ${FEEL_ROUNDS[r]!.piles.join(", ")}. Last token wins.`, "They play perfectly. Pick your move."];
   }
 
+  /** Show the piles themselves, so the choice below is a move on something you can see. */
+  protected override feelExtra(p: Painter, c: Colors, f: Frame, r: number, _shown: number, cy: number, R: number): void {
+    const piles = FEEL_ROUNDS[Math.min(r, this.rounds - 1)]!.piles;
+    const rad = clamp((f.w - 130) / (2 * Math.max(...piles) * 1.35), 5, 9);
+    const gap = rad * 2.7;
+    const y0 = Math.min(f.bottom - piles.length * 28 + 8, cy + R + 56);
+    piles.forEach((n, i) => {
+      const y = y0 + i * 28;
+      p.text(NAMES[i]!, f.x + 4, y, { font: Type.body(12, 400), color: c.fog, base: "middle", alpha: 0.9 });
+      for (let j = 0; j < n; j++) p.disc(f.x + 66 + j * gap, y, rad, c.ink, 0.92);
+    });
+  }
+
   protected feelPlay(r: number, i: 0 | 1): FeelOutcome {
     const x = FEEL_ROUNDS[r]!;
     const m = i === 0 ? x.a : x.b;

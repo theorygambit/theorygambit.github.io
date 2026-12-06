@@ -60,6 +60,10 @@ export class Painter {
     return 1 / this.surface.dpr;
   }
 
+  get auditing(): boolean {
+    return this.log !== null;
+  }
+
   /** Layout auditing records every text box and shape so overlaps can be found automatically. See docs/LAYOUT.md. */
   auditOn(on: boolean): void {
     this.log = on ? [] : null;

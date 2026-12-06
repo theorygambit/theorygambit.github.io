@@ -7,6 +7,9 @@ import type { Rng } from "./Rng";
 import { Damped } from "./Damped";
 import { Feedback } from "./Feedback";
 import { inside, type Box } from "./Geometry";
+import { Coach, findTrack, type CoachSpec } from "./Coach";
+import { HINTS } from "./hints";
+import { clamp } from "./math";
 
 /** The three beats every game teaches through. See docs/FOUNDATION.md. */
 export type Beat = "feel" | "see" | "prove";
@@ -70,6 +73,7 @@ export abstract class Game {
   private readonly beatPos = new Damped(0, 0.35);
   private pressed: CanvasButton | null = null;
   private lastActionH = -1;
+  private readonly coach = new Coach();
   /** Index of the tap zone currently held down, for press highlights. */
   protected armedZone: number | null = null;
 
@@ -131,6 +135,37 @@ export abstract class Game {
     return { x: f.x + i * (bw + 10), y: f.actionY, w: bw, h: f.actionH };
   }
 
+
+  /**
+   * The gesture the figure wants on this beat, for the first-touch coach. The default reads the table in
+   * core/hints.ts and, for a drag, finds the game's live slider so the ghost starts on its knob.
+   * A game may override this when its figure moves. Return null for no coach.
+   */
+  protected coachSpec(f: Frame): CoachSpec | null {
+    if (this.beat === "done") return null;
+    const row = HINTS[this.slug];
+    const h = row?.[this.beat === "feel" ? "f" : this.beat === "see" ? "s" : "p"];
+    if (!h) return null;
+    const [k, fx, fy] = h;
+    if (k === "t") return { kind: "tap", x: f.x + fx * f.w, y: f.top + fy * f.h, span: 0, label: "Tap" };
+    if (k === "h") {
+      const t = findTrack(this, f.top, f.bottom);
+      if (t) {
+        const span = Math.min((t.x1 - t.x0) * 0.3, 90);
+        return { kind: "dragH", x: clamp(t.knob, t.x0 + span, t.x1 - span), y: t.y, span, label: "Drag left or right" };
+      }
+      return { kind: "dragH", x: f.x + fx * f.w, y: f.top + fy * f.h, span: Math.min(f.w * 0.22, 80), label: "Drag left or right" };
+    }
+    return { kind: "dragV", x: f.x + fx * f.w, y: f.top + fy * f.h, span: Math.min(f.h * 0.16, 60), label: "Drag up or down" };
+  }
+
+  private drawCoach(p: Painter, c: Colors, f: Frame): void {
+    if (p.auditing || !this.coach.visible) return;
+    const s = this.coachSpec(f);
+    if (!s) return;
+    this.coach.draw(p, c, s, { x0: 0, x1: this.w, y0: f.top - 10, y1: f.bottom + 10 });
+  }
+
   /** Draws the progress ticks in the tick row. */
   protected ticks(p: Painter, c: Colors, count: number, done: number, active: number): void {
     const f = this.frame;
@@ -167,6 +202,7 @@ export abstract class Game {
 
   protected setBeat(beat: Beat | "done"): void {
     this.beat = beat;
+    this.coach.reset();
     this.beatPos.set(beat === "done" ? 3 : BEATS.indexOf(beat));
     if (this.w > 0) this.layout();
     this.env.bus.emit("beat", beat);
@@ -207,6 +243,7 @@ export abstract class Game {
     this.prompt.step(dt);
     this.note.step(dt);
     for (const b of this.buttons) b.step(dt);
+    this.coach.step(dt, this.beat !== "done" && this.w > 0);
     this.tick(dt);
   }
 
@@ -216,6 +253,7 @@ export abstract class Game {
     this.prompt.draw(p, c, f.x, f.promptY, f.w);
     this.note.draw(p, c, this.cx, f.noteY, f.w, "center");
     this.render(p, c, f);
+    this.drawCoach(p, c, f);
     for (const b of this.buttons) b.draw(p, c);
   }
 
@@ -225,6 +263,7 @@ export abstract class Game {
   }
 
   pointerDown(x: number, y: number): void {
+    this.coach.touch();
     for (let i = this.buttons.length - 1; i >= 0; i--) {
       const b = this.buttons[i]!;
       if (b.hit(x, y)) {
