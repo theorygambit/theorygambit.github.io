@@ -41,7 +41,7 @@ The hero is one scene, `src/ui/heroScene.ts`: a small physics simulation drawn i
 - **Physics.** Critically damped springs everywhere, nothing bounces. The gap is a real collision margin (signed distance to the triangle). The thread pushes back on the triangle, so it shivers when brushed. Ripples travel at a fixed speed and leave nodes of light where they cross a ring.
 - **Seduction rules.** Proximity without contact. Slow push and pull with long dwells. Lag and follow-through. Breath (0.2 Hz) always; a heartbeat while held. An opening that turns toward you. Never fast, never loud.
 - **Touch.** Press: ripple, small start, the thread leaves the triangle to circle your fingertip a few pixels off, the triangle turns a vertex toward you, ring gaps open toward you. Hold: arousal rises, everything draws closer, the heartbeat starts. Release: it unwinds slowly. Mouse hover is the lighter version. Vertical swipes still scroll. Reduced motion shows the finished still frame.
-- **Mark.** App icon and favicon are the same idea frozen: triangle, opened rings, one thread stopping a hair short of a vertex. Regenerate with `node tools/make-icons.mjs`.
+- **Mark.** A triangle inside a thin ring with two four point stars at its poles, bone metal on Void. The master is `brand/logo.png`. Favicon, app icons and touch icons are generated from it, always centred on the mark's bounding box. Regenerate with `node tools/make-icons.mjs`.
 
 ## Sound and touch
 
