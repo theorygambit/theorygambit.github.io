@@ -39,6 +39,8 @@ export class Painter {
   private backdropKey = "";
   private readonly surface: Surface;
   private log: AuditItem[] | null = null;
+  /** Centres of the discs and rings drawn this frame, so the coach can land exactly on a shape. */
+  readonly shapes: { x: number; y: number; r: number }[] = [];
 
   constructor(surface: Surface) {
     this.surface = surface;
@@ -58,6 +60,20 @@ export class Painter {
   /** One device pixel in css units. */
   get hair(): number {
     return 1 / this.surface.dpr;
+  }
+
+  /** The drawn disc or ring whose centre is nearest to (x, y) within `within` px, or null. */
+  nearestShape(x: number, y: number, within: number): { x: number; y: number; r: number } | null {
+    let best: { x: number; y: number; r: number } | null = null;
+    let bd = within;
+    for (const s of this.shapes) {
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d < bd) {
+        bd = d;
+        best = s;
+      }
+    }
+    return best;
   }
 
   get auditing(): boolean {
@@ -122,6 +138,7 @@ export class Painter {
   /** Ground, one soft light from above and a coarse grain, cached and blitted 1:1. */
   clear(c: Colors): void {
     if (this.log) this.log.length = 0;
+    this.shapes.length = 0;
     const { canvas, dpr } = this.surface;
     const key = `${canvas.width}x${canvas.height}@${dpr}|${c.ground}|${c.glow}|${c.ink}`;
     if (!this.backdrop || this.backdropKey !== key) {
@@ -215,6 +232,7 @@ export class Painter {
   disc(x: number, y: number, r: number, color: string, alpha = 1): void {
     if (r <= 0) return;
     if (r >= 1.5) this.note({ k: "c", cx: x, cy: y, r, ring: false }, alpha);
+    if (r >= 5 && alpha > 0.4) this.shapes.push({ x, y, r });
     const c = this.ctx;
     c.globalAlpha = alpha;
     c.fillStyle = color;
@@ -227,6 +245,7 @@ export class Painter {
   ring(x: number, y: number, r: number, color: string, lw = 1, alpha = 1): void {
     if (r <= 0) return;
     if (r >= 1.5) this.note({ k: "c", cx: x, cy: y, r, ring: true }, alpha);
+    if (r >= 5 && alpha > 0.4) this.shapes.push({ x, y, r });
     const c = this.ctx;
     c.globalAlpha = alpha;
     c.strokeStyle = color;
