@@ -352,7 +352,10 @@ export abstract class Lesson<Q> extends Game {
     const xl = this.lastOutcome?.they === undefined ? this.cx : this.cx - 2 * R;
     const xr = this.cx + 2 * R;
     const sv = this.show.value;
-    if (open) p.dashedRing(this.cx, cy, R * 0.7, c.ink, 0.4);
+    if (open) {
+      p.dashedRing(this.cx, cy, R * 0.7, c.ink, 0.4);
+      p.text("Your result lands here", this.cx, cy + R * 0.7 + 18, { font: Type.body(12, 400), color: c.fog, align: "center", alpha: 0.8 });
+    }
     else if (sv > 0.01) {
       p.disc(xl, cy, rad(this.mine.value), c.ink, 0.95 * sv);
       p.dashedRing(xl, cy, rad(this.alt.value), c.ink, 0.8 * sv);
