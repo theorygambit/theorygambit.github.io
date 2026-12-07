@@ -31,7 +31,8 @@ export class MatrixView {
   }
   /** Largest payoff disc radius. Area, not radius, carries the value. */
   get maxR(): number {
-    return this.cell * 0.36;
+    // Leave room for the payoff number in the corner of a small cell.
+    return Math.min(this.cell * 0.36, this.cell * 0.5 - 15);
   }
 
   radius(value: number, max = 9): number {
