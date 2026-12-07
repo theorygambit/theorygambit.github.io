@@ -41,6 +41,8 @@ export class Painter {
   private log: AuditItem[] | null = null;
   /** Centres of the discs and rings drawn this frame, so the coach can land exactly on a shape. */
   readonly shapes: { x: number; y: number; r: number }[] = [];
+  /** Text boxes drawn this frame, so the coach can put its label where it covers nothing. */
+  readonly texts: { x0: number; y0: number; x1: number; y1: number }[] = [];
 
   constructor(surface: Surface) {
     this.surface = surface;
@@ -139,6 +141,7 @@ export class Painter {
   clear(c: Colors): void {
     if (this.log) this.log.length = 0;
     this.shapes.length = 0;
+    this.texts.length = 0;
     const { canvas, dpr } = this.surface;
     const key = `${canvas.width}x${canvas.height}@${dpr}|${c.ground}|${c.glow}|${c.ink}`;
     if (!this.backdrop || this.backdropKey !== key) {
@@ -190,6 +193,13 @@ export class Painter {
     const sy = this.snap(y);
     c.fillText(s, sx, sy);
     c.globalAlpha = 1;
+    if (s.trim() && (o.alpha ?? 1) > 0.3) {
+      const size = parseFloat(/(\d+(?:\.\d+)?)px/.exec(o.font)?.[1] ?? "14");
+      const w = c.measureText(s).width;
+      const x0 = o.align === "center" ? sx - w / 2 : o.align === "right" ? sx - w : sx;
+      const mid = o.base === "middle";
+      this.texts.push({ x0, x1: x0 + w, y0: mid ? sy - size * 0.5 : sy - size * 0.8, y1: mid ? sy + size * 0.5 : sy + size * 0.25 });
+    }
     if (this.log && s.trim()) {
       const size = parseFloat(/(\d+(?:\.\d+)?)px/.exec(o.font)?.[1] ?? "14");
       const w = c.measureText(s).width;

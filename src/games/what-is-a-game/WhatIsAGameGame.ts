@@ -1,3 +1,4 @@
+import type { CoachSpec } from "../../core/Coach";
 import { CanvasButton } from "../../core/CanvasButton";
 import { Damped } from "../../core/Damped";
 import { Game, type Beat, type Frame } from "../../core/Game";
@@ -226,6 +227,16 @@ export class WhatIsAGameGame extends Game {
       if (snap) this.arrows[c]!.snap(v);
       else this.arrows[c]!.set(v);
     }
+  }
+
+  /** The coach points at the disc that is actually draggable in this puzzle, not at a fixed spot. */
+  protected override coachSpec(f: Frame): CoachSpec | null {
+    const z = this.puzzles[this.pi];
+    if (this.beat !== "prove" || this.next.visible || !z) return super.coachSpec(f);
+    const [r, c] = z.cell;
+    const b = this.mv.rect(r, c);
+    const rad = this.mv.radius(this.table.payoff(r, c), 9);
+    return { kind: "dragV", x: b.x + b.w / 2, y: b.y + b.h / 2, span: Math.min(b.h * 0.3, 52), label: "Drag up or down", r: rad, exact: true };
   }
 
   protected override onDown(x: number, y: number): void {
