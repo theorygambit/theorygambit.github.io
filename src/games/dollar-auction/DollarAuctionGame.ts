@@ -307,7 +307,7 @@ export class DollarAuctionGame extends Game {
     p.ring(xr, cy, this.rad(this.rivV.value, Rp, prize), c.ink, 1.5, a);
     if (this.stage === "over") p.dashedRing(xl, cy, this.rad(FEEL_AUCTION.step, Rp, prize), c.ground, 0.9);
     p.text(`you ${Math.round(this.youV.value)}`, xl, ly, { font: Type.body(13, 400), color: c.ink, align: "center", alpha: a });
-    p.text(this.stage === "over" ? `takes ${Math.round(tk)}` : `prize ${prize}`, xc, ly, { font: Type.body(13, 400), color: c.fog, align: "center", alpha: a });
+    p.text(this.stage === "over" ? `takes ${Math.round(tk)}` : `prize ${prize}`, xc, f.w < 360 ? ly + 16 : ly, { font: Type.body(13, 400), color: c.fog, align: "center", alpha: a });
     p.text(`they ${Math.round(this.rivV.value)}`, xr, ly, { font: Type.body(13, 400), color: c.ink, align: "center", alpha: a });
 
     const open = this.stage === "choose";

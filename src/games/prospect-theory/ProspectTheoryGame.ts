@@ -266,7 +266,7 @@ export class ProspectTheoryGame extends Game {
   }
 
   private shapes(p: Painter, c: Colors, f: Frame, gain: number, loss: number, a: number, scale = 150): { cy: number; R: number; off: number } {
-    const R = clamp((f.h - 90) / 2, 18, 44);
+    const R = clamp((f.h - 120) / 2, 16, 44);
     const cy = f.top + R + 8;
     const off = Math.min(86, f.w / 2 - R - 10);
     p.disc(this.cx + off, cy, R * Math.sqrt(gain / scale), c.ink, 0.92 * a);

@@ -354,7 +354,7 @@ export abstract class Lesson<Q> extends Game {
     const sv = this.show.value;
     if (open) {
       p.dashedRing(this.cx, cy, R * 0.7, c.ink, 0.4);
-      p.text("Your result lands here", this.cx, cy + R * 0.7 + 18, { font: Type.body(12, 400), color: c.fog, align: "center", alpha: 0.8 });
+      if (!this.compact) p.text("Your result lands here", this.cx, cy + R * 0.7 + 18, { font: Type.body(12, 400), color: c.fog, align: "center", alpha: 0.8 });
     }
     else if (sv > 0.01) {
       p.disc(xl, cy, rad(this.mine.value), c.ink, 0.95 * sv);

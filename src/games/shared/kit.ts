@@ -78,8 +78,12 @@ export function drawChoice(p: Painter, c: Colors, z: Box, o: ChoiceOpts): void {
   if (o.dashed) p.dashedRing(gx, gy, r, c.ink, 0.9 * a);
   else if (o.ring) p.ring(gx, gy, r, c.ink, 1.5, a);
   else p.disc(gx, gy, r, c.ink, 0.92 * a);
-  p.text(o.label, gx, z.y + z.h * (o.sub ? 0.64 : 0.7), { font: Type.body(15, 400), color: c.ink, align: "center", alpha: a });
-  p.text(o.sub, gx, z.y + z.h - 9, { font: Type.body(11, 400), color: c.fog, align: "center", alpha: a });
+  let size = 15;
+  while (size > 11 && p.measure(o.label, Type.body(size, 400)) > z.w - 14) size--;
+  p.text(o.label, gx, z.y + z.h * (o.sub ? 0.64 : 0.7), { font: Type.body(size, 400), color: c.ink, align: "center", alpha: a });
+  let sub = 11;
+  while (sub > 9 && p.measure(o.sub, Type.body(sub, 400)) > z.w - 12) sub--;
+  p.text(o.sub, gx, z.y + z.h - 9, { font: Type.body(sub, 400), color: c.fog, align: "center", alpha: a });
 }
 
 /**
