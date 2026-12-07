@@ -73,6 +73,8 @@ export abstract class Game {
   private readonly beatPos = new Damped(0, 0.35);
   private pressed: CanvasButton | null = null;
   private lastActionH = -1;
+  /** The tallest action row this beat has used. The figure is laid out above it so it never stretches between stages. */
+  private reserveH = 0;
   private readonly coach = new Coach();
   /** Index of the tap zone currently held down, for press highlights. */
   protected armedZone: number | null = null;
@@ -115,10 +117,13 @@ export abstract class Game {
     const lineH = compact ? 24 : 30;
     const top = promptY + lineH + 8 + (compact ? 16 : 26);
     const actionH = this.actionH;
+    if (actionH > this.reserveH) this.reserveH = actionH;
     const actionY = this.h - 30 - actionH;
     const noteLine = compact ? 19 : 21;
     const noteY = actionY - 14 - noteLine;
-    const bottom = noteY - (compact ? 22 : 28);
+    // The figure sits above the tallest action row of this beat, so a stage change that swaps choice boxes
+    // for a Next button moves the buttons and the note, not the figure.
+    const bottom = this.h - 30 - this.reserveH - 14 - noteLine - (compact ? 22 : 28);
     return { compact, x: this.colX, w: this.colW, promptY, top, bottom, h: Math.max(0, bottom - top), noteY, actionY, actionH, tickY: this.h - 16 };
   }
 
@@ -211,6 +216,7 @@ export abstract class Game {
 
   protected setBeat(beat: Beat | "done"): void {
     this.beat = beat;
+    this.reserveH = 0;
     this.coach.reset();
     this.beatPos.set(beat === "done" ? 3 : BEATS.indexOf(beat));
     if (this.w > 0) this.layout();
@@ -234,6 +240,7 @@ export abstract class Game {
   resize(w: number, h: number): void {
     this.w = w;
     this.h = h;
+    this.reserveH = 0;
     const c = this.compact;
     this.prompt.setSize(Type.display(c ? 21 : 25), c ? 24 : 30);
     this.note.setSize(Type.body(c ? 13 : 14, 300), c ? 19 : 21);
