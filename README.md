@@ -17,7 +17,7 @@
 Theory Gambit is a mobile first game for every game theory in [The Gambit](https://hassanireza.github.io/gambit), a field guide to strategy. Each game teaches its theory in three beats: you **feel** it, you **see** it, then you **prove** you understood it on a case you have not met. Black and white, dark and light, installable on the iPhone home screen.
 
 **Play:** [theorygambit.github.io](https://theorygambit.github.io/)
-**Field guide:** [The Gambit](https://hassanireza.github.io/gambit), 116 entries in ten chapters. Entry numbers there match the order of the game.
+**Field guide:** [The Gambit](https://hassanireza.github.io/gambit), 116 topic entries in ten chapters. The app plays all 116 of them plus two synthesis capstones, so it has **118 games** in all.
 
 ---
 
@@ -41,7 +41,7 @@ One game is about 60 to 90 seconds. Prompts are one or two short sentences. Ther
 
 ## Where it stands
 
-The app has one slot for each of the 116 topics in The Gambit, plus two synthesis capstones that mix several theories. Slots are ordered easy to hard: Foundations, Core, Advanced, the hypergame finale, then the capstones.
+The app has 118 games: one for each of the 116 topics in The Gambit, plus two synthesis capstones that mix several theories. Slots are ordered easy to hard: Foundations, Core, Advanced, the hypergame finale, then the capstones.
 
 <div align="center">
   <img src="docs/diagrams/curriculum.svg" alt="The curriculum as 118 dots in four rows: Foundations, Core, Advanced and Synthesis, with all 118 games live" width="100%" />
