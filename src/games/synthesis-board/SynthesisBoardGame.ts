@@ -37,7 +37,7 @@ export class SynthesisBoardGame extends Lesson<Case> {
 
   protected override layoutExtra(): void {
     const f = this.frame;
-    const h = clamp((f.h - 24) / IDEAS.length, 38, 56);
+    const h = clamp((f.h - 24) / IDEAS.length, 28, 56);
     this.cell = IDEAS.map((_, i) => ({ x: f.x + 12, y: f.top + 8 + i * (h + 4), w: f.w - 24, h }));
   }
 
