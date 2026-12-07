@@ -78,6 +78,9 @@ summary:focus-visible {
 
 .sr {
   position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
   width: 1px;
   height: 1px;
   overflow: hidden;
