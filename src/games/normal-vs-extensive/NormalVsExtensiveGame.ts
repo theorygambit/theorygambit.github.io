@@ -288,7 +288,7 @@ export class NormalVsExtensiveGame extends Game {
     }
     if (this.stage !== "set") return;
     for (let i = 0; i < 2; i++) {
-      drawChoice(p, c, this.cells(2, i), { label: this.tree.first[i]!, sub: "your move", r: 8, armed: this.armedZone === i });
+      drawChoice(p, c, this.cells(2, i), { label: this.tree.first[i]!, sub: "", r: 8, armed: this.armedZone === i });
     }
   }
 

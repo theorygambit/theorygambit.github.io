@@ -73,11 +73,12 @@ export function drawChoice(p: Painter, c: Colors, z: Box, o: ChoiceOpts): void {
   p.frame(z.x, z.y, z.w, z.h, c.ink, 0.35 * a);
   p.rect(z.x, z.y, z.w, z.h, c.ink, o.armed ? 0.08 : 0);
   const gx = z.x + z.w / 2;
-  const r = Math.min(o.r, z.h * 0.2);
-  if (o.dashed) p.dashedRing(gx, z.y + z.h * 0.3, r, c.ink, 0.9 * a);
-  else if (o.ring) p.ring(gx, z.y + z.h * 0.3, r, c.ink, 1.5, a);
-  else p.disc(gx, z.y + z.h * 0.3, r, c.ink, 0.92 * a);
-  p.text(o.label, gx, z.y + z.h * 0.68, { font: Type.body(15, 400), color: c.ink, align: "center", alpha: a });
+  const r = Math.min(o.r, z.h * 0.17);
+  const gy = z.y + z.h * 0.27;
+  if (o.dashed) p.dashedRing(gx, gy, r, c.ink, 0.9 * a);
+  else if (o.ring) p.ring(gx, gy, r, c.ink, 1.5, a);
+  else p.disc(gx, gy, r, c.ink, 0.92 * a);
+  p.text(o.label, gx, z.y + z.h * (o.sub ? 0.64 : 0.7), { font: Type.body(15, 400), color: c.ink, align: "center", alpha: a });
   p.text(o.sub, gx, z.y + z.h - 9, { font: Type.body(11, 400), color: c.fog, align: "center", alpha: a });
 }
 

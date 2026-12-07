@@ -4,7 +4,7 @@ Read this first, every session. These are the rules the app is built on. If a ne
 
 ## What this is
 
-Theory Gambit is a mobile first game app that sits on top of **The Gambit** (hassanireza.github.io/gambit). The Gambit has 116 game theory topics. This app will have one game for each of them, plus synthesis capstones that mix several theories. It deploys to https://theorygambit.github.io and is highlighted at the top of the Gambit page.
+Theory Gambit is a mobile first game app that sits on top of **The Gambit** (hassanireza.github.io/gambit). The Gambit has 116 game theory topics. This app has one game for each of them, plus two synthesis capstones that mix several theories, so 118 games in all. It deploys to https://theorygambit.github.io and is highlighted at the top of the Gambit page.
 
 ## The five principles
 

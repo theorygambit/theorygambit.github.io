@@ -343,7 +343,7 @@ export class CournotGame extends Game {
     const pl = this.plane(f, max, true);
     this.axes(p, c, pl, max, [0, 30, 60, 90]);
     p.text("you sell", pl.x0 + pl.s, pl.y0 + 42, { font: Type.body(12, 400), color: c.fog, align: "right" });
-    p.text("they sell", pl.x0 - 4, pl.y0 - pl.s - 10, { font: Type.body(12, 400), color: c.fog, align: "left" });
+    p.text("they sell", pl.x0 + 14, pl.y0 - pl.s - 10, { font: Type.body(12, 400), color: c.fog, align: "left" });
     p.line(pl.X(45), pl.Y(0), pl.X(0), pl.Y(90), c.ink, 1.25, 0.9);
     p.line(pl.X(0), pl.Y(45), pl.X(90), pl.Y(0), c.ink, 1.25, 0.9, [4, 4]);
     this.hist.forEach((h, i) => p.disc(pl.X(h.q1), pl.Y(h.q2), 3, c.ink, i === this.hist.length - 1 ? 0.8 : 0.3));
@@ -370,7 +370,7 @@ export class CournotGame extends Game {
     for (let t = 0; t <= max; t += step) ticks.push(t);
     this.axes(p, c, pl, max, ticks);
     p.text("you sell", pl.x0 + pl.s, pl.y0 + 42, { font: Type.body(12, 400), color: c.fog, align: "right" });
-    p.text("they sell", pl.x0 - 4, pl.y0 - pl.s - 10, { font: Type.body(12, 400), color: c.fog, align: "left" });
+    p.text("they sell", pl.x0 + 14, pl.y0 - pl.s - 10, { font: Type.body(12, 400), color: c.fog, align: "left" });
     const [q1, q2] = this.pt;
     const rv = this.reveal.value;
     if (rv > 0.01) {

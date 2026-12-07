@@ -411,7 +411,7 @@ export class UltimatumGame extends Game {
     p.text("accepted", x0, top - 8, { font: Type.body(12, 400), color: c.fog });
     if (showE) {
       curve((x) => crowd.expected(x) / PIE, 2, c.ink, ea);
-      p.text("you earn", X(crowd.best().x) + 22, Y(crowd.best().e / PIE) - 20, { font: Type.body(12, 400), color: c.ink, alpha: ea });
+      p.text("you earn", X(crowd.best().x) + 22, Y(crowd.best().e / PIE) - 28, { font: Type.body(12, 400), color: c.ink, alpha: ea });
     }
 
     if (!prove) {
