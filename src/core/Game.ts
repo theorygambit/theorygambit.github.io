@@ -283,11 +283,21 @@ export abstract class Game {
     }
     const zs = this.zonesActive();
     if (zs) {
+      // Zones can overlap on a small screen (scatter points), so take the one whose centre is nearest.
+      let hit = -1;
+      let best = Infinity;
       for (let i = 0; i < zs.length; i++) {
-        if (inside(zs[i]!, x, y)) {
-          this.armedZone = i;
-          return;
+        const z = zs[i]!;
+        if (!inside(z, x, y)) continue;
+        const d = Math.hypot(x - (z.x + z.w / 2), y - (z.y + z.h / 2));
+        if (d < best) {
+          best = d;
+          hit = i;
         }
+      }
+      if (hit >= 0) {
+        this.armedZone = hit;
+        return;
       }
     }
     this.onDown(x, y);
