@@ -277,14 +277,15 @@ export class NormalVsExtensiveGame extends Game {
   private drawMoves(p: Painter, c: Colors, g: ReturnType<NormalVsExtensiveGame["geom"]>): void {
     const a = this.intro.value;
     const font = Type.body(12, 400);
-    p.text("You", g.root[0] - 14, g.root[1], { font, color: c.ink, align: "right", base: "middle", alpha: a });
+    p.text("You", g.root[0] - 18, g.root[1] - 3, { font, color: c.ink, align: "right", base: "middle", alpha: a });
     for (let i = 0; i < 2; i++) {
       const side = i === 0 ? -1 : 1;
-      const mx = (g.root[0] + g.mid[i]![0]) / 2 + side * 12;
+      const mx = (g.root[0] + g.mid[i]![0]) / 2 + side * 20;
       const my = (g.root[1] + g.mid[i]![1]) / 2;
       const chosen = this.stage !== "set" && this.mine === i;
       p.text(this.tree.first[i]!, mx, my, { font: Type.body(13, 400), color: chosen ? c.ink : c.fog, align: i === 0 ? "right" : "left", base: "middle", alpha: a });
-      p.text("They", g.mid[i]![0] + side * 14, g.mid[i]![1], { font, color: c.fog, align: i === 0 ? "right" : "left", base: "middle", alpha: a * (this.stage === "set" ? 1 : 0.6) });
+      const roomy = Math.abs(g.mid[1]![0] - g.mid[0]![0]) > 200;
+      if (roomy) p.text("They", g.mid[i]![0] + side * 14, g.mid[i]![1], { font, color: c.fog, align: i === 0 ? "right" : "left", base: "middle", alpha: a * (this.stage === "set" ? 1 : 0.6) });
     }
     if (this.stage !== "set") return;
     for (let i = 0; i < 2; i++) {
