@@ -147,7 +147,9 @@ export abstract class Game {
     const h = row?.[this.beat === "feel" ? "f" : this.beat === "see" ? "s" : "p"];
     if (!h) return null;
     const [k, fx, fy] = h;
+    if (k === "T") return { kind: "tap", x: f.x + fx * f.w, y: f.top + fy * f.h, span: 0, label: "Tap", exact: true };
     if (k === "t") return { kind: "tap", x: f.x + fx * f.w, y: f.top + fy * f.h, span: 0, label: "Tap" };
+    if (k === "x") return { kind: "dragH", x: f.x + fx * f.w, y: f.top + fy * f.h, span: Math.min(f.w * 0.2, 70), label: "Drag the disc" };
     if (k === "h") {
       const t = findTrack(this, f.top, f.bottom);
       if (t) {
@@ -164,7 +166,7 @@ export abstract class Game {
     const s = this.coachSpec(f);
     if (!s) return;
     // Land on the exact centre of the nearest drawn disc or ring. A slider start is already exact.
-    const hit = s.kind === "dragH" && findTrack(this, f.top, f.bottom) ? null : p.nearestShape(s.x, s.y, 110);
+    const hit = s.exact || (s.kind === "dragH" && findTrack(this, f.top, f.bottom)) ? null : p.nearestShape(s.x, s.y, 110);
     if (hit) {
       s.x = hit.x;
       s.y = hit.y;

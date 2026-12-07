@@ -19,6 +19,8 @@ export interface CoachSpec {
   label: string;
   /** Radius of the shape the ghost sits on, so the label can stay clear of it. */
   r?: number;
+  /** Place the ghost exactly where given, with no snapping to a nearby shape. */
+  exact?: boolean;
 }
 
 const DELAY = 1.3;
@@ -61,6 +63,7 @@ export class Coach {
   }
 
   draw(p: Painter, c: Colors, s: CoachSpec, bounds: { x0: number; x1: number; y0: number; y1: number }): void {
+    const avoid = [...p.texts];
     const a = this.fade.value;
     if (a < 0.02) return;
     const u = (this.live % CYCLE) / CYCLE;
@@ -94,16 +97,38 @@ export class Coach {
         p.ring(fx, fy, 14 + 26 * ease(r), c.ink, 1.25, 0.6 * (1 - r) * a);
       }
     }
-    p.disc(fx, fy, press ? 10 : 13, c.ink, 0.26 * a);
-    p.ring(fx, fy, press ? 10 : 13, c.ink, 1.5, 0.85 * a);
-    p.disc(fx, fy, 2.5, c.ink, 0.9 * a);
+    // A ground-coloured halo keeps the ghost readable on top of a solid disc as well as on bare ground.
+    const gr = press ? 10 : 13;
+    p.disc(fx, fy, gr, c.ground, 0.6 * a);
+    p.ring(fx, fy, gr + 1.5, c.ground, 3, 0.9 * a);
+    p.disc(fx, fy, gr, c.ink, 0.18 * a);
+    p.ring(fx, fy, gr, c.ink, 1.5, 0.9 * a);
+    p.disc(fx, fy, 2.5, c.ink, 0.95 * a);
     const font = Type.body(12, 400);
     const tw = p.measure(s.label, font);
-    const lx = clamp(s.x, bounds.x0 + tw / 2 + 10, bounds.x1 - tw / 2 - 10);
+    // Try below, above, then to either side; take the first spot where the label covers no text or disc.
     const below = s.kind === "dragV" ? s.span + 30 : Math.max(38, (s.r ?? 0) + 24);
-    let ly = s.y + below;
-    if (ly > bounds.y1 - 10) ly = s.y - below;
-    ly = clamp(ly, bounds.y0 + 10, bounds.y1 - 10);
+    const reach = s.kind === "dragH" ? s.span + tw / 2 + 24 : (s.r ?? 0) + tw / 2 + 28;
+    const cands: [number, number][] = [
+      [s.x, s.y + below],
+      [s.x, s.y - below],
+      [s.x + reach, s.y],
+      [s.x - reach, s.y],
+    ];
+    const boxOf = (cx: number, cy: number) => ({ x0: cx - tw / 2 - 8, x1: cx + tw / 2 + 8, y0: cy - 11, y1: cy + 11 });
+    const inside = (s.r ?? 0) >= 24 && s.kind === "tap";
+    const clash = (b: { x0: number; x1: number; y0: number; y1: number }, ignoreShapes = false): boolean =>
+      b.x0 < bounds.x0 + 4 ||
+      b.x1 > bounds.x1 - 4 ||
+      b.y0 < bounds.y0 ||
+      b.y1 > bounds.y1 ||
+      avoid.some((t) => t.x0 < b.x1 && t.x1 > b.x0 && t.y0 < b.y1 && t.y1 > b.y0) ||
+      (!ignoreShapes && p.shapes.some((q) => q.x + q.r > b.x0 && q.x - q.r < b.x1 && q.y + q.r > b.y0 && q.y - q.r < b.y1));
+    let pick = cands.find(([cx, cy]) => !clash(boxOf(cx, cy)));
+    if (!pick && inside) pick = [s.x, s.y + (s.r ?? 0) * 0.55];
+    if (!pick) pick = [clamp(s.x, bounds.x0 + tw / 2 + 12, bounds.x1 - tw / 2 - 12), clamp(s.y + below, bounds.y0 + 10, bounds.y1 - 10)];
+    const lx = pick[0];
+    const ly = pick[1];
     p.rect(lx - tw / 2 - 8, ly - 11, tw + 16, 22, c.ground, 0.82 * a);
     p.text(s.label, lx, ly, { font, color: c.ink, align: "center", base: "middle", alpha: a });
   }
