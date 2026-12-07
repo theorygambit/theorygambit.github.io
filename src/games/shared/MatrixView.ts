@@ -9,15 +9,17 @@ export type { Box };
 /** Geometry and hairlines of a 2x2 table. Rows belong to you, columns to the other player. */
 export class MatrixView {
   readonly rowLabelW = 84;
-  readonly colLabelH = 66;
+  colLabelH = 66;
   cell = 110;
   x0 = 0;
   y0 = 0;
 
   fit(cx: number, top: number, maxW: number, maxH: number, maxCell = 150): void {
+    // On a short screen, tighten the header and let the cells shrink so the table stays inside its frame.
+    this.colLabelH = maxH < 2 * 56 + 66 ? 52 : 66;
     const byW = (maxW - this.rowLabelW) / 2;
     const byH = (maxH - this.colLabelH) / 2;
-    this.cell = Math.floor(Math.max(56, Math.min(maxCell, byW, byH)));
+    this.cell = Math.floor(Math.max(42, Math.min(maxCell, byW, byH)));
     const total = this.rowLabelW + 2 * this.cell;
     this.x0 = Math.round(cx - total / 2 + this.rowLabelW);
     this.y0 = Math.round(top + this.colLabelH);
