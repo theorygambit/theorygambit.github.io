@@ -234,7 +234,7 @@ export class StagHuntGame extends Game {
 
   private proveGeometry(): { R: number; cy: number; ty: number } {
     const f = this.frame;
-    const R = clamp((f.h - 150) / 2, 22, 38);
+    const R = clamp((f.h - 170) / 2, 16, 38);
     const cy = f.top + R + 2;
     const ty = Math.min(f.bottom - 52, Math.max(cy + R + 108, f.top + (f.h - 52) * 0.62));
     return { R, cy, ty };
