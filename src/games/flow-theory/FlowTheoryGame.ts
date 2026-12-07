@@ -338,7 +338,7 @@ export class FlowTheoryGame extends Game {
         for (const r of this.runs) {
           p.disc(sx, Y(r.c), 5 + 2 * (r.h > 0.65 ? 1 : 0), c.ink, k);
         }
-        p.text(`skill ${fmt(Math.round(this.skill * 10) / 10)}`, sx, y0 + side + 16, { font: Type.mono(10), color: c.ash, align: "center", alpha: k });
+        p.text(`skill ${fmt(Math.round(this.skill * 10) / 10)}`, sx, y0 + side + 26, { font: Type.mono(10), color: c.ash, align: "center", alpha: k });
       }
     } else {
       const s = this.skills[Math.min(this.pi, this.skills.length - 1)]!;
