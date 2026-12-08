@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CHAPTERS } from "../catalog/chapters";
 import { Curriculum } from "../catalog/curriculum";
+import { searchCatalog } from "../catalog/search";
 import type { CatalogItem } from "../catalog/types";
 import { GameRegistry } from "../core/Registry";
 import { prefs, progress } from "../core/Store";
@@ -29,7 +30,7 @@ export function Home() {
   const started = pg.opened.length > 0;
 
   const q = query.trim().toLowerCase();
-  const found = useMemo(() => (q ? all.filter((i) => i.name.toLowerCase().includes(q) || i.idea.toLowerCase().includes(q)) : []), [q, all]);
+  const found = useMemo(() => (q ? searchCatalog(all, q) : []), [q, all]);
 
   return (
     <main className="screen home" ref={scroller}>
