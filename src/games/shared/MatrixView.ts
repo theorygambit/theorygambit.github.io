@@ -64,7 +64,8 @@ export class MatrixView {
   }
 
   rowY(r: number): number {
-    return this.y0 + r * this.cell + this.cell / 2;
+    // Discs sit a little above centre so the payoff number in the corner never touches them.
+    return this.y0 + r * this.cell + this.cell / 2 - 4;
   }
 
   colX(c: number): number {
@@ -81,7 +82,8 @@ export class MatrixView {
   /** A small payoff number in the corner of a cell. */
   number(p: Painter, c: Colors, r: number, col: number, value: number, alpha = 1): void {
     const b = this.rect(r, col);
-    p.text(String(Math.round(value * 10) / 10), b.x + b.w - 7, b.y + b.h - 7, { font: Type.mono(11), color: c.fog, align: "right", alpha });
+    const small = this.cell < 60;
+    p.text(String(Math.round(value * 10) / 10), b.x + b.w - (small ? 5 : 7), b.y + b.h - (small ? 6 : 7), { font: Type.mono(small ? 10 : 11), color: c.fog, align: "right", alpha });
   }
 }
 
