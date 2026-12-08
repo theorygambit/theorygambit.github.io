@@ -179,15 +179,21 @@ summary:focus-visible {
   stroke-width: 1;
 }
 
+/*
+  The hero is a strip, not a poster: text column on the left, one square stage on the right, a hairline HUD
+  above and below (see src/ui/hero/scene.ts for the layout it draws into). It was 372/420px; the content
+  inside never needed more than this, and the game list now starts a screen sooner.
+*/
 .hero {
   position: relative;
   width: 100%;
-  height: 372px;
-  margin-top: 6px;
+  height: 268px;
+  margin-top: 0;
+  margin-bottom: 4px;
 }
 @media (min-width: 560px) {
   .hero {
-    height: 420px;
+    height: 292px;
   }
 }
 .hero canvas {
