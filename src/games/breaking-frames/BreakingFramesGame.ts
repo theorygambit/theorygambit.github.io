@@ -71,7 +71,7 @@ export class BreakingFramesGame extends Game {
   }
 
   protected override get actionH(): number {
-    return this.beat === "see" ? 44 : this.compact ? 80 : 96;
+    return this.beat === "see" ? 44 : this.compact ? (this.beat === "prove" ? 68 : 80) : 96;
   }
 
   protected layout(): void {
