@@ -18,7 +18,7 @@ import { HeroScene, type Fx, type RGB } from "./hero/scene";
  * Reduced motion: no clock at all. The hero shows resting frames of the story and a tap steps
  * through them, without post effects.
  */
-const STILLS = [STORY.still, 18.5, 24.5, 30.5, 36.5, 43.9] as const;
+const STILLS = [STORY.still, 18.5, 24.5, 30.5, 36.5, 49] as const;
 
 export class HeroRenderer {
   private readonly canvas: HTMLCanvasElement;
@@ -92,7 +92,11 @@ export class HeroRenderer {
     const cs = getComputedStyle(document.documentElement);
     this.light = document.documentElement.dataset.theme === "light";
     const ink = parseColor(cs.getPropertyValue("--c-ink").trim()) ?? (this.light ? [8, 9, 11] : [230, 227, 218]);
-    this.scene.setLook({ ink, light: this.light });
+    // The accent pinks and the grey come from tokens.css, so the hero can never drift from the site.
+    const rose = token(cs, "--rose", this.light ? "#a82860" : "#c4527f");
+    const rose2 = token(cs, "--rose-2", this.light ? "#a82860" : "#e58aa9");
+    const fog = token(cs, "--c-fog", this.light ? "#363e43" : "#9aa3a8");
+    this.scene.setLook({ ink, light: this.light, rose, rose2, fog });
     if (this.still && this.ready) this.paint();
   }
 
@@ -223,6 +227,12 @@ export class HeroRenderer {
     }
     this.post?.dispose();
   }
+}
+
+/** A colour token as #rrggbb, or the fallback when the token is missing or not a six digit hex. */
+function token(cs: CSSStyleDeclaration, name: string, fallback: string): string {
+  const v = cs.getPropertyValue(name).trim();
+  return /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
 }
 
 function parseColor(v: string): RGB | null {
