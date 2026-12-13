@@ -70,7 +70,7 @@ void main(){
   vec2 cell_id = floor(d45);
   float mask = smoothstep(1.05, 0.5, length(m / stage.zw));
   float ma = mesh * 0.15 * mask * (line * (0.55 + 0.45 * h21(cell_id + floor(t * 0.5))));
-  vec3 meshCol = mix(vec3(0.85, 0.75, 0.66), vec3(0.10, 0.08, 0.07), ink);
+  vec3 meshCol = mix(vec3(0.902, 0.890, 0.855), vec3(0.031, 0.035, 0.043), ink);
   col.rgb += meshCol * ma * (1.0 - col.a * 0.6);
   col.a = max(col.a, ma * 0.9);
 
@@ -79,7 +79,7 @@ void main(){
   col.rgb *= 1.0 - 0.035 * scan * step(0.01, col.a);
   col.rgb += (h21(fc + t * 61.0) - 0.5) * 0.028 * col.a;
   float fl = flash * exp(-dot(m / stage.zw, m / stage.zw) * 2.2);
-  vec3 flCol = mix(vec3(1.0, 0.78, 0.86), vec3(0.77, 0.32, 0.5), ink);
+  vec3 flCol = mix(vec3(0.898, 0.541, 0.663), vec3(0.659, 0.157, 0.376), ink);
   col.rgb += flCol * fl * 0.55;
   col.a = max(col.a, fl * 0.5);
   float edge = smoothstep(0.0, 8.0 * dpr, yTop) * smoothstep(0.0, 10.0 * dpr, res.y - yTop);

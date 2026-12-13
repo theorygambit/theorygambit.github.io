@@ -24,6 +24,11 @@ export interface Look {
   /** Ink in the current theme (bone on dark, void on light). */
   ink: RGB;
   light: boolean;
+  /** Accent pinks, read from --rose and --rose-2 (tokens.css). #rrggbb. */
+  rose: string;
+  rose2: string;
+  /** The neutral grey, read from --c-fog. #rrggbb. */
+  fog: string;
 }
 
 /** Live input and clock energy, all damped by the caller. */
@@ -67,9 +72,8 @@ interface Layout {
   col: { x: number; w: number; wTitle: number };
 }
 
-const ROSE = "#c4527f";
-const ROSE2 = "#e58aa9";
-const ICE = "#9fb4c0";
+/** Live palette. setLook() overwrites it from the site tokens; these are only the dark theme defaults. */
+const PAL = { rose: "#c4527f", rose2: "#e58aa9", fog: "#9aa3a8" };
 
 const rgba = (c: RGB, a: number): string => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const hex = (h: string, a: number): string => {
@@ -107,7 +111,7 @@ const bandPath = (tri: readonly (readonly [number, number])[], hole: readonly (r
 };
 
 export class HeroScene {
-  private look: Look = { ink: [230, 227, 218], light: false };
+  private look: Look = { ink: [230, 227, 218], light: false, rose: PAL.rose, rose2: PAL.rose2, fog: PAL.fog };
   private L: Layout = { w: 0, h: 0, dpr: 1, m: 20, top: 0, bot: 0, fh: 0, stage: { x: 0, y: 0, s: 0, cx: 0, cy: 0, r: 0 }, mark: { x: 0, y: 0, w: 0, h: 0, k: 1 }, col: { x: 0, w: 0, wTitle: 0 } };
   private sprites: Sprites | null = null;
   private spritesKey = "";
@@ -122,6 +126,9 @@ export class HeroScene {
 
   setLook(look: Look): void {
     this.look = look;
+    PAL.rose = look.rose;
+    PAL.rose2 = look.rose2;
+    PAL.fog = look.fog;
     this.ensureSprites();
   }
 
@@ -246,9 +253,9 @@ export class HeroScene {
       ctx.scale(sc, sc);
       if (chroma > 0.4) {
         ctx.globalCompositeOperation = this.look.light ? "multiply" : "lighter";
-        ctx.fillStyle = hex(ICE, a * 0.55);
+        ctx.fillStyle = hex(PAL.fog, a * 0.55);
         ctx.fillText(ch, -gw / 2 - chroma, 0);
-        ctx.fillStyle = hex(ROSE, a * 0.6);
+        ctx.fillStyle = hex(PAL.rose, a * 0.6);
         ctx.fillText(ch, -gw / 2 + chroma, 0);
         ctx.globalCompositeOperation = "source-over";
       }
@@ -290,7 +297,7 @@ export class HeroScene {
     const label = `BAR ${String(bar).padStart(2, "0")}`;
     let x = w - m;
     for (let i = 3; i >= 0; i--) {
-      ctx.fillStyle = i === beat ? hex(ROSE2, 0.95 * a) : rgba(ink, 0.2 * a);
+      ctx.fillStyle = i === beat ? hex(PAL.rose2, 0.95 * a) : rgba(ink, 0.2 * a);
       ctx.fillRect(x - 5, 16, 5, 5);
       x -= 9;
     }
@@ -305,7 +312,7 @@ export class HeroScene {
     const prog = clamp(b / STORY.loop);
     ctx.fillStyle = rgba(ink, 0.12 * a);
     ctx.fillRect(m, h - 22, w - 2 * m, 1);
-    ctx.fillStyle = hex(ROSE2, 0.8 * a);
+    ctx.fillStyle = hex(PAL.rose2, 0.8 * a);
     ctx.fillRect(m, h - 22, (w - 2 * m) * prog, 1);
   }
 
@@ -363,9 +370,9 @@ export class HeroScene {
     for (let i = 0; i < 4; i++) {
       const tag = LEVELS[i]!.tag;
       const on = i === k;
-      const w = this.text(ctx, { s: tag, x, y, face: "m", size: 9, col: on ? hex(ROSE2, 1) : rgba(ink, i < k ? 0.5 : 0.28), a: air, track: 0.5, id: "lv-tick" });
+      const w = this.text(ctx, { s: tag, x, y, face: "m", size: 9, col: on ? hex(PAL.rose2, 1) : rgba(ink, i < k ? 0.5 : 0.28), a: air, track: 0.5, id: "lv-tick" });
       if (on) {
-        ctx.fillStyle = hex(ROSE2, 0.9 * air);
+        ctx.fillStyle = hex(PAL.rose2, 0.9 * air);
         ctx.fillRect(x, y + 4, w, 1);
       }
       x += w + 12;
@@ -390,7 +397,7 @@ export class HeroScene {
     FRAMES.forEach((f, i) => {
       const p = seg(b, STORY.synth + 1.7 + i * 0.4, 0.5);
       if (p <= 0) return;
-      ctx.fillStyle = hex(ROSE2, 0.9 * air * p);
+      ctx.fillStyle = hex(PAL.rose2, 0.9 * air * p);
       ctx.fillRect(col.x, y - 6, 4, 4);
       this.text(ctx, { s: f, x: col.x + 12, y, face: "m", size: 9.5, col: rgba(ink, 0.7), a: air, p, fx: "type", id: "syn-f" });
       y += 14;
@@ -458,7 +465,7 @@ export class HeroScene {
   }
 
   private sheenAt(b: number): number {
-    for (const s of [5.6, 10, 43.1, 50]) {
+    for (const s of [5.6, 10, 43.1, 48.2, 60]) {
       const p = (b - s) / 1.7;
       if (p >= 0 && p <= 1) return ease.io3(p);
     }
@@ -523,9 +530,9 @@ export class HeroScene {
       ctx.translate(-MARK.box.x0, -MARK.box.y0);
       const cxl = lerp(280, 980, sh);
       const grad = ctx.createLinearGradient(cxl - 120, 400, cxl + 120, 800);
-      grad.addColorStop(0, "rgba(255,246,230,0)");
-      grad.addColorStop(0.5, "rgba(255,246,230,.55)");
-      grad.addColorStop(1, "rgba(255,246,230,0)");
+      grad.addColorStop(0, "rgba(236,233,224,0)");
+      grad.addColorStop(0.5, "rgba(236,233,224,.55)");
+      grad.addColorStop(1, "rgba(236,233,224,0)");
       ctx.globalCompositeOperation = "lighter";
       ctx.fillStyle = grad;
       ctx.save();
@@ -626,8 +633,8 @@ export class HeroScene {
     const R = stage.r;
     const ink = this.look.ink;
     const bone = rgba(ink, 1);
-    const rose = this.look.light ? "rgba(168,40,96,1)" : hex(ROSE2, 1);
-    const ice = this.look.light ? "rgba(52,84,102,1)" : hex(ICE, 1);
+    const rose = hex(PAL.rose2, 1);
+    const ice = hex(PAL.fog, 1);
     const lw = 1 / this.L.dpr;
     const cur = levelAt(b);
     const L = STORY.levels;
@@ -743,12 +750,12 @@ export class HeroScene {
     if (cut > 0.12) {
       const sh = cut * 5;
       ctx.globalCompositeOperation = this.look.light ? "multiply" : "lighter";
-      this.tint = { col: ICE, mul: 0.5 * cut };
+      this.tint = { col: PAL.fog, mul: 0.5 * cut };
       ctx.save();
       ctx.translate(-sh, 0);
       this.wires(ctx, b, fx);
       ctx.restore();
-      this.tint = { col: ROSE, mul: 0.55 * cut };
+      this.tint = { col: PAL.rose, mul: 0.55 * cut };
       ctx.save();
       ctx.translate(sh, 0);
       this.wires(ctx, b, fx);
@@ -763,9 +770,9 @@ export class HeroScene {
       const f = Math.exp(-Math.max(0, b - 41.2) * 4.5) * seg(b, 40.4, 0.8);
       if (f > 0.01) {
         const g = ctx.createRadialGradient(stage.cx, stage.cy, 0, stage.cx, stage.cy, stage.r * 0.7);
-        g.addColorStop(0, hex(ROSE2, 0.55 * f));
-        g.addColorStop(0.35, hex(ROSE, 0.22 * f));
-        g.addColorStop(1, hex(ROSE, 0));
+        g.addColorStop(0, hex(PAL.rose2, 0.55 * f));
+        g.addColorStop(0.35, hex(PAL.rose, 0.22 * f));
+        g.addColorStop(1, hex(PAL.rose, 0));
         ctx.fillStyle = g;
         ctx.fillRect(stage.cx - stage.r, stage.cy - stage.r, stage.r * 2, stage.r * 2);
       }
