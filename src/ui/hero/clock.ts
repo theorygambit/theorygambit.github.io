@@ -48,18 +48,19 @@ export const follow = (cur: number, target: number, rate: number, dt: number): n
  *   0  - 16   Title. The first run builds the mark, then the wordmark slams in on beat 3.5.
  *   16 - 40   Levels. L0 shared reality, L1 unaware misperception, L2 knowing that others
  *             misperceive, L3+ and knowing that they know. A hypergame, drawn as nested triangles.
- *   40 - 44   Synthesis. The levels collapse into one point and the metal mark is built from it.
- *   44 - 56   Title again, then the loop returns to LOOP_TO (the build-up is only for the first run).
+ *   40 - 54   Synthesis. The levels collapse into one point and the metal mark is built from it (40 - 44). The
+ *             finished frame then HOLDS for ten beats (about 4.4 s) so the four frame names can be read.
+ *   54 - 66   Title again, then the loop returns to LOOP_TO (the build-up is only for the first run).
  */
 export const STORY = {
   title: 0,
   levels: [16, 22, 28, 34] as const,
   synth: 40,
-  back: 44,
-  loop: 56,
+  back: 54,
+  loop: 66,
   loopTo: 8,
   /** Where a tap lands next, in order. */
-  stops: [16, 22, 28, 34, 40, 44] as const,
+  stops: [16, 22, 28, 34, 40, 54] as const,
   /** Resting frames used for reduced motion. */
   still: 7.6,
 } as const;
@@ -89,7 +90,7 @@ const CUTS: readonly (readonly [number, number])[] = [
   [34, 0.6],
   [40, 1],
   [41.2, 0.7],
-  [44, 1],
+  [54, 1],
 ];
 
 /** Glitch energy: spikes on a scene cut and decays in about a third of a bar. */

@@ -3,7 +3,7 @@ import { library } from "../book";
 import { InlineParser, type Inline as Tok } from "../book/InlineParser";
 import type { Block } from "../book/types";
 import { router } from "../app/Router";
-import { ExternalIcon } from "../shared/Icons";
+import { ArrowBothIcon, ArrowRightIcon, ExternalIcon } from "../shared/Icons";
 import { useReader } from "./ReaderContext";
 
 const WJ = "⁠";
@@ -22,10 +22,28 @@ function SourceChip({ n, bare }: { n: number; bare?: boolean }) {
   );
 }
 
+/** The logic arrows written as -> and <-> in the source text are drawn as icons, never as font glyphs. */
+function withArrows(v: string): ReactNode {
+  if (!/[→↔]/.test(v)) return v;
+  return v.split(/([→↔])/).map((part, k) =>
+    part === "→" ? (
+      <span key={k} className="ico-inline" role="img" aria-label="leads to">
+        <ArrowRightIcon />
+      </span>
+    ) : part === "↔" ? (
+      <span key={k} className="ico-inline" role="img" aria-label="and back">
+        <ArrowBothIcon />
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function token(t: Tok, i: number): ReactNode {
   switch (t.t) {
     case "text":
-      return <Fragment key={i}>{t.v}</Fragment>;
+      return <Fragment key={i}>{withArrows(t.v)}</Fragment>;
     case "mark":
       return (
         <span className="fn-group" key={i}>

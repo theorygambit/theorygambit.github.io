@@ -5,7 +5,7 @@ import { progress } from "../core/Store";
 import { router } from "../app/Router";
 import { useStore } from "../app/useStore";
 import { Glyph } from "../shared/Glyph";
-import { ArrowLeftIcon, ArrowRightIcon, LockIcon, PlayIcon } from "../shared/Icons";
+import { ArrowLeftIcon, ArrowRightIcon, LockIcon, PlayIcon, SepIcon } from "../shared/Icons";
 import { Teaser } from "./Teasers";
 
 /**
@@ -28,7 +28,9 @@ export function LockedTheory({ theory }: { theory: Theory }) {
             <ArrowLeftIcon />
           </a>
           <span className="read-bar-t">
-            {theory.ref} · {ch.title}
+            {theory.ref}
+            <SepIcon />
+            {ch.title}
           </span>
         </div>
         <header className="opening">
@@ -36,7 +38,9 @@ export function LockedTheory({ theory }: { theory: Theory }) {
             {ch.numeral}
           </span>
           <span className="eyebrow">
-            Chapter {ch.numeral} · {theory.ref}
+            Chapter {ch.numeral}
+            <SepIcon />
+            {theory.ref}
           </span>
           <h1 className="title">{theory.title}</h1>
           <p className="lede lede-s">{theory.idea}</p>
@@ -47,7 +51,7 @@ export function LockedTheory({ theory }: { theory: Theory }) {
             </span>
           </div>
           <div className="btnrow">
-            <a className="btn btn-solid btn-big" href={router.href(theory.playHref)} data-motion="play">
+            <a className="btn btn-solid" href={router.href(theory.playHref)} data-motion="play">
               <PlayIcon />
               <span>Play the game</span>
             </a>

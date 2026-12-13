@@ -9,6 +9,10 @@
 //
 // The manifest is merged, so you can add a new picture and run this again without the older sources being present.
 // Pass --clean to rebuild the manifest from portraits-src/ only.
+//
+// Pictures made for one placement go in a sub-folder named after it: portraits-src/opening/ and portraits-src/finale/.
+// Those are cut to the exact shape of their frame (see FRAMES below and docs/PORTRAITS.md) and shown whole by the site.
+// A picture of the wrong shape is cropped from the top and reported.
 import { mkdir, readdir, readFile, writeFile, access } from "node:fs/promises";
 import { join, parse } from "node:path";
 
@@ -23,6 +27,11 @@ try {
 const SRC = "portraits-src";
 const OUT = "public/portraits";
 const WIDTH = 480; // tone map width in cells; close crops of the face need the extra detail
+// One entry per placement. ar is width / height of the frame on screen (src/styles/reader.css, home.css).
+const FRAMES = {
+  opening: { width: 360, ar: 3 / 4 }, // theory page, top left: 3:4, up to 230 x 307 css px
+  finale: { width: 640, ar: 16 / 9 }, // "Pick a door", bottom of the home page: 16:9, up to 520 x 293 css px
+};
 const clean = process.argv.includes("--clean");
 
 const smooth = (a, b, x) => {
@@ -66,9 +75,18 @@ function backgroundMask(rgb, w, h) {
   return bg;
 }
 
-async function toneMap(file) {
-  const base = sharp(join(SRC, file)).rotate().removeAlpha();
-  const { data, info } = await base.resize({ width: WIDTH, kernel: "lanczos3" }).raw().toBuffer({ resolveWithObject: true });
+async function toneMap(file, frame) {
+  const path = frame ? join(SRC, frame, file) : join(SRC, file);
+  const base = sharp(path).rotate().removeAlpha();
+  let size;
+  if (frame) {
+    const f = FRAMES[frame];
+    const meta = await sharp(path).rotate().metadata();
+    const ar = meta.width / meta.height;
+    if (Math.abs(ar / f.ar - 1) > 0.03) console.warn(`  ${frame}/${file} is ${meta.width}x${meta.height} (${ar.toFixed(3)}); the frame is ${f.ar.toFixed(3)}. It will be cropped from the top.`);
+    size = { width: f.width, height: Math.round(f.width / f.ar), fit: "cover", position: "north", kernel: "lanczos3" };
+  } else size = { width: WIDTH, kernel: "lanczos3" };
+  const { data, info } = await base.resize(size).raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info;
   const bg = backgroundMask(data, w, h);
 
@@ -125,14 +143,17 @@ async function toneMap(file) {
 }
 
 await mkdir(OUT, { recursive: true });
-const files = (await readdir(SRC)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
+const IMG = /\.(png|jpe?g|webp)$/i;
+const files = (await readdir(SRC)).filter((f) => IMG.test(f)).sort();
 let names = [];
 let focus = {};
+let frames = {};
 if (!clean) {
   try {
     const old = JSON.parse(await readFile(join(OUT, "manifest.json"), "utf8"));
     names = old.portraits ?? [];
     focus = old.focus ?? {};
+    frames = old.frames ?? {};
   } catch {
     /* first run */
   }
@@ -155,5 +176,28 @@ for (const f of files) {
   if (!names.includes(`${name}.webp`)) names.push(`${name}.webp`);
   console.log("wrote", `${name}.webp`, `${w}x${h}`, `focus ${fx}`);
 }
-await writeFile(join(OUT, "manifest.json"), JSON.stringify({ portraits: names, focus }, null, 2) + "\n");
-console.log(`${names.length} portrait(s) in manifest`);
+
+// Pictures made for one placement.
+for (const frame of Object.keys(FRAMES)) {
+  let dirFiles = [];
+  try {
+    dirFiles = (await readdir(join(SRC, frame))).filter((f) => IMG.test(f)).sort();
+  } catch {
+    /* no folder for this frame */
+  }
+  if (!dirFiles.length) continue;
+  await mkdir(join(OUT, "frames", frame), { recursive: true });
+  if (clean) frames[frame] = [];
+  const list = frames[frame] ?? [];
+  for (const f of dirFiles) {
+    const name = parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const { out, w, h, focus: fx } = await toneMap(f, frame);
+    focus[`frames/${frame}/${name}.webp`] = fx;
+    await sharp(out, { raw: { width: w, height: h, channels: 4 } }).webp({ quality: 82, alphaQuality: 92, effort: 5 }).toFile(join(OUT, "frames", frame, `${name}.webp`));
+    if (!list.includes(`${name}.webp`)) list.push(`${name}.webp`);
+    console.log("wrote", `frames/${frame}/${name}.webp`, `${w}x${h}`, `focus ${fx}`);
+  }
+  frames[frame] = list;
+}
+await writeFile(join(OUT, "manifest.json"), JSON.stringify({ portraits: names, frames, focus }, null, 2) + "\n");
+console.log(`${names.length} portrait(s) and ${Object.values(frames).flat().length} frame picture(s) in manifest`);

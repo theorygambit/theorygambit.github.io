@@ -1,6 +1,9 @@
 /*
-  Interface icons, drawn like the rest of the app: a 24 unit grid at 24px, one pixel hairlines, no fills except
-  the one disc that means "you". Game glyphs live in src/ui/Icons.tsx.
+  Interface icons, drawn like the rest of the app: a 24 unit grid, rounded 1.5 unit strokes (set once in ui.css as
+  --ico-stroke), no fills except the one disc that means "you". Game glyphs live in src/ui/Icons.tsx.
+
+  RULE: no text glyph is ever used as an icon. Not an arrow, a plus, a minus, a dot, a tick or a cross. If an icon is
+  missing, draw it here. Sizes are set by the context in ui.css (.btn .ico = 18px, .ico-sm = 16px, .ico-inline = 1em).
 */
 import type { ReactNode } from "react";
 
@@ -143,5 +146,43 @@ export const SunIcon = () => (
 export const MoonIcon = () => (
   <Svg>
     <path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" />
+  </Svg>
+);
+
+export const PlusIcon = () => (
+  <Svg>
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+);
+
+export const MinusIcon = () => (
+  <Svg>
+    <path d="M5 12h14" />
+  </Svg>
+);
+
+/** Both ways: the logic arrow in prose, replacing the text glyph. */
+export const ArrowBothIcon = () => (
+  <Svg>
+    <path d="M3.5 12h17M8 7.5 3.5 12 8 16.5M16 7.5 20.5 12 16 16.5" />
+  </Svg>
+);
+
+/** The separator between two facts on one line ("Chapter I, The Map of Games"). Replaces the middle dot character. */
+export const SepIcon = () => (
+  <Svg className="ico-sep">
+    <circle className="solid" cx="12" cy="12" r="1.6" />
+  </Svg>
+);
+
+export const TextSmallerIcon = () => (
+  <Svg>
+    <path d="M3 18 8.5 6 14 18M5 14h7M16.5 12h5" />
+  </Svg>
+);
+
+export const TextLargerIcon = () => (
+  <Svg>
+    <path d="M3 18 8.5 6 14 18M5 14h7M16.5 12h5M19 9.5v5" />
   </Svg>
 );

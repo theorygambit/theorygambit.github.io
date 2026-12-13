@@ -3,7 +3,7 @@ import { library } from "../../book";
 import { router } from "../Router";
 import { useScrollMemory } from "../../ui/useScrollMemory";
 import { Blocks } from "../../reader/Prose";
-import { ArrowLeftIcon, ArrowRightIcon } from "../../shared/Icons";
+import { ArrowLeftIcon, ArrowRightIcon, MinusIcon, PlusIcon } from "../../shared/Icons";
 import { NotFoundScreen } from "./NotFound";
 import { TheoryRow } from "./TheoryRow";
 
@@ -37,7 +37,8 @@ export function BookChapterScreen({ id }: { id: string }) {
         {intro && (
           <section className="intro">
             <button type="button" className="intro-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-              Chapter introduction
+              <span>Chapter introduction</span>
+              {open ? <MinusIcon /> : <PlusIcon />}
             </button>
             {open && (
               <div className="prose">

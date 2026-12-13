@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import type { Theory } from "../book/Theory";
 import type { Block, ExampleCase, SourceItem, SourceKind, WorkedExample } from "../book/types";
 import { Blocks, BlockView, Inline } from "./Prose";
@@ -6,7 +6,7 @@ import { RelationMap } from "./RelationMap";
 import { Reveal, Words } from "./Reveal";
 import { KIND_NOTE, KindBadge } from "./SourceSheet";
 import { useReader } from "./ReaderContext";
-import { ExternalIcon } from "../shared/Icons";
+import { ExternalIcon, SepIcon } from "../shared/Icons";
 import { InlineParser } from "../book/InlineParser";
 
 /** Long text sits behind "More" so a page never opens as a wall. */
@@ -31,7 +31,13 @@ export function Definition({ theory }: { theory: Theory }) {
       <Words text={c.definition} className="lede" />
       {c.aliases.length > 0 && (
         <p className="aliases">
-          <span>Also called</span> {c.aliases.join(" · ")}
+          <span>Also called</span>{" "}
+          {c.aliases.map((a, k) => (
+            <Fragment key={a}>
+              {k > 0 && <SepIcon />}
+              {a}
+            </Fragment>
+          ))}
         </p>
       )}
     </div>

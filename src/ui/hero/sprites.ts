@@ -3,7 +3,7 @@ import { MARK } from "./markData";
 /**
  * The mark, painted once per size into six registered layers so the scene can build it,
  * split it and push the layers apart for depth. It is the same drawing as brand/logo.svg
- * (generated from the same data): champagne stone with a crackle, a hard sheen through the base,
+ * (generated from the same data): bone stone with a crackle, a hard sheen through the base,
  * a thin crescent ring, two needle stars with pearls.
  *
  * Every layer canvas covers the whole mark box, so drawing them at one origin keeps registration.
@@ -67,45 +67,45 @@ function paintRing(
 ): void {
   const band = new Path2D(triPath(tri) + triPathOpen(hole));
   ctx.fillStyle = lin(ctx, 348, 803, 906, 388, [
-    [0, "#9d9080"],
-    [0.5, "#b3a795"],
-    [1, "#a99d8d"],
+    [0, "#8a8d8e"],
+    [0.5, "#a4a7a6"],
+    [1, "#9a9d9c"],
   ]);
   ctx.fill(band, "evenodd");
   ctx.save();
   ctx.clip(band, "evenodd");
   for (const [a, d] of shade) {
-    ctx.fillStyle = `rgba(43,33,24,${a})`;
+    ctx.fillStyle = `rgba(8,9,11,${a})`;
     ctx.fill(new Path2D(d));
   }
   const cr = new Path2D(crack);
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(58,47,37,.42)";
+  ctx.strokeStyle = "rgba(12,14,17,.42)";
   ctx.lineWidth = 0.9;
   ctx.stroke(cr);
   ctx.save();
   ctx.translate(0.9, 0.9);
-  ctx.strokeStyle = "rgba(255,248,236,.22)";
+  ctx.strokeStyle = "rgba(230,227,218,.22)";
   ctx.lineWidth = 0.7;
   ctx.stroke(cr);
   ctx.restore();
   // Bevel: a dark shadow along both edges of the band, clipped so only its inner half shows.
-  ctx.strokeStyle = "rgba(42,33,24,.55)";
+  ctx.strokeStyle = "rgba(8,9,11,.55)";
   ctx.lineWidth = bevel * 5;
   ctx.lineJoin = "miter";
   ctx.stroke(band);
   sheen(ctx);
   ctx.restore();
   ctx.lineJoin = "miter";
-  ctx.strokeStyle = "rgba(255,247,234,.55)";
+  ctx.strokeStyle = "rgba(236,233,224,.55)";
   ctx.lineWidth = bevel * 0.62;
   ctx.stroke(new Path2D(triPath(tri)));
-  ctx.strokeStyle = "rgba(246,237,220,.4)";
+  ctx.strokeStyle = "rgba(230,227,218,.4)";
   ctx.lineWidth = 1;
   ctx.stroke(new Path2D(triPath(hole)));
 }
 
-/** Warm bone metal becomes dark ink metal for the light theme: luminance is remapped, alpha is kept. */
+/** Bone metal becomes dark ink metal for the light theme: luminance is remapped, alpha is kept. */
 function toInk(c: HTMLCanvasElement): void {
   const ctx = c.getContext("2d");
   if (!ctx || c.width === 0) return;
@@ -114,9 +114,10 @@ function toInk(c: HTMLCanvasElement): void {
   for (let i = 0; i < d.length; i += 4) {
     const L = (d[i]! * 0.299 + d[i + 1]! * 0.587 + d[i + 2]! * 0.114) / 255;
     const k = Math.min(1, Math.max(0, (L - 0.3) / 0.7));
-    d[i] = 92 + (12 - 92) * k;
-    d[i + 1] = 84 + (12 - 84) * k;
-    d[i + 2] = 74 + (13 - 74) * k;
+    // Dark metal for the light theme: from the site's --accent (#3f484e) down to Void (#08090b).
+    d[i] = 63 + (8 - 63) * k;
+    d[i + 1] = 72 + (9 - 72) * k;
+    d[i + 2] = 78 + (11 - 78) * k;
   }
   ctx.putImageData(img, 0, 0);
 }
@@ -128,12 +129,12 @@ export function buildSprites(scale: number, ink: boolean): Sprites {
 
   const cres = L((ctx) => {
     ctx.fillStyle = lin(ctx, 0, 289, 0, 923, [
-      [0, "rgba(216,203,185,0)"],
-      [0.16, "rgba(216,203,185,.7)"],
-      [0.42, "#e9dfd0"],
-      [0.6, "#c9bba8"],
-      [0.84, "rgba(205,191,174,.55)"],
-      [1, "rgba(205,191,174,0)"],
+      [0, "rgba(206,204,196,0)"],
+      [0.16, "rgba(206,204,196,.7)"],
+      [0.42, "#e6e3da"],
+      [0.6, "#b9b9b2"],
+      [0.84, "rgba(190,190,184,.55)"],
+      [1, "rgba(190,190,184,0)"],
     ]);
     ctx.fill(new Path2D(MARK.cresL));
     ctx.fill(new Path2D(MARK.cresR));
@@ -142,13 +143,13 @@ export function buildSprites(scale: number, ink: boolean): Sprites {
   const outer = L((ctx) =>
     paintRing(ctx, MARK.outer.tri, MARK.outer.hole, MARK.crackOut, MARK.shadeOut, 2.6, (c) => {
       blob(c, 627, 783, 300, 34, [
-        [0, "#fbf5ec"],
-        [0.45, "rgba(241,232,219,.78)"],
-        [1, "rgba(233,223,208,0)"],
+        [0, "#f0eee7"],
+        [0.45, "rgba(232,230,222,.78)"],
+        [1, "rgba(226,224,216,0)"],
       ]);
       blob(c, 627.5, 400, 120, 120, [
-        [0, "rgba(243,236,225,.85)"],
-        [1, "rgba(243,236,225,0)"],
+        [0, "rgba(236,234,226,.85)"],
+        [1, "rgba(236,234,226,0)"],
       ]);
     }),
   );
@@ -156,17 +157,17 @@ export function buildSprites(scale: number, ink: boolean): Sprites {
   const inner = L((ctx) =>
     paintRing(ctx, MARK.inner.tri, MARK.inner.hole, MARK.crackIn, MARK.shadeIn, 1.8, (c) => {
       blob(c, 627, 712, 120, 14, [
-        [0, "#fbf5ec"],
-        [1, "rgba(234,223,208,0)"],
+        [0, "#f0eee7"],
+        [1, "rgba(226,224,216,0)"],
       ]);
     }),
   );
 
   const NEEDLE: readonly Stop[] = [
-    [0, "rgba(253,250,243,.35)"],
-    [0.4, "#fdfaf0"],
-    [0.72, "#f6efe0"],
-    [1, "#e3d8c6"],
+    [0, "rgba(240,238,231,.35)"],
+    [0.4, "#f3f1ea"],
+    [0.72, "#e9e7de"],
+    [1, "#cfcdc4"],
   ];
   const starT = L((ctx) => {
     ctx.fillStyle = lin(ctx, 0, 29, 0, 385, NEEDLE);
@@ -179,16 +180,16 @@ export function buildSprites(scale: number, ink: boolean): Sprites {
 
   const pearls = L((ctx) => {
     for (const [x, y] of MARK.pearls) {
-      ctx.fillStyle = "#17130f";
+      ctx.fillStyle = "#0b0c0e";
       ctx.beginPath();
       ctx.arc(x, y, 11, 0, Math.PI * 2);
       ctx.fill();
       const g = ctx.createRadialGradient(x - 2.4, y - 2.7, 0, x, y, 8 * 1.1);
       g.addColorStop(0, "#ffffff");
-      g.addColorStop(0.55, "#e8e0d2");
-      g.addColorStop(1, "#9c9181");
+      g.addColorStop(0.55, "#e1dfd7");
+      g.addColorStop(1, "#8e9192");
       ctx.fillStyle = g;
-      ctx.strokeStyle = "#f2e9d8";
+      ctx.strokeStyle = "#e6e3da";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(x, y, 8, 0, Math.PI * 2);

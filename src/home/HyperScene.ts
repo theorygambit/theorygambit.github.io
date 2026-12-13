@@ -221,7 +221,7 @@ export class HyperScene {
     ctx.arc(Math.cos(ang) * er * 0.3, Math.sin(ang) * er * 0.22 * open, er * 0.36 * Math.sqrt(open), 0, TAU);
     ctx.fill();
     ctx.restore();
-    tag(ex + (ex >= cx ? 1 : -1) * (er + fs * 0.2), ey, `YOU · ${seat ? "B" : "A"}`, ink.rose2, 1);
+    tag(ex + (ex >= cx ? 1 : -1) * (er + fs * 0.2), ey, `YOU (${seat ? "B" : "A"})`, ink.rose2, 1);
     // a ripple from the eye at the moment of the switch
     if (s.burst < 1) {
       ctx.globalAlpha = (1 - s.burst) * 0.55;
