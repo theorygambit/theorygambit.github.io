@@ -3,14 +3,14 @@ import { library } from "../book";
 import type { Theory } from "../book/Theory";
 import { SECTIONS, type SectionKey } from "../book/types";
 import { NotFoundScreen } from "../app/pages/NotFound";
-import { chrome, useAutoHideTabs } from "../app/chrome";
+import { useAutoHideTabs } from "../app/chrome";
 import { router } from "../app/Router";
 import { reading, readerSettings } from "../app/stores";
 import { toast } from "../app/Toast";
 import { useStore } from "../app/useStore";
 import { progress } from "../core/Store";
 import { Glyph } from "../shared/Glyph";
-import { ArrowLeftIcon, ArrowRightIcon, BookmarkIcon, CheckIcon, ListIcon, PlayIcon, SepIcon, TextSizeIcon } from "../shared/Icons";
+import { ArrowLeftIcon, ArrowRightIcon, BookmarkIcon, ListIcon, PlayIcon, TextSizeIcon } from "../shared/Icons";
 import { LockedTheory } from "./LockedTheory";
 import { ReaderContext } from "./ReaderContext";
 import { ReaderMenu } from "./ReaderMenu";
@@ -59,7 +59,6 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
   const [far, setFar] = useState(0);
   const rd = useStore(reading);
   const settings = useStore(readerSettings);
-  const chromeState = useStore(chrome);
   const prog = useStore(progress);
   const ch = library.chapterOf(theory);
   const content = theory.content!;
@@ -192,11 +191,9 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
             <span className="opening-num" aria-hidden="true">
               {ch.numeral}
             </span>
-            <Portrait seed={theory.number} crop="face" frame="opening" every={0} className="opening-fig" />
+            <Portrait seed={theory.number} set="opening" every={0} className="opening-fig" />
             <a className="eyebrow" href={router.href(ch.href)}>
-              Chapter {ch.numeral}
-              <SepIcon />
-              {ch.title}
+              Chapter {ch.numeral} · {ch.title}
             </a>
             <h1 className="title">{theory.title}</h1>
             <ul className="meta">
@@ -206,16 +203,11 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
               <li>{content.status.toLowerCase()}</li>
             </ul>
             <div className="btnrow">
-              <a className="btn btn-solid" href={router.href(theory.playHref)} data-motion="play">
+              <a className="btn btn-solid btn-big" href={router.href(theory.playHref)} data-motion="play">
                 <PlayIcon />
                 <span>Play the game</span>
               </a>
-              {understood && (
-                <span className="chip chip-done">
-                  <CheckIcon />
-                  <span>You have proved it</span>
-                </span>
-              )}
+              {understood && <span className="chip">You have proved it</span>}
             </div>
           </header>
 
@@ -224,7 +216,7 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
               {SECTIONS.map((s) => (
                 <button key={s.key} type="button" className={s.key === cur ? "is-on" : ""} aria-current={s.key === cur ? "true" : undefined} onClick={() => jump(s.key)}>
                   <i>{s.n}</i>
-                  <span>{s.short}</span>
+                  {s.short}
                 </button>
               ))}
               <button type="button" className="rail-more" aria-label="All parts" onClick={() => setMenu("jump")}>
@@ -261,7 +253,7 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
             <span className="eyebrow">Your turn</span>
             <h2 className="title-s">Now feel it, see it, prove it.</h2>
             <p className="muted">{theory.idea}</p>
-            <a className="btn btn-solid" href={router.href(theory.playHref)} data-motion="play">
+            <a className="btn btn-solid btn-big" href={router.href(theory.playHref)} data-motion="play">
               <PlayIcon />
               <span>Play the game</span>
             </a>
@@ -282,15 +274,7 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
             {next && (
               <a href={router.href(next.href)} className="next">
                 <span>
-                  <i>
-                    {next.ref}
-                    {!next.ready && (
-                      <>
-                        <SepIcon />
-                        soon
-                      </>
-                    )}
-                  </i>
+                  <i>{next.ref}{next.ready ? "" : " · soon"}</i>
                   {next.title}
                 </span>
                 <ArrowRightIcon />
@@ -301,7 +285,7 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
       </main>
 
       {fab && !src && !menu && (
-        <a className={`fab${chromeState.tabsHidden ? " is-low" : ""}`} href={router.href(theory.playHref)} data-motion="play">
+        <a className="fab" href={router.href(theory.playHref)} data-motion="play">
           <PlayIcon />
           <span>Play</span>
         </a>
