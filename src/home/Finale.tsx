@@ -2,13 +2,13 @@ import { library } from "../book";
 import { router } from "../app/Router";
 import { Reveal, Words } from "../reader/Reveal";
 import { ArrowRightIcon } from "../shared/Icons";
-import { Figure } from "./Figure";
+import { Portrait } from "./Portrait";
 
 export function Finale() {
   return (
     <section className="act act-finale" aria-labelledby="fin-h">
       <div className="finale-fig" aria-hidden="true">
-        <Figure seed={2} crop="hair" title="" />
+        <Portrait seed={2} crop="wide" every={9000} />
       </div>
       <Reveal>
         <h2 id="fin-h" className="display">

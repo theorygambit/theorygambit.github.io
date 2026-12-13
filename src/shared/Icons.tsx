@@ -59,6 +59,14 @@ export const PlayIcon = () => (
   </Svg>
 );
 
+/** Eye: used by "Switch eyes" on the home page. */
+export const EyeIcon = () => (
+  <Svg>
+    <path d="M2.5 12C5 7.6 8.2 5.6 12 5.6S19 7.6 21.5 12C19 16.4 15.8 18.4 12 18.4S5 16.4 2.5 12Z" />
+    <circle className="solid" cx="12" cy="12" r="2.6" />
+  </Svg>
+);
+
 export const LockIcon = () => (
   <Svg>
     <rect x="5.5" y="10.5" width="13" height="9.5" />

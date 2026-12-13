@@ -9,7 +9,7 @@
 
 .opening { overflow: clip; position: relative; padding: 48px 0 24px; min-height: 52vh; display: flex; flex-direction: column; justify-content: flex-end; }
 .opening-num { position: absolute; top: 24px; right: -6px; font: italic 300 clamp(120px, 42vw, 200px)/1 var(--font-display); color: var(--c-faint); pointer-events: none; }
-.opening-fig { position: absolute; top: 12px; left: 0; width: 46%; max-width: 200px; opacity: .85; pointer-events: none; }
+.opening-fig { position: absolute; top: 0; left: -4%; width: 52%; max-width: 230px; aspect-ratio: 3 / 4; opacity: .8; pointer-events: none; }
 .opening .title { position: relative; font: italic 300 clamp(40px, 12vw, 64px)/1 var(--font-display); margin: 6px 0 18px; }
 .opening .meta { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; font: 400 11px var(--font-mono); color: var(--text-2); }
 .opening .eyebrow { position: relative; min-height: 28px; }

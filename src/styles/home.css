@@ -5,8 +5,7 @@
 .act .display { margin-bottom: 4px; }
 
 .cover { position: relative; min-height: calc(var(--app-h, 100vh) - var(--tab-h)); max-width: 560px; margin: 0 auto; padding: calc(max(var(--safe-top), 20px) + 24px) 22px 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
-.cover-fig { position: absolute; top: 3%; right: 2%; width: min(62%, 250px); aspect-ratio: 200 / 240; opacity: .9; pointer-events: none; translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 6px); transition: translate .5s var(--ease-out); }
-.cover-fig svg, .cover-fig canvas { width: 100%; height: 100%; }
+.cover-fig { position: absolute; top: 0; right: -6%; width: min(100%, 420px); aspect-ratio: 4 / 5; opacity: .95; translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 6px); transition: translate .5s var(--ease-out); }
 .cover-body { position: relative; }
 .cover-title { font-size: clamp(56px, 18vw, 92px); line-height: .92; margin: 6px 0 18px; }
 .cover-title span { display: block; }
@@ -83,17 +82,12 @@
 .wall .dot { margin: 0; }
 
 .act-finale { position: relative; text-align: left; padding-bottom: 48px; }
-.finale-fig { width: 70%; margin: 0 0 -20px auto; opacity: .85; }
-.finale-fig svg, .finale-fig canvas { width: 100%; height: auto; }
+.finale-fig { width: 100%; aspect-ratio: 16 / 9; margin: 0 0 -20px; opacity: .9; }
 
-/* figures */
-.fig-line, .fig-hair { fill: none; stroke: var(--text); stroke-width: .7; vector-effect: non-scaling-stroke; }
-.fig-body { fill: var(--c-faint); }
-.fig-dots { fill: var(--text-3); }
-.fig-iris, .fig-you { fill: var(--rose-2); }
-.fig-lip { fill: var(--rose-2); }
-.fig-lid, .fig-l0, .fig-l1, .fig-l2, .fig-orbit { fill: none; stroke: var(--text-2); stroke-width: .6; }
-.fig-mask { fill: var(--bg); }
+/* the host: a portrait of dots (src/home/PortraitEngine.ts) */
+.portrait { position: relative; width: 100%; height: 100%; }
+.portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portrait.is-tap { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .cover-fig { translate: none; transition: none; }
@@ -102,5 +96,20 @@
   .levels button { font-size: 10px; padding: 6px; }
   .tray { grid-template-columns: 1fr; }
 }
-.act-level { margin: 12px 0 0; min-height: 3.2em; font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
+.act-level { margin: 10px 0 0; min-height: 1.5em; font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
 .act-level b { color: var(--text); font-weight: 400; }
+
+/* switch eyes: the seat badge, the caption, and a hint until the first tap */
+.act-viewport { position: relative; flex: 1; min-height: 0; display: flex; }
+.act-viewport .act-stage { flex: 1; }
+.act-seat { position: absolute; top: 2px; left: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0; pointer-events: none; font: 400 11px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+.act-seat svg { width: 18px; height: 18px; color: var(--rose-2); stroke: var(--rose-2); }
+.act-seat svg .solid { fill: var(--rose-2); }
+.act-seat b { font-weight: 400; color: var(--rose-2); }
+.act-eyes { margin: 8px 0 0; min-height: 4.5em; font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
+.act-eyes b { font-weight: 500; color: var(--rose-2); }
+.act-eyes em { display: block; margin-top: 4px; font-style: normal; color: var(--text-3); }
+.btn-eyes[aria-pressed="true"] { border-color: var(--rose-2); }
+.btn-eyes.is-hint { animation: eyes-hint 2.2s var(--ease-out) infinite; }
+@keyframes eyes-hint { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rose-2) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+@media (prefers-reduced-motion: reduce) { .btn-eyes.is-hint { animation: none; border-color: var(--rose-2); } }
