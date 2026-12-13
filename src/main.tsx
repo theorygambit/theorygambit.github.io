@@ -4,6 +4,7 @@ import "./styles/app.css";
 import "./styles/site.css";
 import "./styles/reader.css";
 import "./styles/home.css";
+import "./styles/ui.css";
 import App from "./App";
 import { installGestureGuard } from "./core/GestureGuard";
 import { Feedback } from "./core/Feedback";
