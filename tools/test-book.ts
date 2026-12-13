@@ -4,7 +4,6 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { BlockParser } from "../src/book/BlockParser";
 import { BookLibrary } from "../src/book/BookLibrary";
-import { CompendiumParser } from "../src/book/CompendiumParser";
 import { InlineParser } from "../src/book/InlineParser";
 import { Roman } from "../src/book/Roman";
 import { SECTIONS } from "../src/book/types";
