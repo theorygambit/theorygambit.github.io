@@ -1,6 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/app.css";
+import "./styles/site.css";
+import "./styles/reader.css";
+import "./styles/home.css";
 import App from "./App";
 import { installGestureGuard } from "./core/GestureGuard";
 import { Feedback } from "./core/Feedback";
