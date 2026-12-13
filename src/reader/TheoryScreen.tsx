@@ -17,7 +17,7 @@ import { ReaderMenu } from "./ReaderMenu";
 import { Definition, Examples, History, Limitations, Mathematics, Prose, Relationships, Sources } from "./Sections";
 import { SourceSheet } from "./SourceSheet";
 import { Teaser } from "./Teasers";
-import { Figure } from "../home/Figure";
+import { Portrait } from "../home/Portrait";
 
 export function TheoryScreen({ slug, section }: { slug: string; section: string | null }) {
   const theory = library.theory(slug);
@@ -191,7 +191,7 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
             <span className="opening-num" aria-hidden="true">
               {ch.numeral}
             </span>
-            <Figure seed={theory.number} className="opening-fig" />
+            <Portrait seed={theory.number} crop="face" every={0} className="opening-fig" />
             <a className="eyebrow" href={router.href(ch.href)}>
               Chapter {ch.numeral} · {ch.title}
             </a>
