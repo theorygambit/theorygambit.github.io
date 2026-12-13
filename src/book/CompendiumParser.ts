@@ -7,6 +7,11 @@ const ENTRY = /^\[([IVX]+)\.(\d+)\]\s+(.+?)\s*$/;
 const CHAPTER = /^CHAPTER ([IVX]+) - (.+?)(?:\s+\((\d+) entries[^)]*\))?\s*$/;
 const SECTION_HEAD = /^([1-9])\. ([A-Z][A-Z ,'/&()-]+)$/;
 const EXAMPLE_HEAD = /^Example (\d+) - (.+?)\.\s+(DOCUMENTED|ILLUSTRATIVE)\b\s*(.*)$/;
+// Later parts word the example heading in three more ways; all four are accepted.
+//   Example 2 (business or policy). ILLUSTRATIVE, an invented sale ...      (label in brackets, text runs on)
+//   Example 1 - Everyday life: a joint project (ILLUSTRATIVE; invented scenario).   (evidence in brackets)
+const EXAMPLE_HEAD_PAREN = /^Example (\d+) \(([^)]+)\)\.\s+(DOCUMENTED|ILLUSTRATIVE)\b[,.;]?\s*(.*)$/;
+const EXAMPLE_HEAD_TITLED = /^Example (\d+) - (.+?)\s*\((DOCUMENTED|ILLUSTRATIVE)\b([^)]*)\)\.?\s*$/;
 const EXAMPLE_FIELD = /^\s*([A-Z][A-Za-z ,/'’()-]{1,60}?):(?:\s+(\S.*)|\s*)$/;
 const SOURCE_START = /^ ?(\d{1,3})\.\s+(\S.*)$/;
 const KIND_TAG = /\[(PRIMARY|SECONDARY)(?:;\s*([^\]]+))?\]\s*$/;
@@ -149,10 +154,10 @@ export class CompendiumParser {
   }
 
   private static mathematics(lines: string[]): { blocks: Block[]; worked: WorkedExample | null } {
-    const at = lines.findIndex((l) => /^Fully worked numerical example/i.test(l));
+    const at = lines.findIndex((l) => /^(?:Fully worked numerical example|Worked example)\b/i.test(l));
     if (at < 0) return { blocks: BlockParser.parse(lines, { fields: true }), worked: null };
     const rest = lines.slice(at).join("\n");
-    const m = /^Fully worked numerical example\s*(?:\(([\s\S]*?)\))?\s*[.:]?[ \t]*/i.exec(rest)!;
+    const m = /^(?:Fully worked numerical example|Worked example)(?:\s+\d+)?\s*(?:\(([\s\S]*?)\))?\s*[.:]?[ \t]*/i.exec(rest)!;
     const body = rest.slice(m[0].length).split("\n");
     return {
       blocks: BlockParser.parse(lines.slice(0, at), { fields: true }),
@@ -160,15 +165,51 @@ export class CompendiumParser {
     };
   }
 
-  private static examples(lines: string[], where: string, warnings: string[]): ExampleCase[] {
+  /** A heading can wrap onto the next line or two; glue those lines back together. */
+  private static joinHeadings(lines: string[]): string[] {
+    const out: string[] = [];
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i]!;
+      if (/^Example \d+ [-(]/.test(line)) {
+        let extra = 0;
+        const open = (t: string) => !/DOCUMENTED|ILLUSTRATIVE/.test(t) || (t.split("(").length > t.split(")").length);
+        while (extra < 3 && open(line) && i + 1 < lines.length && lines[i + 1]!.trim() !== "") {
+          line += " " + lines[++i]!.trim();
+          extra++;
+        }
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  private static examples(rawLines: string[], where: string, warnings: string[]): ExampleCase[] {
+    const lines = CompendiumParser.joinHeadings(rawLines);
     const out: ExampleCase[] = [];
     let cur: ExampleCase | null = null;
     let noteDone = false;
     for (const raw of lines) {
       if (raw.trim() === "") continue;
       const h = EXAMPLE_HEAD.exec(raw);
-      if (h) {
-        cur = { n: Number(h[1]), domain: h[2]!.trim(), evidence: h[3] as Evidence, note: h[4]!.trim(), fields: [] };
+      const hp = h ? null : EXAMPLE_HEAD_PAREN.exec(raw);
+      const ht = h || hp ? null : EXAMPLE_HEAD_TITLED.exec(raw);
+      if (h || hp || ht) {
+        if (h) cur = { n: Number(h[1]), domain: h[2]!.trim(), evidence: h[3] as Evidence, note: h[4]!.trim(), fields: [] };
+        else if (hp) {
+          const d = hp[2]!.trim();
+          cur = { n: Number(hp[1]), domain: d.charAt(0).toUpperCase() + d.slice(1), evidence: hp[3] as Evidence, note: hp[4]!.trim(), fields: [] };
+        } else {
+          const t = ht!;
+          const full = t[2]!.trim();
+          const cut = full.indexOf(": ");
+          const domain = cut > 0 ? full.slice(0, cut) : full;
+          const title = cut > 0 ? full.slice(cut + 2).trim() : "";
+          const q = t[4]!.replace(/^[;,\s]+/, "").trim();
+          cur = { n: Number(t[1]), domain, evidence: t[3] as Evidence, note: q, fields: title ? [{ label: "Case", text: title }] : [] };
+          noteDone = true;
+          out.push(cur);
+          continue;
+        }
         noteDone = false;
         out.push(cur);
         continue;

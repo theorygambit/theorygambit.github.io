@@ -1,0 +1,1602 @@
+THEORY GAMBIT COMPENDIUM
+Part 2 of the series: Chapter I, The Map of Games, entries 6-12
+================================================================================
+
+Contents of this part
+  [I.6] Positive-Sum Games
+  [I.7] Negative-Sum Games
+  [I.8] Simultaneous vs Sequential Games
+  [I.9] Perfect, Imperfect, Complete and Incomplete Information
+  [I.10] Single, Two and Multi-Player Games
+  [I.11] Short-Term vs Long-Term Games
+  [I.12] A Taxonomy of Games
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+PART I - THE TEN THEORY GAMBIT CHAPTERS
+================================================================================
+[I.6] POSITIVE-SUM GAMES (non-zero-sum games with joint gains; win-win games; gains from cooperation)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A positive-sum game is a game in which the players' combined payoff is larger
+when they combine their choices in some way than when they do not, so that
+cooperation or exchange can leave everyone better off than the starting point.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Start with the opposite case. In a zero-sum game, such as a single chess match,
+whatever one player gains the other loses. The prize is fixed and the only
+question is who takes it. The previous entry ([I.5]) explained why that is a
+very special situation.
+
+Now picture two neighbours. One has a ladder and no paint; the other has paint
+and no ladder. Each can do a job that needs both, but only if they lend to one
+another. If they swap, two jobs get done that would otherwise not. Nothing was
+taken from anyone, yet the total amount of finished work has grown. That is the
+core of a positive-sum game: the choices open to the players include
+combinations that create something new, so the total outcome is not fixed.
+
+To say "total" we need a starting point. A payoff is a number that says how
+much a player values an outcome. The sum of payoffs can only be called positive
+or negative relative to a baseline, usually what each player would get if they
+did not deal with the others at all (a "no-trade" or "disagreement" outcome).
+In a positive-sum game, some outcomes beat that baseline for the group as a
+whole. The standard everyday example is voluntary trade. If you swap something
+you value less for something you value more, and the other person does the same,
+both of you are better off after the swap by your own judgement. Economists
+add that this works even when one side is better at making everything. The
+classic textbook illustration, usually credited to Ricardo, shows two countries
+both gaining when each concentrates on the good it gives up least to produce.
+
+Why is this not simply "everyone wins"? Three reasons. First, a bigger total
+says nothing about how it is shared. A deal can create value and still split it
+very unevenly, and the players may fight over the split. Second, even when
+everyone would gain from cooperating, each player may be tempted to take
+the benefit and not pay the cost. That is the pattern of the Prisoner's Dilemma
+(Chapter III): the cooperative outcome is positive-sum, yet defecting looks
+attractive to each player. Third, creating value usually needs rules, trust or
+contracts to hold it together. Positive-sum situations therefore often contain a
+dilemma inside them.
+
+Writers for general readers have popularised the idea. Robert Wright's book
+Nonzero uses the term "non-zero-sum" for situations in which one player's gain
+need not be bad news for another, and argues that such situations are a
+recurring engine of cooperation in biology and history. Steven Pinker describes
+the same contrast as win-win versus zero-sum and argues that people often treat
+win-win situations as zero-sum by mistake. Those are claims about the world
+built on the game-theory distinction; the distinction itself is simple and
+mathematical.
+
+Game theorists use the label loosely. In the theory of von Neumann and
+Morgenstern, games are first classed as zero-sum, and non-zero-sum games are the
+general case. "Positive-sum" is not a separate formal class with its own
+theorems; it is a convenient name for the non-zero-sum games in which joint
+gains are available. The formal question that captures it is whether the value
+that a group can create together is greater than what its members can create
+separately (see section 5).
+
+The assumption that matters most is the baseline. Without a stated starting
+point, "positive-sum" has no meaning, because adding the same amount to
+everyone's payoff would change the sign of the sum without changing anyone's
+choices. Always ask: positive compared with what?
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Zero-sum theory describes pure conflict well, but most human dealings are not
+pure conflict. Schelling argued that pure conflict, in which two sides'
+interests are completely opposed, is a special case, and that most conflicts are
+"variable-sum" games in which both a conflict of interest and a common interest
+in mutually advantageous outcomes are present (Schelling, The Strategy of
+Conflict, chapter 1, source 7). The positive-sum label names the side of that
+mix in which there is something to share, so that analysts can ask where the
+gains come from, who captures them and what keeps the arrangement stable.
+
+4. HISTORY
+- Antecedents: the idea that voluntary exchange benefits both sides is much
+  older than game theory. The Ricardian numerical example of two countries and
+  two goods, used in university trade courses (source 1), is a classic case.
+  
+- Formal framework: von Neumann and Morgenstern, Theory of Games and Economic
+  Behavior (Princeton University Press, 1944), treat zero-sum games first and
+  devote a later chapter to general non-zero-sum games (table of contents,
+  source 4). A TIME magazine article adapted from Wright's book credits them
+  with the zero-sum versus non-zero-sum distinction (source 2); the article does
+  not say they coined the exact phrase "non-zero-sum".
+- Variable-sum: Schelling (1960) uses "variable-sum" for games in which one
+  side's gain is not automatically the other's loss (source 7).
+- Popularisers: Robert Wright, Nonzero: The Logic of Human Destiny (the TIME
+  adaptation is dated 24 January 2000, source 2); Steven Pinker's 2011 Edge.org
+  essay "Positive-Sum Games" (source 3). The sources consulted do not show who
+  first used the exact word "positive-sum".
+- Disputed origin: none of the sources consulted disputes the above.
+  Originator versus popularizer: von Neumann and Morgenstern supply the
+  mathematics; Schelling, Wright and Pinker supply the vocabulary used for
+  general readers.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation for "positive-sum". Two standard
+frameworks capture it.
+
+(a) Sum of payoffs relative to a baseline. Let u_i(s) be player i's payoff at
+profile s and b_i the baseline payoff (the outcome if no deal is made). Then
+the game is positive-sum at s when
+
+   SUM over i of ( u_i(s) - b_i ) > 0
+
+Symbols: u_i is player i's payoff; b_i is i's baseline payoff; s is a strategy
+profile. In words: the group together is better off at s than at the baseline.
+This comparison is meaningful only when payoffs are in comparable units, such as
+money, because expected-utility numbers are fixed only up to a positive linear
+rescaling per player ([I.3]).
+
+(b) The coalitional (characteristic-function) form. In a game with transferable
+payoff, a pair <N, v> gives a set of players N and a function v that assigns a
+real number v(S) to each coalition S, the amount S can secure by itself (source
+6). A positive-sum gain from cooperation exists when
+
+   v(N) > SUM over i in N of v({i})
+
+Symbols: N is the set of all players; {i} is the coalition of player i alone;
+v(N) is the value of the grand coalition. In words: working together creates
+more than the players can create alone. A game of this kind is called cohesive
+in the lecture notes of source 6 when the grand coalition does best.
+
+Key theorems: none belong to the definition. Existence and division of gains
+are studied under solution concepts for cooperative games (Chapter VI).
+Assumptions: a stated baseline; payoffs that can be added; and, in the
+coalitional form, that value can be transferred between players.
+
+Fully worked numerical example (DOCUMENTED teaching example; the numbers are
+those of the University of Michigan slides, source 1; the arithmetic is shown in
+full). Hours of labour needed to make 1,000 units:
+                     Cloth     Wine
+   England            100       120
+   Portugal            90        80
+Without trade each country spends all its hours making 1,000 of each good:
+England uses 100 + 120 = 220 hours and Portugal 90 + 80 = 170 hours. World
+output is 2,000 cloth and 2,000 wine.
+With specialisation England puts all 220 hours into cloth. Its rate is 1,000 /
+100 = 10 cloth per hour, so it makes 220 x 10 = 2,200 cloth. Portugal puts all
+170 hours into wine at 1,000 / 80 = 12.5 per hour, so it makes 170 x 12.5 =
+2,125 wine. World output is 2,200 cloth and 2,125 wine: 200 more cloth and 125
+more wine than before, with the same hours.
+Why England makes cloth: England gives up 100 / 120 = 0.83 units of wine for
+each unit of cloth, Portugal gives up 90 / 80 = 1.125. England's cost of cloth
+is lower, so England has the comparative advantage in cloth, even though
+Portugal needs fewer hours for both goods.
+Sharing: each country trades half its output. England keeps 1,100 cloth and
+receives 1,062.5 wine; Portugal keeps 1,062.5 wine and receives 1,100 cloth.
+Each now consumes 1,100 cloth and 1,062.5 wine, against 1,000 and 1,000 before:
++100 cloth and +62.5 wine for each country. The total gain (sum of the two
+countries' gains) is positive, 200 cloth and 125 wine, and no one is worse off.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Situation: two neighbours, one with a ladder and no paint, the other with
+ paint and no ladder, each with a job that needs both items.
+ Players: the two neighbours. Choices: lend or keep. Incentives: finishing
+ their own job.
+ How the theory explains it: the baseline is that neither job is done. If both
+ lend, both jobs are done, so the total outcome beats the baseline, and the game
+ is positive-sum. Whether they lend depends on trust, since each could borrow
+ and not lend back; that is the dilemma inside the gain.
+
+Example 2 - Business and policy. DOCUMENTED teaching case.
+ Where taught: University of Michigan, PubPol 201, Module 3 "International Trade
+ Policy", slides "The Gains and Losses from Trade" (instructor's course pages):
+ https://public.websites.umich.edu/~alandear/courses/201/Slides/Mod%203-02-Gains.pdf
+ (source 1).
+ Situation: England and Portugal can make cloth and wine; Portugal is more
+ productive at both.
+ Players: the two countries. Choices: make both goods, or specialise and trade.
+ Incentives: more consumption from the same labour.
+ How the theory explains it: specialising by comparative advantage raises the
+ world total of both goods, which is the positive-sum gain worked in section 5.
+ The same slides also show that gains need not be shared equally, and the
+ course treats the gains and losses from trade as a policy issue.
+
+Example 3 - History and technology. DOCUMENTED popular-science account.
+ Where published: Robert Wright, "Games Species Play", TIME, 24 January 2000,
+ an article adapted from his book Nonzero (source 2), and Steven Pinker's
+ Edge.org essay "Positive-Sum Games" (source 3).
+ Situation: Wright describes vampire bats that share blood meals with bats that
+ had less success, and trade routes such as the Silk Road, as win-win
+ arrangements; Pinker names trade, negotiated compromise and peace agreements as
+ positive-sum.
+ Players: the bats, or traders and states. Choices: share or not, trade or not.
+ How the theory explains it: if each side values what it receives more than what
+ it gives, the group total rises above the no-exchange baseline. These are
+ authors' interpretations of historical and biological cases, not tested
+ models; the sources do not give payoff numbers.
+
+7. RELATIONSHIPS
+Generalises: nothing formal; it is a subclass of non-zero-sum games.
+Contrasts with: zero-sum games ([I.5]), where the total is fixed, and
+negative-sum games ([I.7]), where play destroys value.
+Generalised by: variable-sum games in Schelling's sense, which mix conflict and
+common interest, and cooperative (coalitional) games ([VI.1]), where gains
+from cooperation are the subject.
+Related: the Prisoner's Dilemma ([III.1]), a positive-sum game in which
+mutual cooperation beats mutual defection yet defection tempts each player (the
+first Yale lecture makes the point that rational choices can lead to outcomes
+that are bad for everyone, source 5);
+expected utility ([I.3]), which limits when payoffs can be added.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- "Positive-sum" is informal. It has no theorems of its own and depends on a
+  baseline.
+- A positive total does not mean a fair split, or that every player gains. Some
+  deals create value and still harm a third party.
+- Summing payoffs is meaningful only if they are in comparable units.
+- Popular claims that history is a long run of positive-sum games (source 2) are
+  interpretations, not results of the mathematics.
+- Gains need rules to last; without them the game can turn into a dilemma.
+
+9. SOURCES
+ 1. University of Michigan, PubPol 201, Module 3, "The Gains and Losses from
+    Trade" (course slides; Ricardo's cloth and wine example).
+    https://public.websites.umich.edu/~alandear/courses/201/Slides/Mod%203-02-Gains.pdf
+    [PRIMARY]
+ 2. Wright, R. "Games Species Play", TIME, 24 January 2000 (adapted from
+     Nonzero:
+    The Logic of Human Destiny). https://time.com/archive/6740166/games-species-play
+    [SECONDARY]
+ 3. Pinker, S. "Positive-Sum Games", Edge.org, 2011.
+    https://www.edge.org/response-detail/10135 [SECONDARY]
+ 4. von Neumann, J. and Morgenstern, O., Theory of Games and Economic Behavior,
+    Princeton University Press, table of contents.
+    https://press.princeton.edu/index%2Ephp/node/22377 [PRIMARY]
+ 5. Yale ECON 159, Lecture 1 transcript (Open Yale Courses).
+    https://oyc.yale.edu/node/992 [PRIMARY]
+ 6. Dan, G. KTH, Computational Game Theory, Lecture 9 (coalitional games with
+    transferable payoff). https://people.kth.se/~gyuri/teaching/FEP3301/Material/Lecture_09.pdf
+    [PRIMARY]
+ 7. Schelling, T. C. The Strategy of Conflict, Harvard University Press (1960;
+    1980 edition), chapter 1. https://pdf.stafforini.com/schelling-1980-strategy-conflict.pdf
+    [PRIMARY]
+================================================================================
+[I.7] NEGATIVE-SUM GAMES (lose-lose games; games with costly conflict; destructive games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A negative-sum game is a game in which the players' combined payoff at the
+outcome reached falls below what they would have had if they had not played, so
+that the contest itself destroys value.
+
+2. PLAIN-LANGUAGE EXPLANATION
+In a zero-sum game ([I.5]) what one player wins another loses, so the total
+stays the same. In a positive-sum game ([I.6]) the total can grow. A
+negative-sum game is the third case: the total shrinks. Everyone taken together
+ends up with less than they started with, because the struggle uses up something
+that nobody gets back.
+
+Picture two shops on a street that start a price war. Each cuts its price to
+steal the other's customers. When both have cut, they sell about as many items
+as before, but at lower prices, so their combined profit is lower than if
+neither had cut. The profit did not move from one shop to the other; part of it
+simply vanished. Other familiar cases are a lawsuit in which both sides pay
+lawyers, an arms race in which both sides pay for weapons that leave the balance
+of power unchanged, and a war in which both sides suffer damage.
+
+As with the positive-sum case, "negative" needs a baseline. The comparison is
+with what the players would have had if they had settled, walked away or never
+begun. Payoffs are measured relative to that starting point. In a lawsuit the
+natural baseline is the value of the dispute before anyone spends on it.
+
+Why would anyone enter such a game? There are three common reasons. First,
+each player may expect to gain relative to the other even if the total falls: if
+the rival's loss is bigger than a player's own, that player still comes out
+ahead. Second, each player may fear that the other will strike first, so that
+not fighting looks even worse. Third, the players may simply be unable to make
+an enforceable promise to stop. The Prisoner's Dilemma (Chapter III) is the
+standard pattern: it is a game in which each player's best reply, whatever the
+other does, leads to a result that is worse for both than another available
+result.
+
+A second pattern is escalation. In some games every step of the fight looks
+sensible on its own, because dropping out now means losing what has already been
+spent, while carrying on promises to recover it. Each step pushes the total down
+further. Martin Shubik's "dollar auction" is the best-known teaching example,
+and it is worked out in section 5.
+
+Two cautions keep the label honest. One concerns whose payoffs are counted. A
+price war is negative-sum for the two shops, but the shoppers gain from lower
+prices; if the shoppers are counted as players, the total may well be positive.
+So the sign of the sum depends on who is inside the game. The other concerns
+the zero-sum benchmark. Von Neumann and Morgenstern show how a general game
+can be extended with an extra, fictitious player who absorbs any gain or loss,
+so that the whole becomes zero-sum (section 56.2 of their book is titled "The
+fictitious player. The zero sum extension"). In that sense negative-sum is a
+statement about the chosen set of players, not a different kind of mathematics.
+
+The practical lesson is to ask what a fight costs both sides and whether an
+agreement, a rule change or a commitment could move everyone to a better
+outcome. The assumption that matters most is who the players are: remove or add
+a player and the sign of the sum can change.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Zero-sum theory treats conflict as costless. Real conflicts, such as strikes,
+wars and lawsuits, consume resources. Schelling argued that most conflicts are
+not pure opposition: the parties have a common interest in avoiding mutually
+damaging behaviour, such as a collision or a war that ruins both, and "winning"
+is usually a matter of doing well relative to one's own values, not of beating
+the other side outright (The Strategy of Conflict, chapter 1, source 4). The
+negative-sum label names the situation in which the fight itself wastes the
+prize, so that the strategic question becomes how to avoid or limit the waste.
+
+4. HISTORY
+- Antecedents: the idea that conflict costs both sides is much older than game
+  theory. Schelling (1960) discusses mutual losses in collisions, gang wars and
+  international war (source 4).
+- Formal frame: von Neumann and Morgenstern (1944) treat zero-sum games first
+  and general non-zero-sum games in a later chapter; a section on the fictitious
+  player extends a general game to a zero-sum game (table of contents, source
+  5).
+- Escalation game: Martin Shubik, "The Dollar Auction Game: A Paradox in
+  Noncooperative Behavior and Escalation", Journal of Conflict Resolution 15(1),
+  1971, pp. 109-111 (source 1). A later blog post describes it as the first
+  published discussion of the game (source 2).
+- The term "negative-sum" is a counterpart of "positive-sum", and the sources
+  consulted do not identify who first used it. No single originator is named.
+- Disputed origin: none of the sources consulted disputes the above.
+  Popularizer versus originator: Schelling and Shubik supply the strategic
+  analysis; the label is conventional.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation for "negative-sum". The framework is the
+sum of payoffs relative to a baseline b_i:
+
+   SUM over i of ( u_i(s) - b_i ) < 0
+
+A fight-versus-settle comparison is the standard form:
+
+   SUM over i of u_i(fight) < SUM over i of u_i(settle)
+
+Symbols: u_i is player i's payoff; s is the outcome reached; b_i is i's payoff
+at the baseline; fight and settle are two outcomes. In words: the group is
+worse off at the outcome reached than at the baseline, or worse off fighting
+than settling. As in [I.6], the comparison is meaningful only when payoffs are
+in comparable units such as money.
+Key theorems: none belong to the definition. The related result of von Neumann
+and Morgenstern is that a general game can be extended to a zero-sum game by
+adding a fictitious player (section 56.2, source 5; the proof is in the book).
+Assumptions: a stated baseline, a stated set of players, and payoffs that can be
+added.
+
+Fully worked numerical example (the Dollar Auction; rules as described in source
+2, arithmetic shown in full). An auctioneer sells a one-dollar bill (100 cents)
+to the highest bidder, but the second-highest bidder must also pay their bid.
+Net payoff of the winner = 100 - own bid. Net payoff of the loser = - own bid.
+So the bidders' combined net payoff is 100 - (winning bid) - (losing bid).
+- Small bids: A bids 10 and B bids 25. B wins and nets 100 - 25 = 75; A nets
+  -10.
+  Combined: 100 - 25 - 10 = 65, positive.
+- Bids reach A = 95 and B = 100. B wins and nets 100 - 100 = 0; A nets -95.
+  Combined: 100 - 100 - 95 = -95, negative.
+- Why the bidding goes on: at that point A can stop and lose 95, or bid 105. If
+  A bids 105 and wins, A nets 100 - 105 = -5, a loss of 5 instead of 95. So A
+  bids. Now B faces a bid of 105. B can stop and lose 100, or bid 110 and, if B
+  wins, lose only 10. So B bids. The same reasoning repeats at every step.
+- Total spent: with bids of 105 (A) and 100 (B), the auctioneer takes in 205 for
+  a bill worth 100, and the bidders' combined net payoff is 100 - 105 - 100 =
+  -105. Shubik reported that payments of 3 to 5 dollars for the one dollar were
+  not uncommon (as reported in source 2).
+The combined payoff is positive while the two bids add to less than 100, zero at
+exactly 100, and negative beyond it. Each step of the escalation is individually
+attractive, yet the sequence as a whole destroys value.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Situation: two neighbours disagree over a boundary hedge worth 1,000 to
+ whoever keeps it. Each hires a lawyer at a cost of 300.
+ Players: the neighbours. Choices: settle (split the hedge's value) or sue.
+ Incentives: keep the whole hedge.
+ How the theory explains it: if they settle, the combined payoff is 1,000. If
+ both sue, the prize is still 1,000 but they spend 600 on lawyers, so the
+ combined payoff is 400. That is lower than settling, so suing is negative-sum
+ relative to the settlement baseline. Each sues because each fears that the
+ other will, which is the Prisoner's Dilemma pattern.
+
+Example 2 - Business. DOCUMENTED teaching case.
+ Where taught: Yale ECON 159 Game Theory (Prof. Ben Polak), Lecture 1
+ "Introduction: Five First Lessons", Open Yale Courses:
+ https://oyc.yale.edu/node/992 (source 3).
+ Situation: the lecture discusses firms undercutting each other on price. Lower
+ prices are good for consumers but bad for the industry's profit, and the
+ lecture asks how firms might enforce a collusive agreement.
+ Players: the firms. Choices: hold price or undercut. Incentives: capture more
+ customers.
+ How the theory explains it: for the firms taken alone, the price cut lowers
+ their combined profit, which is the negative-sum pattern. The lecture's wider
+ lesson is that rational choices can lead to outcomes that are bad for the
+ players. Counting consumers as players changes the sign of the total, as noted
+ in section 2.
+
+Example 3 - History and technology. DOCUMENTED teaching case.
+ Where published: Shubik (1971), Journal of Conflict Resolution 15(1), 109-111
+ (source 1); described at https://conversableeconomist.com/2011/11/15/martin-shubiks-dollar-auction-game/
+ (source 2).
+ Situation: the dollar auction as played in demonstrations, with a bill sold
+ to the highest bidder and the runner-up also paying.
+ Players: the bidders. Choices: raise or stop. Incentive: avoid the loss
+ already incurred.
+ How the theory explains it: the combined net payoff turns negative once the two
+ bids exceed the prize, yet each additional bid is individually attractive, as
+ in section 5. The blog notes the view of an economics columnist that the bidder
+ who sticks it out longest is usually not the rational one. Schelling's chapter
+ 1
+ (source 4) treats mutually damaging conflict, including war, in the same spirit
+ as a situation with a shared interest in limiting loss.
+
+7. RELATIONSHIPS
+Generalises: nothing formal; it is the counterpart of positive-sum games
+([I.6]).
+Contrasts with: zero-sum games ([I.5]), where the total is fixed.
+Generalised by: variable-sum games in Schelling's sense, mixing conflict and
+common interest; and, through the fictitious player, by the zero-sum extension
+of a general game.
+Related: the Prisoner's Dilemma ([III.1]) and the tragedy of the commons
+([III.10]), which are negative-sum when the players' combined payoff falls at
+the equilibrium reached; the war of attrition ([III.16]), a contest in which
+both sides pay for waiting
+(Yale ECON 159 Lecture 20 is titled "Subgame Perfect Equilibrium: Wars of
+Attrition", source 6); and the Dollar Auction ([III.15]), the escalation game
+worked above. Normal and extensive form ([I.4]) are the two ways in
+which these games are written down.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The sign depends on who counts as a player and on the baseline.
+- A game can be negative-sum for the players and positive for outsiders, as in a
+  price war.
+- Negative-sum does not mean that fighting is irrational for each player; in
+  the Prisoner's Dilemma and the dollar auction each choice may be the best
+  reply.
+- It does not follow that every conflict is negative-sum: a strike or a threat
+  that is never carried out can leave both sides better off (source 4).
+- Summing payoffs needs comparable units ([I.3]).
+
+9. SOURCES
+ 1. Shubik, M. (1971). The Dollar Auction Game: A Paradox in Noncooperative
+    Behavior and Escalation. Journal of Conflict Resolution 15(1), 109-111. DOI
+    10.1177/002200277101500111.
+    https://econpapers.repec.org/RePEc:sae:jocore:v:15:y:1971:i:1:p:109-111
+    [PRIMARY]
+ 2. Conversable Economist (15 November 2011), "Martin Shubik's Dollar Auction
+    Game". https://conversableeconomist.com/2011/11/15/martin-shubiks-dollar-auction-game/
+    [SECONDARY]
+ 3. Yale ECON 159, Lecture 1 transcript (Open Yale Courses).
+    https://oyc.yale.edu/node/992 [PRIMARY]
+ 4. Schelling, T. C. The Strategy of Conflict, Harvard University Press (1960;
+    1980 edition), chapter 1. https://pdf.stafforini.com/schelling-1980-strategy-conflict.pdf
+    [PRIMARY]
+ 5. von Neumann, J. and Morgenstern, O., Theory of Games and Economic Behavior,
+    Princeton University Press, table of contents (sections 56 and 57).
+    https://press.princeton.edu/index%2Ephp/node/22377 [PRIMARY]
+ 6. Open Yale Courses, ECON 159 course page (lecture list).
+    https://oyc.yale.edu/node/668 [PRIMARY]
+================================================================================
+[I.8] SIMULTANEOUS VS SEQUENTIAL GAMES (static and dynamic games; move order; leader and follower)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+In a simultaneous game the players choose without knowing what the others have
+chosen, while in a sequential game they choose in turn and later movers can
+observe, and react to, earlier moves.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The same rules and the same payoffs can make very different games depending on
+one question: who knows what at the moment of choosing?
+
+Take two drivers who reach a one-lane bridge from opposite ends. If each decides
+without seeing the other's move, each has to guess. Both may rush on and meet in
+the middle, or both may hang back and block the bridge. Now change one thing:
+one driver is clearly ahead and the other can see it. The second driver simply
+waits.
+A smooth sequence has replaced a standoff. Nothing about the road, the cars or
+the drivers' wishes changed, only the order and the information.
+
+Simultaneous games are those where players commit before seeing the others'
+choices. "Simultaneous" does not need to mean "at the same instant". It means
+that nobody can see anyone else's choice before making their own, so sealed
+bids, or two shops setting next month's prices independently, count. In such a
+game the skill is prediction: what is the other player likely to do, given that
+they are trying to predict them? The usual answer is a profile of choices in
+which each player's choice is the best reply to the others, called a Nash
+equilibrium
+([II.3]).
+
+Sequential games are those in which the order is part of the game and later
+players see earlier moves. The skill here is anticipation. You think ahead to
+how the other player will respond to each of your options, then pick the option
+that leaves you best off after their response. The standard method is backward
+induction: start at the end of the game, work out what the last mover would do
+at each point, then step back one move and repeat. The result is a plan that is
+sensible at every stage, not just at the start (this idea is called subgame
+perfection).
+
+Order can be power or weakness. A first mover can sometimes commit to a course
+and force the others to adapt; this is the idea of a leader and follower, used
+in the Stackelberg model of competing firms. But the commitment has to be real:
+a mere announcement that can be reversed is not a commitment. In other games it
+is better to move second because you can watch and respond. In
+rock-paper-scissors you would love to peek at the other hand. So "going first is
+an advantage" is a half-truth, as Ben Polak puts it in his Yale lectures:
+whether first or second is better depends on the payoffs.
+
+The two forms also differ in how they are written down. A simultaneous game fits
+naturally into a payoff table (normal form, [I.4]). A sequential game is drawn
+as a tree (extensive form), because the tree records the order. Any sequential
+game can be turned into a table by treating a strategy as a complete plan for
+every situation that might arise, but the table hides the order and with it the
+question of whether threats are believable.
+
+Many real situations are mixtures. Some moves are simultaneous within a round,
+and rounds follow one another. Whether a game is "really" sequential can depend
+on information more than on the calendar: a move made earlier but kept secret
+works like a simultaneous move, and a move made later but visible to the other
+side works like a sequential one. Polak makes this point with a story about a
+spy planted in a rival's boardroom (section 6).
+
+The assumption that matters most is about observation. The distinction is not
+about clock time but about what each player can see before choosing; Chapter I
+returns to that in [I.9].
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Early game theory had two main ways to describe a game: a table of simultaneous
+choices and the extensive form. Analysis of sequential play needed a solution
+concept that respected the order of moves. A Nash equilibrium of the table form
+may rely on a threat that a player would not carry out when the time came.
+Telling the two timing structures apart makes it possible to ask which solution
+concept fits, and to see when commitment and credibility matter. Osborne's notes
+describe the difference: in a strategic game each player commits to a plan once,
+without knowing the others' choices, while in an extensive game the order of
+events is specified and players can reconsider at each decision (source 4).
+
+4. HISTORY
+- Leader and follower: the Stackelberg duopoly model, named for the economist
+  Heinrich von Stackelberg, is a standard textbook example of a sequential game
+  (Osborne, An Introduction to Game Theory, section 6.2, "Stackelberg's model of
+  duopoly", source 2). 
+- Backward induction and subgame perfection: Reinhard Selten's 1965 paper
+  "Spieltheoretische Behandlung eines Oligopolmodells mit Nachfragetraegheit"
+  (source 6) is cited as the source of the subgame perfect equilibrium concept
+  (source 7). 
+- Extensive form and perfect information: Kuhn's work on extensive games is the
+  standard reference ([I.4]); Zermelo's 1913 paper on chess is an early example
+  of backward-induction reasoning (see [I.9]).
+- Textbook form: Osborne devotes separate chapters to extensive games with
+  perfect information (5 to 7) and to Nash equilibrium of simultaneous games (2
+  to 4)
+  (source 2).
+- Disputed origin: none of the sources consulted disputes the above.
+  Originator versus popularizer: Stackelberg and Selten supply the models and
+  the solution concept; lecture courses such as Polak's popularise the lessons
+  about first-mover advantage.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation. The two frameworks are:
+
+Simultaneous (strategic) game: G = (N, {S_i}, {u_i}) as in [I.1]. A
+pure-strategy Nash equilibrium is a profile s* such that, for every player i,
+
+   u_i(s*_i, s*_-i) >= u_i(s_i, s*_-i)   for all s_i in S_i
+
+Symbols: s*_-i is the list of all players' choices except i's. In words: no
+player can gain by changing only their own choice.
+
+Sequential (extensive) game: a tree of histories in which each decision point
+belongs to a player. A strategy of player i assigns an action to every
+information set of i, so the number of pure strategies is
+
+   PRODUCT over information sets h of i of |A(h)|
+
+where A(h) is the set of actions at h. In a game of perfect information every
+history is its own information set (Osborne, source 3, sections 3.1 and 3.2).
+Backward induction solves a finite perfect-information game by working from the
+last decision back to the first; the result is a subgame perfect equilibrium.
+Textbooks state that such a game has a backward-induction equilibrium in pure
+strategies (source 5 lists the textbook versions; Osborne section 5.5, source
+2).
+Assumptions: finite game; players know the tree; each maximises their payoff.
+
+Fully worked numerical example (invented numbers, standard Stackelberg model;
+the formulas follow the quantity game described in Yale Lecture 14, source 1,
+and all arithmetic shown in full). Two firms sell the same good. Price P = A -
+B(q1 + q2), with A = 100, B = 1, constant cost c = 10 per unit.
+Simultaneous (Cournot): each firm's best reply to the other's q is
+q = (A - c - B q_other) / (2B). In equilibrium q1 = q2 = (A - c)/(3B) = 90/3 =
+30. Total 60, price 100 - 60 = 40, profit each (40 - 10) x 30 = 900. Combined:
+    1,800.
+Sequential (Stackelberg): firm 1 chooses q1 first; firm 2 observes it and
+replies q2 = (90 - q1)/2. Firm 1 then maximises (100 - q1 - (90 - q1)/2 - 10) x
+q1 = (45 - q1/2) x q1, which gives q1 = 45. Then q2 = (90 - 45)/2 = 22.5. Total
+67.5, price 100 - 67.5 = 32.5.
+Profits: firm 1 (32.5 - 10) x 45 = 1,012.5; firm 2 (32.5 - 10) x 22.5 = 506.25.
+Combined: 1,518.75.
+Comparison: the leader earns 1,012.5 against 900 under simultaneous play, the
+follower 506.25 against 900, total output rises from 60 to 67.5 and price falls
+from 40 to 32.5. These match the pattern that Yale Lecture 14 describes: leader
+output (A - c)/(2B) against (A - c)/(3B), follower output (A - c)/(4B) against
+(A - c)/(3B). Strategy count: if each firm can choose among 2 quantities, the
+follower in the sequential game has 2 x 2 = 4 plans (one per leader move) while
+the simultaneous game has 2 choices per firm.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. DOCUMENTED teaching case (topics named in the
+lecture).
+ Where taught: Yale ECON 159 (Prof. Ben Polak), Lecture 14 "Backward Induction:
+ Commitment, Spies, and First-Mover Advantages":
+ https://oyc.yale.edu/economics/econ-159/lecture-14 (source 1).
+ Situation: the lecture lists rock-paper-scissors, where you would rather move
+ second, and cut-and-choose division of a cake, where neither mover has an
+ advantage, as cases in which first-mover advantage is not automatic.
+ Players: two people. Choices: a hand or a cut and a pick. Incentives: win, or
+ get the larger share.
+ How the theory explains it: in rock-paper-scissors the second mover sees the
+ first move and wins; in cut-and-choose the cutter, knowing the other will pick
+ the larger piece, cuts evenly.
+
+Example 2 - Business. DOCUMENTED teaching case.
+ Where taught: the same lecture (source 1). Polak starts from the simultaneous
+ quantity game with linear demand and then lets one firm move first.
+ Situation: two firms deciding how large a plant to build; the lecture adds a
+ spy planted in one firm's boardroom who is discovered by the other.
+ Players: the two firms. Choices: output or plant size. Incentives: profit.
+ How the theory explains it: the first mover's output rises and the second's
+ falls
+ (section 5). Commitment needs a real, sunk cost, such as a built plant, not
+ an announcement. The spy story shows that who is "first" depends on who can see
+ what: the rival, knowing the spy will report its choice, can use the leak
+ strategically.
+
+Example 3 - Technology. ILLUSTRATIVE (invented teaching scenario).
+ Situation: a strategy video game can be played in turns, where each side sees
+ the other's last move, or with simultaneous orders, where both sides secretly
+ submit moves and they are revealed together.
+ Players: two game players. Choices: attack or defend each turn. Incentive: win.
+ How the theory explains it: with the same unit strengths, turn-based play
+ rewards the player who can look ahead and reacts to what has been revealed
+ (a sequential game solved by backward induction), while simultaneous orders
+ reward guessing and mixing unpredictably (a simultaneous game). The invented
+ numbers of the game do not matter; the order and information do.
+
+7. RELATIONSHIPS
+Generalises: nothing; timing is one axis of classification ([I.12]).
+Generalised by: games with both kinds of moves in different stages, called
+multistage games, and games with imperfect information in which some moves are
+hidden ([I.9]).
+Related: the normal and extensive forms ([I.4]), backward induction ([II.8]) and
+subgame perfect equilibrium ([II.9]), Stackelberg competition ([III.20]) against
+Cournot competition ([III.18]), commitment and credible threats (Yale Lectures
+14 and 15, source 1). A lecture on first-mover and second-mover advantage in
+oligopoly (source 8) compares the leader's profit with its Cournot profit.
+Differs from nearby ideas: "sequential" is about observed order, and "perfect
+information" ([I.9]) is the property that each mover sees all earlier moves; a
+simultaneous game is the case with unobserved moves.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Simultaneous does not mean at the same instant; it means unobserved.
+- First mover advantage is not general. It depends on payoffs and on whether the
+  commitment is credible.
+- More information can hurt a player, as in the spy story.
+- Backward induction assumes players are rational and know that others are
+  rational ([I.2]); real play can differ.
+- Turning a tree into a table loses the order and can hide non-credible threats.
+
+9. SOURCES
+ 1. Yale ECON 159, Lecture 14 "Backward Induction: Commitment, Spies, and
+    First-Mover Advantages" (Open Yale Courses).
+    https://oyc.yale.edu/economics/econ-159/lecture-14 [PRIMARY]
+ 2. Osborne, M. J. An Introduction to Game Theory, Oxford University Press,
+    2004, table of contents.
+    https://www.economics.utoronto.ca/osborne/igt/TOC.HTM [PRIMARY]
+ 3. Osborne, M. J. "Strategic and extensive games" (2006), sections 2 and 3.
+    https://www.economics.utoronto.ca/public/workingPapers/tecipa-231-1.pdf
+    [PRIMARY]
+ 4. Osborne and Rubinstein, A Course in Game Theory, MIT Press 1994,
+    introduction. https://www.economics.utoronto.ca/osborne/cgt/INTRO.HTM
+    [PRIMARY]
+ 5. Eichhorn, C. "Der Beginn der Formalen Spieltheorie: Zermelo (1913)" (2004;
+    lists textbook versions of the backward-induction result).
+    https://www.math.lmu.de/~spielth/artikel/Zermelo.pdf [SECONDARY]
+ 6. Selten, R. (1965). Spieltheoretische Behandlung eines Oligopolmodells mit
+    Nachfragetraegheit (bibliographic record).
+    https://econbiz.de/Record/spieltheoretische-behandlung-eines-oligopolmodells-mit-nachfragetr%C3%A4gheit-selten-reinhard/10002792917
+    [PRIMARY]
+ 7. Document hosted at nobelprize.org citing Selten (1965) for subgame perfect
+    equilibrium. https://nobelprize.org/uploads/2018/06/selten-lecture.pdf
+    [SECONDARY]
+ 8. Matsumura, T. Oligopoly Theory, lecture 5 "First-Mover and Second-Mover
+    Advantage" (slides). https://web.iss.u-tokyo.ac.jp/~matsumur/OT5DFS2022.pdf
+    [PRIMARY]
+================================================================================
+[I.9] PERFECT, IMPERFECT, COMPLETE AND INCOMPLETE INFORMATION (information structure of a game)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A game has perfect information when every player sees all earlier moves before
+choosing, and complete information when the players' options and payoffs are
+common knowledge; the opposite cases are imperfect and incomplete information.
+
+2. PLAIN-LANGUAGE EXPLANATION
+"Information" in game theory answers two separate questions that everyday speech
+runs together.
+
+The first question is about the past: when it is a player's turn, does that
+player know everything that has been played so far? If yes, the game has perfect
+information. Chess is the standard example: both players see the whole board and
+every earlier move. If no, the game has imperfect information. Card games are
+the standard example: in poker you do not see the cards the others hold, and in
+a game where players move at the same time nobody sees the others' choices
+before making their own. The word "perfect" is technical. It says nothing about
+how good the information is, only that no earlier move is hidden.
+
+The second question is about the rules and the players: does a player know the
+structure of the game, including what each player wants and what they can do? If
+everyone's options and payoffs are common knowledge (everyone knows them,
+everyone knows that everyone knows them, and so on, as in [I.2]), the game has
+complete information. If at least one player is unsure about another's payoffs,
+options or type, the information is incomplete. A buyer who does not know
+whether a used car is sound, or a firm that does not know whether a rival's
+costs are high or low, faces incomplete information.
+
+These two questions are independent. Chess has both perfect and complete
+information. A card game with fixed, public rules has imperfect information (the
+cards are hidden) but is complete, because everyone knows the rules, the
+payoffs and the way the deal is made. A sealed-bid auction in which each bidder
+privately knows their own valuation has both imperfect information (bids are
+simultaneous) and incomplete information (valuations are private). There are
+also games with perfect information in which someone's payoffs are private, such
+as a sequential bargaining where moves are all visible but a seller's costs are
+not.
+
+Incomplete information was a long-standing obstacle, because it seemed to need
+an endless tower of beliefs: what A thinks B wants, what A thinks B thinks A
+wants, and so on. John Harsanyi showed how to remove the tower. Model the
+unknown features as a "type" for each player, add a first move by chance (often
+called "nature") that draws every player's type according to a probability
+distribution, tell each player only their own type, and treat the result as a
+game of imperfect information. Beliefs about others are then obtained by
+conditioning the probability distribution on one's own type, using Bayes' rule.
+A game built in this way is called a Bayesian game (Chapter V).
+
+The value of the distinction is that it tells you which tool to use. With
+perfect information and a finite game you can work backward from the end. With
+imperfect information you must reason about what a player could be thinking at
+each point, using "information sets", the groups of positions a player cannot
+tell apart. With incomplete information you need beliefs and types.
+
+One caution is about vocabulary. Many writers use "perfect" and "complete"
+loosely or interchangeably, and some texts use "complete information" for
+what is here called perfect. The distinction used in this entry is the common
+one, but always check which meaning an author intends. The most important
+assumption in the Bayesian approach is that the probability distribution over
+types is common knowledge among the players, the so-called common prior.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Two problems. For extensive games, the first was to say precisely what a player
+knows when moving; Osborne's notes define perfect information as the case in
+which each player, when choosing, knows all actions chosen previously, and
+imperfect information through a partition of the histories where a player moves
+(source 1). For games in which players lack information about each other's
+payoffs, Harsanyi's 1967 paper set out to develop a theory for games where
+players are uncertain about payoffs, available strategies or what others know,
+by giving each player a subjective probability distribution over the
+possibilities (source 2). The Harsanyi device replaces such a game by one of
+complete information, in which nature moves first.
+
+4. HISTORY
+- Perfect information in games: Zermelo (1913), "Ueber eine Anwendung der
+  Mengenlehre auf die Theorie des Schachspiels", Proceedings of the Fifth
+  International Congress of Mathematicians, vol. 2, pp. 501-504, is treated as
+  the start of formal game theory by one German-language account (source 4).
+  Von Neumann and Morgenstern (1944) have a section "Games with perfect
+  information" with subsections on chess (source 5).
+- Imperfect information and information sets: the extensive-form treatment was
+  developed in the 1950s by Kuhn ([I.4]); Osborne's introduction says that the
+  models of imperfect information were developed mainly in the 1980s and are
+  less mature than the perfect-information models (source 7).
+- Incomplete information: John C. Harsanyi, "Games with Incomplete Information
+  Played by 'Bayesian' Players, I-III", Management Science. Part I, "The Basic
+  Model", is 14(3), 1967, pp. 159-182, DOI 10.1287/mnsc.14.3.159 (source 2).
+  Parts II and III appeared in 1968 in the same journal. Part II shows that Nash
+  equilibria of the "Bayes-equivalent" game give "Bayesian equilibrium points"
+  of the original game; Part III studies the basic probability distribution.
+- Later textbook forms: Osborne, An Introduction to Game Theory, Chapter 9
+  "Bayesian Games" and Chapter 10 "Extensive Games with Imperfect Information"
+  (source 8); MIT 14.126 Game Theory, Mihai Manea's Bayesian games slides
+  (source 3).
+- Disputed origin: none of the sources consulted disputes the above.
+  Originator versus popularizer: Zermelo, Kuhn and Harsanyi are the originators
+  of the three ideas; textbooks and lecture courses popularise the vocabulary.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation; the frameworks are the extensive form
+and the Bayesian game.
+
+Extensive form. An information set of player i is a set of histories that i
+cannot distinguish; the same actions must be available at each history in the
+set.
+Perfect information: every information set contains exactly one history.
+
+Bayesian game (as in source 3). A set of players; for each player a set of types
+T_i; a parameter (state) space; a common prior p over parameters and type
+profiles; actions; and payoffs u_i(actions, state). Each player knows only their
+own type t_i. Belief of type t_i about the others' types:
+
+   mu_i(t_-i | t_i) = p(t_i, t_-i) / SUM over t'_-i of p(t_i, t'_-i)
+
+A Bayesian Nash equilibrium is a strategy profile in which every type of every
+player picks an action that maximises expected payoff given that belief and the
+others' strategies; equivalently, it is a Nash equilibrium of the interim game
+in which each type is a separate player (source 3). The Bayes-equivalent game
+replaces incomplete information by complete information plus an initial chance
+move (source 2).
+Bayes' rule for updating beliefs after observing a message m:
+
+   P(type | m) = P(m | type) x P(type) / P(m)
+
+Assumptions: the structure of types and the prior are common knowledge (the
+common prior assumption); players are rational ([I.2]).
+
+Fully worked numerical example (ILLUSTRATIVE; invented numbers, arithmetic shown
+in full). Player 1 is Strong with probability 0.4 and Weak with probability 0.6;
+only player 1 knows which. A Strong player chooses Raise with probability 0.9
+and a Weak player chooses Raise with probability 0.3. Player 2 sees a Raise.
+   P(Raise) = 0.4 x 0.9 + 0.6 x 0.3 = 0.36 + 0.18 = 0.54
+   P(Strong | Raise) = 0.36 / 0.54 = 2/3, about 0.667
+If instead player 1 plays Check, then P(Check) = 0.4 x 0.1 + 0.6 x 0.7 = 0.04 +
+0.42 = 0.46 and P(Strong | Check) = 0.04 / 0.46 = 0.087, about 0.09.
+Seeing Raise lifts the belief that player 1 is Strong from 0.40 to 0.67; seeing
+Check lowers it to 0.09. The game is of incomplete information (player 2 does
+not know player 1's type) but becomes a game of imperfect information once
+nature moves first.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Where taught: Yale ECON 159 Lecture 18 is titled "Imperfect Information:
+ Information Sets and Sub-Game Perfection" (course page, source 6); the
+ lecture's content is not described here.
+ Situation: a board game in which each player holds a hidden row of tiles but
+ all rules and scoring are public.
+ Players: two players. Choices: which tile to guess. Incentive: win.
+ How the theory explains it: imperfect information, because the tiles are
+ hidden, but complete information, because the rules and payoffs are common
+ knowledge. Each player must reason over the positions that cannot be told apart
+ (an information set).
+
+Example 2 - Business. ILLUSTRATIVE (invented teaching scenario).
+ Where taught: Yale ECON 159 Lecture 23 is titled "Asymmetric Information:
+ Silence, Signaling and Suffering Education" (source 6); the lecture's content
+ is not described here, and the scenario below is invented.
+ Situation: a seller knows whether a used car is sound; the buyer does not.
+ Players: seller and buyer. Choices: price asked, buy or not. Incentive: profit
+ and savings.
+ How the theory explains it: incomplete information, since the buyer does not
+ know the seller's type or the car's value. In Harsanyi's model nature first
+ draws the car's quality; the seller sees it, the buyer does not, and the buyer
+ reasons by Bayes' rule from the price asked, as in section 5. Chapter V
+ develops adverse selection.
+
+Example 3 - History. DOCUMENTED.
+ Where published: Zermelo (1913) on chess (source 4), and von Neumann and
+ Morgenstern (1944), "Games with perfect information" with a subsection
+ "Application to Chess" (source 5, table of contents).
+ Situation: chess, in which both players see the whole board and every move.
+ Players: White and Black. Choices: legal moves. Incentive: win.
+ How the theory explains it: chess is a finite game of perfect information, so
+ working backward from the end applies to it; the sources show that textbooks
+ state the result in different forms, for example that one side can force a win
+ or both can force a draw (source 4). That the full chess tree cannot actually
+ be solved by a person is a practical point, not a theoretical one.
+
+7. RELATIONSHIPS
+Generalises: perfect information is a special case of imperfect information (all
+information sets are single histories), and complete information is a special
+case of incomplete information (all types are known).
+Generalised by: Bayesian games and signaling games (Chapter V); games with
+unobserved moves such as simultaneous games ([I.8]).
+Related: common knowledge ([I.2]); the normal and extensive forms ([I.4]);
+subgame perfection ([II.9]); perfect Bayesian equilibrium ([II.12]); Bayesian
+games ([V.1]);
+adverse selection ([V.3]).
+Differs from nearby ideas: simultaneity is one source of imperfect information;
+hidden cards are another. Incomplete information is about payoffs and types, not
+about moves.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Perfect and complete are different properties; some texts blur them.
+- "Perfect" does not mean good information.
+- The Harsanyi approach depends on a common prior over types; where players hold
+  inconsistent beliefs the standard model does not apply directly (Harsanyi's
+  paper treats that case separately, source 2).
+- Modelling private information as a probability distribution is a choice; it
+  does not tell you where the distribution comes from.
+- Osborne notes that models of imperfect information are less mature than
+  those of perfect information (source 7).
+
+9. SOURCES
+ 1. Osborne, M. J. "Strategic and extensive games" (2006), sections 3.1 and 3.2.
+    https://www.economics.utoronto.ca/public/workingPapers/tecipa-231-1.pdf
+    [PRIMARY]
+ 2. Harsanyi, J. C. (1967). Games with Incomplete Information Played by
+    "Bayesian" Players, I-III, Part I: The Basic Model. Management Science
+    14(3), 159-182. DOI 10.1287/mnsc.14.3.159.
+    https://econpapers.repec.org/RePEc:inm:ormnsc:v:14:y:1967:i:3:p:159-182
+    [PRIMARY]
+ 3. Manea, M. MIT OpenCourseWare 14.126 Game Theory (Spring 2016), "Bayesian
+    Games". https://ocw.mit.edu/courses/14-126-game-theory-spring-2016/6c5872fe3409e4c0c10343b695347b4a_MIT14_126S16_bayesian.pdf
+    [PRIMARY]
+ 4. Eichhorn, C. "Der Beginn der Formalen Spieltheorie: Zermelo (1913)" (2004).
+    https://www.math.lmu.de/~spielth/artikel/Zermelo.pdf [SECONDARY]
+ 5. von Neumann, J. and Morgenstern, O., Theory of Games and Economic Behavior,
+    Princeton University Press, table of contents (sections 15 and 18).
+    https://press.princeton.edu/index%2Ephp/node/22377 [PRIMARY]
+ 6. Open Yale Courses, ECON 159 course page (lecture list).
+    https://oyc.yale.edu/node/668 [PRIMARY]
+ 7. Osborne and Rubinstein, A Course in Game Theory, MIT Press 1994,
+    introduction. https://www.economics.utoronto.ca/osborne/cgt/INTRO.HTM
+    [PRIMARY]
+ 8. Osborne, M. J. An Introduction to Game Theory, Oxford University Press,
+    2004, table of contents. https://www.economics.utoronto.ca/osborne/igt/TOC.HTM
+    [PRIMARY]
+================================================================================
+[I.10] SINGLE, TWO AND MULTI-PLAYER GAMES (number of players; n-person games; coalition games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Games are classed by how many players they have: with one player there is only a
+decision against nature, with two there is a head-to-head interaction, and with
+three or more there are also coalitions, majorities and crowd effects.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The number of decision-makers changes the character of a game more than almost
+any other feature.
+
+Start with one player. A single decision-maker who faces only chance or fixed
+surroundings, such as someone choosing whether to carry an umbrella given a
+weather forecast, has a decision problem, not a game in the strict sense. The
+result depends on the person's choice and on chance, but no one else is choosing
+in reply. Expected utility theory ([I.3]) is the toolkit. In game theory, chance
+is often written as a pseudo-player called nature that moves according to fixed
+probabilities and has no goals. So a one-player model is a useful limiting case,
+and the tools of games begin to matter when a second decision-maker appears.
+
+With two players the situation is clean. Every outcome is shaped by exactly two
+sets of choices, and there is only one possible partnership: the two together.
+Pure conflict is possible (zero-sum, [I.5]), as is pure common interest and
+everything in between. Many of the central results of the subject, such as the
+theory of zero-sum games, concern two players, and von Neumann and Morgenstern
+treat two-person zero-sum games before they turn to three persons.
+
+With three players something new appears: coalitions. Two of the players can
+team up against the third. Picture three people who must decide by majority vote
+how to split a prize. Any two can outvote the remaining one and share the
+prize between them. But the third can then offer one of the pair a better share
+to switch sides, and the pair is broken. A deal that looks stable can always be
+undone by a better offer from outside it. This is the heart of coalition
+theory: with three or more players, the question is not only what each should
+do, but who will cooperate with whom, and on what terms.
+
+The numbers grow fast. A group of n players can form 2^n - 1 non-empty groups
+(coalitions), and there are n(n - 1)/2 possible pairs. Three players have 7
+possible coalitions; ten players have 1,023. The mathematics of cooperative
+games
+(Chapter VI) is organised around this explosion.
+
+With many players, the picture changes again. When there are thousands of
+travellers choosing routes, or customers choosing which fashion to follow, no
+single individual matters much, and the interesting questions concern the
+group: free riding (everyone prefers others to pay), coordination (everyone
+prefers to do what others do), and long-run change in the population's
+behaviour. For such settings, tools such as evolutionary game theory (Chapter
+IV) are used, in which strategies spread through a population according to how
+well they do.
+
+The classification is a convenience, not a law. "Two players" often hides more:
+a firm may be a team, a country may be several factions. And a many-player
+problem may sometimes be modelled as a game between one individual and "the
+crowd". Whenever a model decides who counts as a player, it makes the same
+modelling choice described in [I.1].
+
+The assumption that matters most is that each player is treated as a single
+decision-maker with one set of goals. Counting players is only as sensible as
+that assumption.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The theory of two-person zero-sum games is complete and elegant, but it does not
+extend directly to three or more players, because the possibility of coalitions
+introduces a new kind of strategic reasoning. Von Neumann and Morgenstern
+devote a chapter to zero-sum three-person games (Chapter V, with sections
+"Coalitions", "The simple majority game of three persons" and "The general
+case"), then a general theory for n persons built around the characteristic
+function
+(Chapter VI), and remarks on games with five or more participants (Chapter VIII)
+(table of contents, source 2). Counting players, and noticing what changes with
+each additional one, organises that progression.
+
+4. HISTORY
+- Origin of the n-player framework: John von Neumann and Oskar Morgenstern,
+  Theory of Games and Economic Behavior, Princeton University Press, 1944. The
+  table of contents (source 2) lists Chapter V "Zero-Sum Three-Person Games",
+  Chapter VI "Formulation of the General Theory: Zero-Sum n-Person Games",
+  with the sections "The Characteristic Function" and "Groups, Symmetry and
+  Fairness", and Chapter XI "General Non-Zero-Sum Games".
+- Textbook treatments: Osborne, An Introduction to Game Theory (Oxford
+  University Press, 2004), has a chapter on coalitional games and the core
+  (Chapter 8) and one on evolutionary equilibrium (Chapter 13) (source 3).
+  Lecture notes in the coalitional framework define a game by a set of players N
+  and a function v that gives each coalition a value (KTH, source 1).
+- Large populations: Yale ECON 159 Lectures 11 and 12 are titled "Evolutionary
+  Stability" (source 4).
+- Disputed origin: none of the sources consulted disputes the above.
+  Originator versus popularizer: von Neumann and Morgenstern are the originators
+  of the coalition framework; the counting of players as a classification axis
+  is a textbook convention without a single originator.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation for the classification. The mathematics
+that depends on the number of players is the following.
+
+Players and coalitions: N = {1, ..., n}. The number of non-empty coalitions is
+
+   2^n - 1
+
+The number of pairs is
+
+   n(n - 1) / 2
+
+Symbols: n is the number of players. In words: the number of groups grows
+exponentially, while the number of pairs grows quadratically.
+Coalitional game with transferable payoff: a pair <N, v>, where v(S) is a real
+number for each coalition S, the payoff S can secure alone (source 1). The core
+is the set of allocations x that give each coalition S at least v(S) in total
+and give the group as a whole exactly v(N).
+Assumptions: payoff can be transferred between players; the value of a coalition
+does not depend on what outsiders do (source 1).
+
+Fully worked numerical example (the three-player majority game, as in the KTH
+lecture notes, source 1; computations shown in full).
+Define v(N) = 1, v(S) = 1 for each pair S, v(S) = 0 for each single player.
+Count of coalitions: 2^3 - 1 = 7 (3 singles, 3 pairs, 1 grand coalition). Pairs:
+3 x 2 / 2 = 3.
+The core is empty. A core allocation x = (x1, x2, x3) would need x1 + x2 >= 1,
+x1 + x3 >= 1 and x2 + x3 >= 1. Adding the three conditions gives 2(x1 + x2 + x3)
+>= 3, so x1 + x2 + x3 >= 1.5. But the core requires x1 + x2 + x3 = v(N) = 1,
+which contradicts that. No split is immune to a pair breaking away.
+The Shapley value is (1/3, 1/3, 1/3). Look at the 6 orders in which the three
+players can join. A player adds value 1 only when joining second (the pair then
+has value 1 against 0 for the single player). Joining first or third adds 0.
+Each player joins second in 2 of the 6 orders, so each gets 2/6 = 1/3.
+Growth of coalitions: n = 2, 3, 4, 5, 10 give 3, 7, 15, 31, 1,023 coalitions and
+1, 3, 6, 10, 45 pairs.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Situation: three housemates vote on how to spend 30 pounds of shared money; any
+ two can agree on a split and the third gets nothing.
+ Players: the three housemates. Choices: whom to team up with and what split to
+ offer. Incentive: get as much as possible.
+ How the theory explains it: this is the majority game of section 5 with the pot
+ scaled to 30. Suppose A and B agree to split 15-15. C can offer A 16 and keep
+ 14 for C. A gains by accepting. Then B can offer C 15 and keep 15, and so on.
+ Any pair's shares add up to at most 30 and the three pairs together would need
+ 90, though only 60 is available, so the core is empty and no split is stable.
+
+Example 2 - Business and policy. ILLUSTRATIVE (invented teaching scenario) on a
+ documented course topic.
+ Where taught: Yale ECON 159 Lecture 5 "Nash Equilibrium: Bad Fashion and Bank
+ Runs": https://oyc.yale.edu/node/668 (source 4). The lecture's content is not described here.
+ Situation: thousands of depositors each decide whether to withdraw savings from
+ a bank, and each prefers to do what the others do.
+ Players: depositors. Choices: withdraw or stay. Incentive: keep savings safe.
+ How the theory explains it: with many players each one matters little, so the
+ analysis focuses on what is best for an individual given the crowd, and the
+ pattern of coordination. The numbers in the scenario are not claimed.
+
+Example 3 - History and technology. DOCUMENTED.
+ Where published: von Neumann and Morgenstern (1944), Chapter V, with the
+ sections "Coalitions" and "The simple majority game of three persons" (source
+ 2, table of contents).
+ Situation: the founding text of the subject analyses a three-person game in
+ which any two players can form a winning coalition.
+ Players: three persons. Choices: whom to join. Incentive: share of the prize.
+ How the theory explains it: the introduction of a third player makes coalitions
+ the central question. The text's solution theory for such games is treated in
+ the book; its details lie outside this entry.
+
+7. RELATIONSHIPS
+Generalises: decision theory generalises to games when a second decision-maker
+appears ([I.3]).
+Generalised by: cooperative and coalitional games ([VI.1]), the core ([VI.2])
+and the Shapley value ([VI.3]); public goods and the tragedy of the commons
+(Chapter III); evolutionary game theory ([IV.7]).
+Related: zero-sum games ([I.5]) are fully solved for two players, while with
+three or more players coalitions can matter even in zero-sum games, which is why
+the two-player and n-player cases differ.
+Differs from nearby ideas: the number of players is a structural axis; it is not
+the same as cooperative versus non-cooperative, which concerns whether binding
+agreements are possible ([I.12]).
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- A "player" is a modelling choice; groups may be counted as one or many.
+- Two-player results (such as the minimax theorem) do not carry over to three or
+  more players without further assumptions.
+- The 2^n - 1 count means that explicit coalition models become impractical for
+  large n.
+- "Many players" does not always mean weak players; a few large players can
+  dominate a crowd.
+- The Shapley value and the core answer different questions; the core can be
+  empty while the Shapley value always exists.
+
+9. SOURCES
+ 1. Dan, G. KTH, Computational Game Theory, Lecture 9 (coalitional games with
+    transferable payoff; three-player majority game).
+    https://people.kth.se/~gyuri/teaching/FEP3301/Material/Lecture_09.pdf
+    [PRIMARY]
+ 2. von Neumann, J. and Morgenstern, O., Theory of Games and Economic Behavior,
+    Princeton University Press, table of contents.
+    https://press.princeton.edu/index%2Ephp/node/22377 [PRIMARY]
+ 3. Osborne, M. J. An Introduction to Game Theory, Oxford University Press,
+    2004, table of contents. https://www.economics.utoronto.ca/osborne/igt/TOC.HTM
+    [PRIMARY]
+ 4. Open Yale Courses, ECON 159 course page (lecture list).
+    https://oyc.yale.edu/node/668 [PRIMARY]
+================================================================================
+[I.11] SHORT-TERM VS LONG-TERM GAMES (one-shot and repeated games; the shadow of the future)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A short-term (one-shot) game is played once, so that today's choice has no
+consequence for the future, while a long-term (repeated) game is played again
+and again, so that today's behaviour can be rewarded or punished tomorrow.
+
+2. PLAIN-LANGUAGE EXPLANATION
+How long a game lasts can change what sensible players do, even when the
+payoffs of each round stay the same.
+
+Consider a stall at a tourist crossing and a baker in your own street. Both may
+be tempted to overcharge. The stall will probably never see that customer again;
+a bad deal costs nothing later. The baker will see the same customers every
+week, and word spreads. The baker's incentive to deal honestly comes from the
+future. Same people, same temptation, different length of game.
+
+Game theory makes this precise with the Prisoner's Dilemma (Chapter III). In one
+round, each player does better by defecting whatever the other does, so both
+defect and both end worse off than if they had cooperated. Now repeat the game.
+If the players will meet again, they can make today's move depend on the
+history: "cooperate as long as the other player does; after any defection,
+defect forever." That threat is called a grim trigger strategy. It works when
+the future matters enough. Two things measure how much: how likely the game is
+to continue, and how much a player values tomorrow compared with today. Game
+theorists combine the two in a single number between 0 and 1 called the discount
+factor, written delta. A player with delta close to 1 is patient and cares about
+the future; a player with delta close to 0 cares only about now. Robert Axelrod
+called the effect of the future on today's choices the shadow of the future.
+
+The length of the game matters in a subtle way. If the game has a known last
+round, cooperation tends to unravel from the end. In the last round there is
+no future, so each player defects. Knowing that, the players defect in the round
+before, and so on back to the first round. This is a backward-induction argument
+([I.8]). Ben Polak makes the point in his Yale lectures, linking it to
+lame-duck leaders, employees close to retirement and relationships with a known
+end date. Cooperation is sustained when the end is uncertain: the game may stop,
+but nobody knows when. A coin toss that decides whether the game continues is
+the standard model.
+
+A famous experiment brought the idea to wide attention. Axelrod invited experts
+to submit computer programs to play the repeated Prisoner's Dilemma against each
+other. The simplest entry won: Tit for Tat, which cooperates on the first move
+and then copies the opponent's previous move. Axelrod credited its success to
+four properties: it avoids unnecessary conflict, it responds to defection, it
+forgives, and its behaviour is easy to read.
+
+A broad mathematical result, the folk theorem, states that when players are
+patient enough, a very large range of outcomes, including cooperation, can be
+sustained as equilibria of the repeated game (Chapter IV). That is a statement
+about what is possible, not about what will happen: many outcomes become
+possible, and something else must pick among them.
+
+The practical lesson is to ask before any interaction: how many rounds, with
+whom, and who is watching? One-shot, anonymous settings reward opportunism,
+while repeated and visible ones reward consistency and trust. A caution that
+matters most is that the length of the game is as much about expectations as
+about the calendar: what counts is whether the players expect to meet again and
+whether they can recognise and punish a defector.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+In a one-shot Prisoner's Dilemma, rational players defect, which does not fit
+the frequent observation that people and firms do cooperate when they deal with
+each other repeatedly. Repeated-game theory explains how cooperation can be
+sustained without outside enforcement: Axelrod's summary is that cooperation can
+emerge among egoists when the next encounter matters enough, and that players
+need not be altruistic, trust each other, communicate or be overseen by a
+central authority
+(source 2).
+
+4. HISTORY
+- Computer tournaments: Robert Axelrod ran two tournaments of repeated
+  Prisoner's Dilemma strategies. In his own account Tit for Tat won the first,
+  and a second tournament with 62 entries was also won by Tit for Tat (source
+  3).
+- Biological extension: Axelrod and William D. Hamilton, "The Evolution of
+  Cooperation", Science 211, 1390-1396 (1981) (source 3; ADS record, source 6),
+  which received the AAAS Newcomb Cleveland Prize (source 3).
+- Book: Robert Axelrod, The Evolution of Cooperation, Basic Books, New York,
+  1984 (source 3).
+- Theorem: Drew Fudenberg and Eric Maskin, "The Folk Theorem in Repeated Games
+  with Discounting or with Incomplete Information", Econometrica 54(3), 1986,
+  pp. 533-554 (source 4).
+- Teaching: Yale ECON 159 Lectures 21 and 22, "Repeated Games" (sources 1, 5).
+- Disputed origin: the sources consulted do not name a single originator of the
+  folk theorem and do not dispute the dates above.
+  Originator versus popularizer: Fudenberg and Maskin supply the discounted
+  theorem; Axelrod popularised the idea with tournaments and a widely read book.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation; the framework is the repeated game. Let
+the stage game be a Prisoner's Dilemma with payoffs T (temptation: defect
+against a cooperator), R (reward: both cooperate), P (punishment: both defect)
+and S
+(sucker), with T > R > P > S. Let delta be the discount factor.
+
+Value of cooperating forever:   R / (1 - delta)
+Value of defecting once against a grim-trigger opponent, then getting P forever:
+   T + delta x P / (1 - delta)
+Cooperation is sustainable when the first is at least the second, which
+rearranges to
+
+   delta >= (T - R) / (T - P)
+
+Derivation: R / (1 - delta) >= T + delta P / (1 - delta); multiply by (1 -
+delta) to get R >= T (1 - delta) + delta P; so delta (T - P) >= T - R.
+Symbols: T, R, P, S are stage-game payoffs; delta is the discount factor, equal
+to the probability of continuing when the game stops by a coin toss. In words:
+the more tempting the defection (large T - R) and the weaker the punishment
+(small T - P), the more patient the players must be.
+Folk theorem (informal statement of the result associated with Fudenberg and
+Maskin, source 4): under suitable conditions, any outcome in which each player
+gets more than the least the others can hold them to can be sustained as a
+subgame perfect equilibrium of the repeated game when delta is close enough to
+1. The full statement and conditions are in the paper and in [IV.2].
+Finite-horizon unravelling: if the Prisoner's Dilemma is repeated a known finite
+number of times, defection in every round is the backward-induction outcome
+(source 1).
+Assumptions: players can observe past play; the continuation probability or
+discount factor is common to the players; strategies can depend on history.
+
+Fully worked numerical example (payoffs from Yale ECON 159 Lecture 21, source 1,
+with the calculation done here). Stage game: (cooperate,
+cooperate) = (2, 2); (defect against cooperator) gives 3 to the defector and -1
+to the other; (defect, defect) = (0, 0). So T = 3, R = 2, P = 0, S = -1.
+Threshold: delta >= (3 - 2) / (3 - 0) = 1/3.
+Check at delta = 0.75 (the lecture's coin with continuation probability 0.75):
+cooperating forever is worth 2 / (1 - 0.75) = 8. Defecting once gives 3 now and
+0 afterwards: 3 + 0.75 x 0 / 0.25 = 3. Since 8 > 3, cooperation holds.
+Check at delta = 0.2: cooperating forever is worth 2 / 0.8 = 2.5 and defecting
+yields 3, so 2.5 < 3 and cooperation fails.
+Second check with Axelrod's tournament payoffs (3 for mutual cooperation, 5 for
+the lone defector, 1 for mutual defection, 0 for the sucker, source 2): the
+threshold is (5 - 3) / (5 - 1) = 1/2. At delta = 0.5, cooperating forever is
+worth 3 / 0.5 = 6 and defecting gives 5 + 0.5 x 1 / 0.5 = 6, so the two are
+equal and the player is just indifferent.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Situation: someone asks to borrow a tool. A neighbour you will keep meeting is
+ the repeated case; a stranger at an event who will never be seen again is the
+ one-shot case.
+ Players: lender and borrower. Choices: return the tool promptly or keep it.
+ Incentive: the borrower gains from keeping it.
+ How the theory explains it: with a neighbour the game repeats, so a borrower
+ who keeps the tool loses future loans; the grim-trigger condition of section 5
+ is satisfied when delta is high enough. With the stranger there is no future,
+ so keeping the tool is the dominant choice.
+
+Example 2 - Business and policy. DOCUMENTED teaching case.
+ Where taught: Yale ECON 159 (Prof. Ben Polak), Lecture 21 "Repeated Games:
+ Cooperation vs. the End Game": https://oyc.yale.edu/economics/econ-159/lecture-21
+ (source 1).
+ Situation: the lecture plays the Prisoner's Dilemma for two and three rounds
+ with the class, then discusses lame-duck leaders, employees near retirement and
+ relationships with a known end date, and a bankruptcy example in which debt
+ forgiveness looks efficient afterwards but weakens incentives beforehand.
+ Players: the parties to the relationship. Choices: cooperate or defect.
+ How the theory explains it: with a known end, cooperation unravels from the
+ last round; with an uncertain end (the lecture's coin with continuation
+ probability 0.75), grim trigger sustains cooperation, as in section 5.
+
+Example 3 - History and technology. DOCUMENTED.
+ Where published: Axelrod, The Evolution of Cooperation (Basic Books, 1984);
+ excerpt at https://ee.stanford.edu/~hellman/Breakthrough/book/pdfs/axelrod.pdf
+ (source 2); his own account in a Citation Classic note (source 3).
+ Situation: computer tournaments in which each submitted program plays every
+ other over repeated Prisoner's Dilemma rounds, with 3 for mutual cooperation, 5
+ for the lone defector, 1 for mutual defection and 0 for the sucker.
+ Players: the programs. Choices: cooperate or defect each round.
+ How the theory explains it: Tit for Tat, the simplest entry, won both
+ tournaments. It does well because the game is long enough that the future
+ matters: it cooperates first, punishes defection at once, forgives, and is easy
+ for others to read.
+
+7. RELATIONSHIPS
+Generalises: the one-shot Prisoner's Dilemma and any stage game.
+Generalised by: repeated games ([IV.1]), the folk theorem ([IV.2]), Axelrod's
+tournaments ([IV.3]) and dynamic games ([IV.4]).
+Related: backward induction ([II.8]), which explains unravelling; the Prisoner's
+Dilemma ([III.1]); reputation in games with incomplete information ([I.9]).
+Differs from nearby ideas: a repeated game repeats the same stage game, whereas
+a dynamic game can change from period to period.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Repetition does not automatically produce cooperation: the folk theorem shows
+  that it makes many outcomes possible, including bad ones.
+- A known last round unravels cooperation in the Prisoner's Dilemma; an
+  uncertain end sustains it.
+- Axelrod's result is from particular tournaments; Tit for Tat winning does not
+  mean it is best in every environment.
+- The discount factor mixes patience and the probability of continuing; they are
+  not the same thing.
+- Cooperation needs the ability to recognise and punish defection.
+
+9. SOURCES
+ 1. Yale ECON 159, Lecture 21 "Repeated Games: Cooperation vs. the End Game"
+    (Open Yale Courses). https://oyc.yale.edu/economics/econ-159/lecture-21
+    [PRIMARY]
+ 2. Axelrod, R. Adapted excerpt from The Evolution of Cooperation, Basic Books,
+    1984. https://ee.stanford.edu/~hellman/Breakthrough/book/pdfs/axelrod.pdf
+    [PRIMARY]
+ 3. Axelrod, R. Citation Classic commentary on The Evolution of Cooperation
+    (1992). https://garfield.library.upenn.edu/classics1992/A1992JU49300001.pdf
+    [PRIMARY]
+ 4. Fudenberg, D. and Maskin, E. (1986). The Folk Theorem in Repeated Games with
+    Discounting or with Incomplete Information. Econometrica 54(3), 533-554.
+    https://econpapers.repec.org/RePEc:ecm:emetrp:v:54:y:1986:i:3:p:533-54
+    [PRIMARY]
+ 5. Open Yale Courses, ECON 159 course page (lecture list, Lecture 22
+    "Repeated Games: Cheating, Punishment, and Outsourcing").
+    https://oyc.yale.edu/node/668 [PRIMARY]
+ 6. Axelrod, R. and Hamilton, W. D. (1981). The Evolution of Cooperation.
+    Science 211, 1390-1396.
+    https://ui.adsabs.harvard.edu/abs/1981Sci...211.1390A/abstract [PRIMARY]
+================================================================================
+[I.12] A TAXONOMY OF GAMES (classification of games; axes of classification)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A taxonomy of games is a checklist of the axes along which games differ (who
+may make binding agreements, how symmetric the roles are, how many choices there
+are, how long the game lasts, whether chance is involved, how moves are timed,
+and what players know), which places any situation in a family that has its own
+tools.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Chapter I has introduced the vocabulary one piece at a time. This entry puts the
+pieces on one page. Naming the type of game you face is often half the work of
+solving it, because each type has its own toolbox.
+
+Start with the questions that earlier entries covered. How big is the prize, and
+is it fixed? Zero-sum, positive-sum or negative-sum ([I.5], [I.6], [I.7]). Do
+the players move at the same time or in turn? Simultaneous or sequential
+([I.8]). What can they see, and what do they know about each other's goals?
+Perfect or imperfect, complete or incomplete information ([I.9]). How many
+players are there? One, two or many ([I.10]). How long does the game last? Once,
+or repeatedly
+([I.11]).
+
+Add the further axes that the standard textbooks use.
+
+Cooperative or non-cooperative. In a non-cooperative game the model's basic
+units are the individual players' choices, and any agreement has to be
+self-enforcing. In a cooperative (coalitional) game the model takes as given
+what each group can achieve, and the question is how the gains are shared.
+Osborne's textbook treats these in separate parts: strategic games in the early
+chapters and coalitional games in a chapter of their own.
+
+Symmetric or asymmetric. A game is symmetric when all players have the same
+options and the same payoffs once their roles are swapped. Two drivers meeting
+at a crossing with the same rules are symmetric. A game between an employer and
+an employee is asymmetric.
+
+Discrete or continuous. The choices may be a small list (left, right) or a whole
+range, such as a price or a quantity. Cournot's model of competing firms has
+each firm choose a quantity, any non-negative number.
+
+Finite or infinite horizon. Does the game have a last move? A game of fixed
+rounds differs from one that may go on forever ([I.11]).
+
+Deterministic or stochastic. Is chance involved? A dice game is stochastic.
+Chance is usually modelled as a pseudo-player, "nature" ([I.10]).
+
+Static or dynamic. Is it one move, or a sequence in which earlier choices change
+later options? This is close to simultaneous versus sequential, but a dynamic
+game may also change its payoffs as it goes along.
+
+Using the checklist is simple. Rock-paper-scissors is non-cooperative,
+symmetric, discrete, zero-sum, simultaneous, one-shot. Each tag points to a
+method: the minimax theorem for two-player zero-sum games, a payoff table for
+simultaneous moves, mixed strategies for the guessing.
+
+Why bother? First, tags tell you what mathematics to reach for. Second, they
+warn you of mismatches: a game that looks symmetric in its rules may be
+asymmetric in what the players know. Third, they stop you from applying the
+wrong lens, such as treating a mixed-motive situation as pure conflict.
+
+One class of games deserves a special mention because it shows how a tag can
+carry a theorem. A game is a potential game if all the players' incentives can
+be summarised by a single function, called a potential, so that when any one
+player changes their choice, their payoff changes by exactly as much as the
+potential does. Monderer and Shapley (1996) showed that every finite game of
+this kind has a pure-strategy equilibrium. Section 5 checks this on the
+Prisoner's Dilemma.
+
+The caution that matters most is that the axes are conventions, not natural
+laws. Authors cut the space differently, some games sit between categories, and
+the same situation can be modelled in different ways. The taxonomy organises
+thinking; it does not settle what the right model is.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Game theory grew as a collection of models for different kinds of strategic
+situations: two-person zero-sum games, n-person coalition games, strategic and
+extensive games with different information. A learner meeting these piecemeal
+needs a map that shows how they differ and when each applies. Osborne and
+Rubinstein's introduction distinguishes strategic from extensive games, and
+perfect from imperfect information, as the basic frames (sources 4 and 7), and
+textbook tables of contents organise the subject by these distinctions (source
+2).
+
+4. HISTORY
+- There is no single originator: the taxonomy is a convention assembled from the
+  distinctions introduced one by one in the literature. Von Neumann and
+  Morgenstern
+  (1944) already divide games into zero-sum and general non-zero-sum games, by
+  the number of persons, and by perfect and imperfect information (table of
+  contents, source 6).
+- Standard textbook organisation: Osborne, An Introduction to Game Theory
+  (Oxford University Press, 2004) has chapters on Nash equilibrium, mixed
+  strategies, extensive games with perfect information, coalitional games,
+  Bayesian games, extensive games with imperfect information, strictly
+  competitive games, evolutionary equilibrium, repeated games and bargaining
+  (source 2).
+- Potential games: Dov Monderer and Lloyd S. Shapley, "Potential Games", Games
+  and Economic Behavior 14, 1996, pp. 124-143 (source 1).
+- Disputed origin: none of the sources consulted disputes the above.
+  Originator versus popularizer: the axes come from many authors; textbooks such
+  as Osborne's popularise their use as a classification.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation for a taxonomy. The mathematical framework
+is the set of definitions attached to each axis. Two are given here.
+
+Symmetric two-player game: both players have the same set of actions S and
+
+   u_1(a, b) = u_2(b, a)   for all actions a and b in S
+
+In words: if the players swap roles, they swap payoffs.
+Exact potential game (Monderer and Shapley, source 1, section 2): a function P
+on action profiles such that, for each player i, each pair of choices s_i and
+s'_i, and each fixed choice s_-i of the others,
+
+   u_i(s'_i, s_-i) - u_i(s_i, s_-i) = P(s'_i, s_-i) - P(s_i, s_-i)
+
+Symbols: u_i is player i's payoff; s_-i is the list of the other players'
+choices;
+P is the potential. In words: a unilateral change changes the player's payoff by
+exactly the change in P. In an ordinal potential game only the sign of the
+change must agree. Theorem (source 1, Corollary 2.2): every finite ordinal
+potential game has a pure-strategy equilibrium. Proof sketch: a profile that
+maximises P cannot be improved by any single player, since any such improvement
+would raise P.
+Assumptions: finite game for the theorem; payoffs given as numbers.
+
+Fully worked numerical example (the Prisoner's Dilemma and its potential, from
+Monderer and Shapley, source 1). Payoffs (row, column) with
+actions 1 and 2:
+   (1,1) = (1, 1)   (1,2) = (9, 0)
+   (2,1) = (0, 9)   (2,2) = (6, 6)
+Proposed potential: P(1,1) = 4, P(1,2) = 3, P(2,1) = 3, P(2,2) = 0.
+Row player, column fixed at 1: payoff 1 - 0 = 1 for switching from 2 to 1; P
+changes 4 - 3 = 1. Column fixed at 2: 9 - 6 = 3; P changes 3 - 0 = 3.
+Column player, row fixed at 1: payoff 1 - 0 = 1 for switching from 2 to 1; P
+changes 4 - 3 = 1. Row fixed at 2: 9 - 6 = 3; P changes 3 - 0 = 3.
+All four unilateral changes match, so P is an exact potential. P is largest, 4,
+at
+(1,1), which is the pure-strategy equilibrium (action 1 gives each player more
+than action 2 whatever the other does). The game is also symmetric: u_1(1,2) = 9
+= u_2(2,1), and u_1(2,1) = 0 = u_2(1,2).
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented teaching scenario).
+ Situation: two drivers arrive at an uncontrolled crossing at the same moment,
+ each deciding whether to go or wait.
+ Players: two drivers. Choices: go or wait. Incentive: cross quickly, avoid a
+ collision.
+ How the theory explains it, tag by tag: non-cooperative (no binding agreement);
+ symmetric (same options and payoffs); discrete (two actions); not zero-sum
+ (both lose in a collision); simultaneous (neither sees the other's choice in
+ time); one-shot; imperfect information because choices are unobserved; complete
+ information because the rules and the costs of a crash are shared. Each tag
+ points to a method: a payoff table and Nash equilibrium (Chapter II).
+
+Example 2 - Business and policy (how courses are organised). DOCUMENTED.
+ Where taught: Yale ECON 159 (Prof. Ben Polak), lecture list at
+ https://oyc.yale.edu/node/668 (source 3), and the chapter list of Osborne's
+ textbook (source 2).
+ Situation: both orders of material follow the axes. Judging by the lecture
+ titles, Yale's lectures 2 to 12 cover simultaneous games and Nash equilibrium
+ (including mixed strategies and evolutionary stability); lectures 13 to 17
+ cover sequential games and backward induction; lectures 18 to 20 imperfect
+ information and subgame perfection; lectures 21 and 22 repeated games; lectures
+ 23 and 24 asymmetric information, signaling and auctions. Osborne's text moves
+ from strategic games to extensive games with perfect information, then
+ coalitional games, Bayesian games and extensive games with imperfect
+ information.
+ How the theory explains it: courses organise the subject by the axes of this
+ entry, each new axis requiring a new solution concept.
+
+Example 3 - Technology. ILLUSTRATIVE (invented teaching scenario).
+ Situation: a designer of a multiplayer online game wants to know why one mode
+ produces cooperation and another produces griefing.
+ Players: the game's users. Choices: help or harm. Incentive: score and status.
+ How the theory explains it: the designer tags each mode: ranked ladder
+ (zero-sum, two-player, one-shot, anonymous) against guild play (positive-sum,
+ many players, repeated, visible). The tags predict different behaviour:
+ anonymous one-shot play invites defection and persistent, visible play supports
+ cooperation ([I.11]).
+ A mismatch, such as a symmetric ruleset that hides an information advantage,
+ can explain surprising bugs. The scenario is invented; no study is claimed.
+
+7. RELATIONSHIPS
+Generalises: nothing formal; it collects the distinctions of [I.1] to [I.11].
+Generalised by: finer classifications used later, such as Bayesian, repeated,
+cooperative and evolutionary games.
+Related: what a game is ([I.1]); zero-sum ([I.5]); information ([I.9]);
+potential games ([IV.6]) as a class that carries a theorem; cooperative games
+([VI.1]), which take the value of each coalition as given (source 5).
+Differs from nearby ideas: a taxonomy classifies models; a solution concept
+(Chapter II) predicts play.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The axes are textbook conventions and authors differ in where they draw lines.
+- A game can have a different label under different modelling choices.
+- Tags are not predictions; they suggest which tools to try.
+- Some distinctions are blurred: "cooperative" does not mean that the players
+  are kind, only that the model assumes binding agreements or takes group
+  payoffs as given.
+- Not every game fits a single cell; mixtures are common.
+
+9. SOURCES
+ 1. Monderer, D. and Shapley, L. S. (1996). Potential Games. Games and Economic
+    Behavior 14, 124-143.
+    https://www.math.cmu.edu/~af1p/Teaching/INFONET/Papers/EconomicModels/PotGam.pdf
+    [PRIMARY]
+ 2. Osborne, M. J. An Introduction to Game Theory, Oxford University Press,
+    2004, table of contents. https://www.economics.utoronto.ca/osborne/igt/TOC.HTM
+    [PRIMARY]
+ 3. Open Yale Courses, ECON 159 course page (lecture list).
+    https://oyc.yale.edu/node/668 [PRIMARY]
+ 4. Osborne and Rubinstein, A Course in Game Theory, MIT Press 1994,
+    introduction. https://www.economics.utoronto.ca/osborne/cgt/INTRO.HTM
+    [PRIMARY]
+ 5. Dan, G. KTH, Computational Game Theory, Lecture 9 (coalitional games).
+    https://people.kth.se/~gyuri/teaching/FEP3301/Material/Lecture_09.pdf
+    [PRIMARY]
+ 6. von Neumann, J. and Morgenstern, O., Theory of Games and Economic Behavior,
+    Princeton University Press, table of contents.
+    https://press.princeton.edu/index%2Ephp/node/22377 [PRIMARY]
+ 7. Osborne, M. J. "Strategic and extensive games" (2006).
+    https://www.economics.utoronto.ca/public/workingPapers/tecipa-231-1.pdf
+    [PRIMARY]
+================================================================================
+End of Part 2. Part 3 continues with Chapter II, Solution Concepts, beginning at
+entry 13, [II.1] Dominant Strategy.
+================================================================================

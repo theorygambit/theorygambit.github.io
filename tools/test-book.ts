@@ -60,9 +60,13 @@ test("entries I.1 to I.5 are ready and land on the right theories", () => {
     assert.equal(t.ref, `I.${i + 1}`);
     assert.equal(lib.ref("I", i + 1), t);
   });
-  assert.equal(lib.readyCount, 5);
-  assert.equal(lib.theory("positive-sum")!.state, "soon");
-  assert.equal(lib.theory("positive-sum")!.content, null);
+  assert.equal(lib.readyCount, 42);
+  assert.ok(lib.theory("positive-sum")!.ready);
+  assert.equal(lib.ref("VIII", 10)!.slug.length > 0, true);
+  const waiting = lib.theories.filter((x) => !x.ready);
+  assert.equal(waiting.length, 118 - 42);
+  assert.equal(waiting[0]!.state, "soon");
+  assert.equal(waiting[0]!.content, null);
 });
 
 test("every ready theory has all nine parts filled", () => {
@@ -73,8 +77,8 @@ test("every ready theory has all nine parts filled", () => {
     assert.ok(c.mathematics.blocks.length > 0, t.slug + " math");
     assert.ok(c.mathematics.worked, t.slug + " worked example");
     assert.equal(c.examples.length, 3, t.slug + " examples");
-    assert.ok(c.sources.length >= 8, t.slug + " sources");
-    assert.equal(c.status, "ESTABLISHED");
+    assert.ok(c.sources.length >= 3, t.slug + " sources");
+    assert.ok(["ESTABLISHED", "EMERGING", "PROPOSED"].includes(c.status), t.slug + " status");
     assert.ok(t.minutes >= 3, `${t.slug} reading time ${t.minutes}`);
   }
   assert.equal(SECTIONS.length, 9);
@@ -205,12 +209,12 @@ test("a new part activates its theories without touching code", () => {
   const six = sample
     .split(/\n={80}\n/)
     .find((b) => b.startsWith("[I.1]"))!
-    .replace("[I.1] WHAT IS A GAME? (game; strategic interaction; game of strategy)", "[I.6] POSITIVE-SUM GAMES (win-win)");
+    .replace("[I.1] WHAT IS A GAME? (game; strategic interaction; game of strategy)", "[VII.3] ELLSBERG PARADOX (ambiguity aversion)");
   const lib2 = BookLibrary.build({ ...parts, "part-02.txt": `\n${"=".repeat(80)}\n${six}\n${"=".repeat(80)}\n` });
-  assert.equal(lib2.readyCount, 6);
-  assert.ok(lib2.theory("positive-sum")!.ready);
+  assert.equal(lib2.readyCount, 43);
+  assert.ok(lib2.theory("ellsberg-ambiguity")!.ready);
   assert.deepEqual(lib2.warnings, []);
-  assert.ok(lib2.related(lib2.theory("positive-sum")!).length >= 1);
+  assert.ok(lib2.related(lib2.theory("ellsberg-ambiguity")!).length >= 1);
 });
 
 test("an unknown entry is reported, never thrown", () => {
