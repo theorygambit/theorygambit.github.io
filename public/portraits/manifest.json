@@ -1,1 +1,16 @@
-{"portraits":[]}
+{
+  "portraits": [
+    "img-2949.webp",
+    "img-2958.webp",
+    "img-2960.webp",
+    "img-2962.webp",
+    "img-2965.webp"
+  ],
+  "focus": {
+    "img-2949.webp": 0.5,
+    "img-2958.webp": 0.513,
+    "img-2960.webp": 0.505,
+    "img-2962.webp": 0.511,
+    "img-2965.webp": 0.472
+  }
+}
