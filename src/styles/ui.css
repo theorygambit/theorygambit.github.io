@@ -28,10 +28,11 @@
 .ico .solid { stroke: none; }
 .btn .ico, .icon-btn .ico, .link-btn .ico, .fab .ico, .chip .ico, .stepper .ico, .intro-toggle .ico { width: 18px; height: 18px; }
 .tool-btn svg { width: 20px; height: 20px; stroke-width: var(--ico-stroke); }
-.pager .ico, .teaser-go .ico, .trow-main > .ico, .toc-item > .ico { width: 16px; height: 16px; }
+.teaser-go .ico, .trow-main > .ico, .toc-item > .ico { width: 16px; height: 16px; }
 .ico-inline { display: inline-block; width: 1em; height: 1em; margin: 0 .12em; vertical-align: -.14em; }
 .ico-inline .ico { display: block; width: 100%; height: 100%; }
-.ico.ico-sep { display: inline-block; width: 6px; height: 6px; margin: 0 .65em; vertical-align: middle; }
+.ico.ico-sep { display: inline-block; width: 12px; height: 12px; margin: 0 .5em; vertical-align: -.12em; opacity: .55; stroke-width: 1; }
+.ico { flex: none; }
 
 /* ---------------------------------------------------------------- buttons */
 .btn, .btn-big { min-height: var(--btn-h); padding: 0 var(--sp-6); gap: var(--sp-2); font: 400 13px/1 var(--font-body); letter-spacing: .12em; }
@@ -79,10 +80,6 @@
 .rail { top: calc(52px + var(--safe-top)); }
 .rail button, .rail a { display: inline-flex; align-items: center; white-space: nowrap; }
 .rail i { font: 400 11px/1 var(--font-mono); font-style: normal; color: var(--rose-2); margin-right: var(--sp-2); }
-.pager a:has(> span) { display: flex; align-items: center; gap: var(--sp-3); }
-.pager a.next, .pager a:last-child:has(> span) { justify-content: flex-end; }
-.pager i { display: block; font: 400 11px/1 var(--font-mono); font-style: normal; letter-spacing: .08em; color: var(--text-3); margin-bottom: var(--sp-1); }
-.pager a:not(:has(> span)) { gap: var(--sp-2); }
 .meta .ico-sep, .eyebrow .ico-sep, .aliases .ico-sep { color: var(--text-3); }
 .aliases { margin: var(--sp-3) 0 0; font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
 .aliases > span:first-child { margin-right: var(--sp-1); color: var(--text-3); }
@@ -151,3 +148,31 @@
 .fusion { min-height: 0; margin-top: var(--sp-4); }
 .act-wall .wall { margin-top: var(--sp-6); }
 .act-finale { padding-bottom: var(--sp-8); }
+
+/* --------------------------------------- previous / next: one card everywhere */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-8); }
+.pager .pager-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; min-height: 112px; padding: var(--sp-4); border: 1px solid var(--line); text-align: left; font: inherit; }
+.pager .pager-card:active { background: var(--c-faint); }
+.pager .pager-card.is-next { align-items: flex-end; text-align: right; }
+.pager .pager-card:only-child { grid-column: 1 / -1; }
+.pager-dir { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); font: 400 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
+.pager-dir .ico { width: 16px; height: 16px; flex: none; }
+.pager-ref { font: 400 11px/1 var(--font-mono); letter-spacing: .08em; color: var(--text-3); }
+.pager-title { font: italic 300 20px/1.2 var(--font-display); overflow-wrap: anywhere; }
+.pager-games { margin: var(--sp-8) var(--gutter) 0; }
+
+/* ----------------------------- buttons inside cards fill the card, like every other button */
+:where(.finale, .teaser-body, .fusion, .meta-out, .worked) > .btn { display: flex; width: 100%; }
+.finale { padding: var(--sp-6) var(--sp-5); }
+.finale .btn { margin-top: var(--sp-5); }
+
+/* ---------------------------------------------------------- locked theory page */
+.screen.page:has(.read-bar.static) { padding-top: 0; }
+.read-bar.static { padding-top: max(var(--safe-top), 20px); margin-bottom: 0; }
+.locked .chapter-dots { margin: var(--sp-5) 0 var(--sp-4); }
+.locked .part > .muted { margin: 0; }
+.card-link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-5); padding: var(--sp-4); border: 1px solid var(--line-strong); }
+.card-link:active { background: var(--c-faint); }
+.card-link .eyebrow { grid-column: 1 / -1; margin: 0 0 var(--sp-1); }
+.card-link b { font: italic 300 22px/1.2 var(--font-display); }
+.card-link .ico { width: 18px; height: 18px; flex: none; }
