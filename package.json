@@ -3,17 +3,18 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Theory Gambit: a mobile first game for every game theory in The Gambit. Each game teaches the theory by letting you feel it, see it and prove it.",
+  "description": "Theory Gambit: a book you can play. 118 game theories to read, each with a small game that teaches it.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --noEmit",
     "lint": "oxlint src tools",
-    "test": "tsx tools/test-models.ts",
+    "test": "tsx tools/test-models.ts && tsx tools/test-book.ts",
     "preview": "vite preview",
     "sync:catalog": "node tools/sync-catalog.mjs",
     "verify:iphone": "node tools/verify-iphone.mjs",
-    "verify:layout": "node tools/verify-layout.mjs"
+    "verify:layout": "node tools/verify-layout.mjs",
+    "portraits": "node tools/make-portraits.mjs"
   },
   "dependencies": {
     "react": "^19.2.7",
