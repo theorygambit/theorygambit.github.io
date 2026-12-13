@@ -8,6 +8,7 @@ import { prefs, progress } from "../../core/Store";
 import { theme } from "../../core/Theme";
 import { useScrollMemory } from "../../ui/useScrollMemory";
 import { toast } from "../Toast";
+import { TextLargerIcon, TextSmallerIcon } from "../../shared/Icons";
 
 export function YouScreen() {
   const ref = useRef<HTMLElement>(null);
@@ -50,7 +51,7 @@ export function YouScreen() {
         </dl>
 
         {last && (
-          <a className="btn btn-solid btn-big" href={router.href(last.href)} data-motion="read">
+          <a className="btn btn-solid" href={router.href(last.href)} data-motion="read">
             Continue {last.ref}, {last.title}
           </a>
         )}
@@ -100,10 +101,10 @@ export function YouScreen() {
               <span>Text size</span>
               <span className="stepper">
                 <button type="button" aria-label="Smaller text" onClick={() => readerSettings.stepText(-1)}>
-                  A−
+                  <TextSmallerIcon />
                 </button>
                 <button type="button" aria-label="Larger text" onClick={() => readerSettings.stepText(1)}>
-                  A+
+                  <TextLargerIcon />
                 </button>
               </span>
             </div>
