@@ -168,10 +168,10 @@ export const ArrowBothIcon = () => (
   </Svg>
 );
 
-/** The separator between two facts on one line ("Chapter I, The Map of Games"). Replaces the middle dot character. */
+/** The separator between two facts on one line: a short vertical hairline. Replaces the middle dot character. */
 export const SepIcon = () => (
   <Svg className="ico-sep">
-    <circle className="solid" cx="12" cy="12" r="1.6" />
+    <path d="M12 3v18" />
   </Svg>
 );
 

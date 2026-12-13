@@ -5,6 +5,7 @@ import { GameRegistry } from "../core/Registry";
 import { progress } from "../core/Store";
 import { GameRow, SlotRow } from "./GameRows";
 import { AppRouter, router } from "../app/Router";
+import { PagerCard } from "../shared/PagerCard";
 import { useScrollMemory } from "./useScrollMemory";
 
 export function GamesChapterScreen({ id }: { id: string }) {
@@ -68,21 +69,9 @@ export function GamesChapterScreen({ id }: { id: string }) {
           )}
         </div>
 
-        <nav className="chapter-nav" aria-label="Other chapters">
-          {prev ? (
-            <a className="dock-btn" href={router.href(AppRouter.gamesChapter(prev.id))}>
-              {prev.numeral}. {prev.title}
-            </a>
-          ) : (
-            <span className="dock-btn is-off" />
-          )}
-          {next ? (
-            <a className="dock-btn" href={router.href(AppRouter.gamesChapter(next.id))}>
-              {next.numeral}. {next.title}
-            </a>
-          ) : (
-            <span className="dock-btn is-off" />
-          )}
+        <nav className="pager pager-games" aria-label="Other chapters">
+          {prev && <PagerCard href={router.href(AppRouter.gamesChapter(prev.id))} dir="prev" kicker={prev.numeral} title={prev.title} />}
+          {next && <PagerCard href={router.href(AppRouter.gamesChapter(next.id))} dir="next" kicker={next.numeral} title={next.title} />}
         </nav>
       </div>
     </main>

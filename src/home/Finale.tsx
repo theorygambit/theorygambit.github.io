@@ -17,11 +17,11 @@ export function Finale() {
       </Reveal>
       <Words text="Read the book from the first page, jump to any theory, or go straight to the games. Everything is linked both ways." />
       <div className="btnrow">
-        <a className="btn btn-solid btn-big" href={router.href("/contents")}>
+        <a className="btn btn-solid" href={router.href("/contents")}>
           <span>Contents</span>
           <ArrowRightIcon />
         </a>
-        <a className="btn btn-big" href={router.href("/search")}>
+        <a className="btn" href={router.href("/search")}>
           <span>Search {library.total}</span>
         </a>
       </div>
