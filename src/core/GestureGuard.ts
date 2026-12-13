@@ -7,8 +7,10 @@ export function installGestureGuard(): void {
   for (const type of ["gesturestart", "gesturechange", "gestureend"]) {
     document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
   }
-  document.addEventListener("contextmenu", (e) => e.preventDefault());
-  document.addEventListener("selectstart", (e) => e.preventDefault());
+  // Reading text may be selected and copied. Everything else keeps the app-like no-select rule.
+  const selectable = (e: Event) => (e.target as HTMLElement | null)?.closest?.("[data-selectable]") != null;
+  document.addEventListener("contextmenu", (e) => !selectable(e) && e.preventDefault());
+  document.addEventListener("selectstart", (e) => !selectable(e) && e.preventDefault());
   document.addEventListener("dblclick", (e) => e.preventDefault());
   document.addEventListener(
     "touchmove",
