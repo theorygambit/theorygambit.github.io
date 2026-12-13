@@ -1,0 +1,2093 @@
+THEORY GAMBIT COMPENDIUM
+Chapter VIII - Frames and Infinite Play (7 of 10 entries written)
+================================================================================
+
+Contents of this chapter
+  [VIII.1] Hypergame Theory
+  [VIII.2] The Levels of Hypergames
+  [VIII.3] Metagames and the Metagame Theory
+  [VIII.5] Finite and Infinite Games (James Carse)
+  [VIII.7] Commitment and Credible Threats
+  [VIII.9] Frames Within Frames
+  [VIII.10] The Whole Board
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+CHAPTER VIII - FRAMES AND INFINITE PLAY (10 entries)
+--------------------------------------------------------------------------------
+Chapter introduction
+
+Chapters I to VII mostly take the game as given: a fixed list of players,
+options and payoffs that everyone sees. Chapter VIII asks what happens when the
+game itself is in play. Its entries cover players who hold different pictures of
+the game (Hypergame Theory, The Levels of Hypergames), players who answer
+policies rather than moves (Metagames and the Metagame Theory), the practical
+art of changing the game (Breaking Frames), games played for continuation rather
+than victory (Finite and Infinite Games), the choice of which game to enter
+(Choosing Your Game), commitment and credible threats, and traps that no single
+player can escape (Multipolar Traps and Coordination Failures). The chapter
+closes with two synthesis entries, Frames Within Frames and The Whole Board,
+which draw the earlier chapters together.
+
+The entries follow the order used in the Theory Gambit game. Three caveats
+apply. First, hypergame theory and metagame theory belong to the
+conflict-analysis tradition (Bennett, Howard and the Waterloo group) more than
+to mainstream economics textbooks; they are established in that literature,
+which is smaller and more applied than the literature of the earlier chapters.
+Second, the word "metagame" has two unrelated uses, one mathematical and one
+from competitive play, and the entry on it keeps them apart. Third, the two
+closing entries are this project's own syntheses of established components, not
+results from the literature; they are labelled PROPOSED, a label that this
+compendium otherwise reserves for its higher-order chapters, because an honest
+label is better than an inflated one.
+
+================================================================================
+[VIII.1] HYPERGAME THEORY (hypergames; games of misperception; perceptual games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+
+1. ONE-SENTENCE DEFINITION
+Hypergame theory models a conflict in which each player acts on their own
+picture of the game, with possibly different players, options or preferences, so
+that the outcome is produced in the real situation while every choice was made
+inside a private picture.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Ordinary game theory starts from a shared board. Everyone is assumed to know who
+is playing, what each player can do, and what each outcome is worth to each
+player. That shared description is called the game. Many real conflicts do not
+work that way. Two sides can look at the same situation and see different
+things.
+
+A hypergame is the name for such a situation. Each player has a perceived game:
+their own version of the players, the options and the preferences. A player then
+chooses the best available move inside that perceived game. The real outcome,
+however, is produced by the moves actually made, in the situation as it really
+is. If the pictures differ, the outcome can be a surprise to somebody, and the
+surprise is not a mystery once the pictures are written down side by side.
+
+Think of two people who each plan a route across a city using a different map.
+One map has a bridge that the other map does not show. The person with the
+bridge on their map expects the other to take the long way round, and plans to
+arrive first. The other person, who has never heard of the bridge, makes a
+perfectly sensible choice given their map, and is beaten by a route they did not
+know existed. Nobody was irrational. The difference lay in the pictures.
+
+Three words need defining. A player's option set is the list of moves they can
+make. A preference is how a player ranks the possible outcomes; hypergame
+analysis often uses rankings only, not numerical payoffs. A misperception is a
+difference between a player's picture and the facts. A player may leave
+something out (an option they do not know exists), add something that is not
+there, or simply rank outcomes differently from how the other side believes they
+do.
+
+The theory then asks several practical questions. What does each side believe
+the game is? Where do the pictures disagree? Given the pictures, which outcome
+will each side expect, and which will actually happen? Who is surprised, and
+what would they have done had they seen the real board? Because a player who
+knows the other's picture is wrong can choose moves that keep the mistake alive,
+the theory also gives a language for deception: a deceiver is a player who acts
+so as to shape what the other side believes the game to be.
+
+An important design choice is that the theory was built mainly to study
+conflicts after the fact, and to structure thinking about complex disputes,
+rather than to give a single prediction formula. Analysts reconstruct each
+side's picture from historical evidence, write the pictures as small games, find
+what each side would do, and compare that with what happened. The result is
+usually a qualitative insight: for example, that one side's plan was sensible
+only because it left out an option the other side was about to use.
+
+Hypergames sit between two better-known ideas. Games with incomplete information
+(Bayesian games, [V.1]) let players be unsure about some features of the game,
+but the list of possibilities is normally shared and known. Hypergames allow the
+more radical case in which a player is not aware that a possibility exists at
+all. That is why hypergame models are used for strategic surprise, hidden
+resources and deception.
+
+One caution matters most. A hypergame is only as good as the pictures put into
+it. Because the pictures are reconstructed by an analyst, two analysts can build
+different hypergames of the same event, and a neat explanation after the fact
+does not show that the pictures were really what the model says.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Classical game theory assumes that the players share one description of the
+game, as part of common knowledge ([I.2]). Real conflicts, especially military
+and political ones, often turn on exactly the opposite: one side's misreading of
+the other's options, strength or aims. Bennett's founding note presents
+hypergames as a way of discarding the assumption that all players see the same
+game; Bennett and Dando's later study argues that adequate conceptual complexity
+in formulating a conflict is a crucial element of decision making, and
+illustrates the point with the fall of France in 1940 (source 4).
+
+4. HISTORY
+- Originator: Peter G. Bennett. The term and the basic idea appear in P. G.
+  Bennett, "Toward a theory of hypergames", Omega 5(6), 1977, pp. 749-751
+  (source 1; DOI 10.1016/0305-0483(77)90056-1 as cited in source 3).
+- Development by Bennett and collaborators: Bennett and Dando, "Complex
+  strategic analysis: a hypergame study of the fall of France", Journal of the
+  Operational Research Society 30(1), 1979, pp. 23-32 (source 4); Giesen and
+  Bennett, "Aristotle's fallacy: a hypergame in the oil shipping business",
+  Omega 7(4), 1979, pp. 309-320 (source 2); Bennett, "Hypergames: developing a
+  model of conflict", Futures 12(6), 1980, pp. 489-507 (as cited in source 3);
+  Bennett, Huxham and Dando, "Shipping in crisis: a trial run for 'live'
+  application of the hypergame approach", Omega 9(6), 1981, pp. 579-594 (source
+  5).
+- Formalisation and solution concepts: Takahashi, Fraser and Hipel, "A procedure
+  for analyzing hypergames", European Journal of Operational Research 18(1),
+  1984, pp. 111-122; Wang, Hipel and Fraser, "Modeling misperceptions in games",
+  Behavioral Science 33(3), 1988, pp. 207-223, and "Solution concepts in
+  hypergames", Applied Mathematics and Computation 34(3), 1989, pp. 147-171 (all
+  as cited in sources 3 and 6). These came from the Waterloo conflict-analysis
+  group (see [VIII.3] for its metagame roots).
+- A decision-theoretic variant, the hypergame normal form, comes from Vane and
+  Lehner, who used hypergames to select plans in competitive environments
+  (doctoral thesis, George Mason University, 2000, as cited in source 6).
+- Comparison with Bayesian games: Sasaki and Kijima, "Hypergames and Bayesian
+  games: a theoretical comparison of the models of games with incomplete
+  information", Journal of Systems Science and Complexity 25, 2012, pp. 720-735
+  (source 3).
+- Recent survey and extensions: Kovach, Gibson and Lamont, "Hypergame theory: a
+  model for conflict, misperception, and deception", Game Theory, 2015 (article
+  570639; source 7), and a 2025 systematic survey of agent-compatible
+  applications by Trencsenyi, Mensfelt and Stathis (source 6). That survey
+  describes the field as niche, with a modest number of publications
+  concentrated among the original authors and their collaborators.
+- Disputed origin: none found in the sources consulted. Originator versus
+  popularizer: Bennett originated the idea; the later formal frameworks are by
+  Wang, Hipel and Fraser and by Vane and Lehner; application to cyber defence
+  has been driven by recent work reviewed in source 6.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation; the mathematical framework is a family of
+normal-form games indexed by players' viewpoints. In the survey formulation
+(source 6), a hypergame is the tuple
+
+   H = (N, {G_i : i in N})
+   G_i = (N_i, A_i, R_i)
+
+Symbols:
+   N        the set of players, N = {1, ..., n}
+   G_i      player i's perceived game
+   N_i      the set of players as perceived by i (a subset of N)
+   A_i      the joint action space as perceived by i: the product over j in N_i
+             of A_ij, where A_ij is i's perception of j's options
+   R_i      the preference relations as perceived by i; R_ij is i's perception
+             of j's preferences over outcomes
+In words: a hypergame is just each player's own game, listed together. If all
+G_i are identical and correct, it collapses to an ordinary game.
+
+Solution concept. In the multi-level framework of Wang, Hipel and Fraser as
+reported in source 6, a strategy profile is a hypergame Nash equilibrium (HNE)
+if it is a Nash equilibrium in each player's subjective game. Because a profile
+may not even exist in every subjective game (a player may not know the option
+another player uses), analysts commonly use a two-step reading instead: find an
+equilibrium in the less-informed player's picture, then let the better-informed
+player best-respond to that predicted move in their own picture (source 8,
+introduction).
+
+Quantities used in applications. The cost of misperception to player i can be
+defined as the difference between the payoff i would obtain by best-responding
+to the move actually played, and the payoff obtained:
+
+   Delta_i = max over a_i of u_i(a_i, s_-i ; G)  -  u_i(s ; G)
+
+where G is the true game and s the profile actually played. This is the
+compendium's own measure for teaching, not a quantity taken from the sources. In
+Vane's hypergame normal form, the hypergame expected utility of a hyperstrategy
+hs with "fear of being outguessed" g in [0,1] is HEU(hs, g) = (1 - g) EU(hs, C)
++ g EU(hs, W), where C is a weighted summary of beliefs about the opponent and W
+is the worst-case expected utility (source 6).
+
+Key results. Sasaki and Kijima prove that some equilibrium concepts for
+hypergames are in a sense equivalent to equilibrium concepts for Bayesian games
+(source 3). Sasaki later notes that a hypergame can technically be reformulated
+as a Bayesian game under specific conditions, but that the reformulation
+requires the agents to be aware of every possibility that is relevant to the
+situation (source 8). A proof is not reproduced here.
+
+Assumptions: each player acts as a best responder in their own perceived game;
+the analyst can reconstruct the pictures; the true game is what determines
+outcomes.
+
+Fully worked numerical example (ILLUSTRATIVE; invented numbers). The defender
+(player 1) has options U and D. The attacker (player 2) has options L, R and M.
+Payoffs (player 1, player 2) in the true game G:
+            L        R        M
+   U     (4, 1)   (3, 2)   (0, 5)
+   D     (2, 3)   (1, 0)   (2, 1)
+Player 1 does not know that option M exists, so G_1 contains only the columns L
+and R. Player 2 knows M and knows that player 1 has only U and D.
+Step 1. In G_1, U gives 4 against L and 3 against R; D gives 2 and 1. U is
+better whatever column is played, so U is dominant for player 1. The only pure
+equilibrium of G_1 is (U, R): against U, player 2 gets 1 from L and 2 from R, so
+R; and U is dominant. Player 1 therefore plays U.
+Step 2. Player 2, who sees the full game and expects U, compares 1 (L), 2 (R)
+and 5 (M). Player 2 plays M.
+Step 3. The real outcome is (U, M) with payoffs (0, 5). Player 1 expected about
+3 (against R) and received 0.
+Step 4. Cost of misperception for player 1: against M, U gives 0 and D gives 2,
+so Delta_1 = 2 - 0 = 2. Player 2's gain from the hidden option: 5 - 2 = 3
+compared with the best result available inside the shared columns.
+Note that the full game G has no pure-strategy Nash equilibrium so the surprise
+outcome is not an equilibrium of the true game; it is the product of the two
+pictures.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE scenario (invented).
+ Where taught: hypergame theory is a named topic in a university course.
+  Institute of Science Tokyo (formerly Tokyo Institute of Technology), course
+  "Decision Making B" (code LAH.T208), whose 2023 syllabus lists "Hypergame
+  theory" in class 12 and "Analysis in hypergame theory" in class 13:
+  https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+  (source 9). The scenario below is invented and is not claimed to be from that course.
+ Situation: two flatmates, Ines and Tomas, each decide how to handle the shared
+  weekly food shop. Ines believes the choices are "go to the supermarket" or
+  "order online". Tomas knows a third choice: a neighbour has offered a cheap
+  shared box. Ines does not know the offer exists.
+ Players: Ines, Tomas. Choices: Ines sees two options; Tomas sees three.
+  Incentives: each wants cheap food with little effort.
+ How the theory explains it: Ines optimises inside her picture and orders
+  online; Tomas, who knows more, accepts the box and the online order becomes a
+  duplicate. The clash comes from the gap between pictures, not from bad
+  reasoning. The cost of the gap is the wasted order.
+
+Example 2 - Business and technology. DOCUMENTED (the application area is
+documented; no single case outcome is claimed).
+ Where published: the 2025 survey by Trencsenyi, Mensfelt and Stathis
+  (https://arxiv.org/pdf/2507.19593, source 6) reviews 44 agent-compatible
+  hypergame studies and finds cybersecurity to be the most active application
+  domain, including defensive deception through honeypots and decoys. It names,
+  among others, "Foureye: defensive deception based on hypergame theory against
+  advanced persistent threats" (Wan and colleagues, 2021, arXiv:2101.02863),
+  whose title is given in source 6. Hypergames are also named in course
+  outlines: University of Waterloo SYDE 533 lists "games having misperceptions
+  (called hypergames)" (https://uwaterloo.ca/scholar/kwhipel/courses, source
+  10), and Monash University's CSE 468 (2006) has a lecture on hypergames and
+  information conflict (https://users.monash.edu/~ckopp/hypsys.html, source 11).
+ Situation (as described by the survey): a defender fills a network with decoys
+  so that an attacker's picture of which machines are real differs from the truth.
+ Players: attacker and defender. Choices: which machines to probe, which decoys
+  to deploy. Incentives: the attacker wants valuable targets, the defender wants
+  to waste the attacker's effort.
+ How the theory explains it: the attacker best-responds in a perceived game
+  whose targets partly do not exist; the defender, who knows the true layout,
+  chooses decoys to shape that picture. The survey describes this
+  deception-centred use as the reason nested, multi-layered perception models
+  suit the domain.
+
+Example 3 - History. DOCUMENTED.
+ Where published: Geldenhuys, "A hypergame analysis of the battle of
+  Magersfontein", ORiON 7(1), pp. 1-6,
+  https://orion.journals.ac.za/pub/article/download/471/381 (source 12). The
+  paper models the battle of 11 December 1899 during the Boer War as a
+  hypergame.
+ Situation: the British commander, Lord Methuen, listed four options (for
+  example attack along the railway, or storm Magersfontein Hill) and perceived
+  four Boer options. The Boers, at General de la Rey's insistence, had also
+  prepared trenches at the foot of the hill, a fifth option (B5) that was not on
+  the British list.
+ Players: the British and the Boers. Choices: the 4 British strategies against 4
+  (British view) or 5 (Boer view) Boer strategies. Incentives: ordinal
+  preference rankings from 1 to 16, constructed by the author from historical sources.
+ How the theory explains it: in the author's British matrix the only stable pair
+  is attack the hill against a Boer defence on the railway line; in the Boer
+  matrix without the trench option the stable pair is attack the hill against a
+  Boer counterattack by the left wing; with the trench option the Boers have a
+  much better answer to a British attack on the hill. The paper reports that the
+  British indeed attacked the hill and the Boers used the trenches, with
+  disastrous results for the British. (The two four-column equilibria follow
+  directly from the paper's preference matrices.)
+ A second documented case in the same literature is the fall of France in 1940
+  (Bennett and Dando, source 4), described in [VIII.2].
+
+7. RELATIONSHIPS
+Generalises: normal-form games with a shared description ([I.4], [I.2]); it is
+the special case in which all perceived games coincide.
+Generalised or extended by: levels of hypergames ([VIII.2]), where players also
+hold pictures of each other's pictures, and the combined treatment of beliefs,
+frames and depth ([VIII.9]).
+Differs from nearby theories: Bayesian games ([V.1]) assume the set of
+possibilities is common knowledge and describe uncertainty over it with
+probabilities; hypergames allow unawareness of options and subjective, even
+contradictory, descriptions. Metagames ([VIII.3]) concern reaction rules, not
+misperception, although the words are sometimes confused. Level-k thinking
+([VII.7]) describes how deeply players reason within one shared game.
+Frame-breaking ([VIII.4]) is the practical use: acting outside the other side's
+picture.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The pictures are reconstructed by an analyst, usually after the event; a clean
+  explanation does not prove the pictures were as modelled. The 2025 survey
+  notes the theory was designed for post-hoc analysis rather than for real-time
+  decisions.
+- Preference rankings, not measured payoffs, are often used, which limits
+  quantitative prediction.
+- Solution concepts are debated: Nash-type concepts may be hard to justify
+  (Sasaki, source 8).
+- The word "hypergame" is also used in unrelated mathematics for possibly
+  non-terminating Conway-style games (arXiv:1107.1351, source 13), and one
+  review abstract describes a hypergame as a kind of metagame; neither is the
+  same as Howard's metagame ([VIII.3]).
+- A misperception is not irrationality: each player is a best responder in their
+  own picture.
+- The theory is not a theory of lying only; unintentional misperception is
+  equally within it.
+
+9. SOURCES
+ 1. Bennett, P. G. (1977). Toward a theory of hypergames. Omega 5(6), 749-751.
+    RePEc record: https://ideas.repec.org/a/eee/jomega/v5y1977i6p749-751.html
+    [PRIMARY]
+ 2. Giesen, M. O. and Bennett, P. G. (1979). Aristotle's fallacy: a hypergame in
+    the oil shipping business. Omega 7(4), 309-320.
+    https://econpapers.repec.org/RePEc:eee:jomega:v:7:y:1979:i:4:p:309-320
+    [PRIMARY]
+ 3. Sasaki, Y. and Kijima, K. (2012). Hypergames and Bayesian games: a
+    theoretical comparison of the models of games with incomplete information. J
+    Syst Sci Complex 25, 720-735. https://doi.org/10.1007/s11424-012-1074-5
+    [PRIMARY]; reference list also gives Bennett 1977 and 1980 and Wang, Hipel
+    and Fraser 1988, 1989.
+ 4. Bennett, P. G. and Dando, M. R. (1979). Complex strategic analysis: a
+    hypergame study of the fall of France. Journal of the Operational Research
+    Society 30(1), 23-32. Abstract page:
+    https://www.tandfonline.com/doi/full/10.1057/jors.1979.3 [PRIMARY]
+ 5. Bennett, P. G., Huxham, C. S. and Dando, M. R. (1981). Shipping in crisis.
+    Omega 9(6), 579-594.
+    https://ideas.repec.org/a/eee/jomega/v9y1981i6p579-594.html [PRIMARY]
+ 6. Trencsenyi, V., Mensfelt, A. and Stathis, K. (2025). A survey on hypergame
+    theory: modelling misaligned perceptions and nested beliefs for multi-agent
+    systems. https://arxiv.org/html/2507.19593v2 [SECONDARY]
+ 7. Kovach, N. S., Gibson, A. S. and Lamont, G. B. (2015). Hypergame theory: a
+    model for conflict, misperception, and deception. Game Theory 2015, 570639.
+    DOI 10.1155/2015/570639; record at
+    https://portal.mardi4nfdi.de/wiki/Publication:275879 [SECONDARY]
+ 8. Sasaki, Y. (2014). Subjective rationalizability in hypergames. Advances in
+    Decision Sciences 2014, 263615.
+    https://dspace.jaist.ac.jp/dspace/bitstream/10119/12380/1/20490.pdf
+    [PRIMARY]
+ 9. Institute of Science Tokyo, Decision Making B (LAH.T208), 2023 syllabus.
+    https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+    [PRIMARY]
+10. University of Waterloo, Prof. K. W. Hipel's course page (SYDE 533 outline).
+    https://uwaterloo.ca/scholar/kwhipel/courses [PRIMARY]
+11. Monash University, Information Conflict (CSE 468) teaching materials.
+    https://users.monash.edu/~ckopp/hypsys.html [PRIMARY]
+12. Geldenhuys, G. A hypergame analysis of the battle of Magersfontein. ORiON
+    7(1), 1-6. https://orion.journals.ac.za/pub/article/download/471/381
+    [PRIMARY]
+13. Conway games, algebraically and coalgebraically (arXiv:1107.1351), cited
+    only for the unrelated use of the word "hypergame".
+    https://arxiv.org/pdf/1107.1351 [SECONDARY]
+
+================================================================================
+[VIII.2] THE LEVELS OF HYPERGAMES (hierarchical hypergames; multi-level
+             hypergames)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+
+1. ONE-SENTENCE DEFINITION
+The levels of hypergames classify conflicts by how many layers of perception
+they contain: at the lowest level everyone shares one game, at the next level
+players hold different games without knowing it, and at higher levels some
+players hold pictures of other players' pictures.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Hypergame theory ([VIII.1]) says that each player acts on a private picture of
+the game. The next question is whether players know about each other's pictures.
+The answer changes what each of them can do, so the theory counts the layers and
+calls them levels.
+
+Level 0 is the classical case. Everyone sees the same game, so there is nothing
+to misperceive. A chess player and an opponent who both know the rules and the
+position are at level 0.
+
+Level 1 is the case in which players hold different pictures and none of them
+knows it. Each player assumes that everyone else is looking at the same board as
+they are. Surprise happens here, but only by accident. A manager who sets a
+deadline of Friday and a colleague who has noted Monday are at level 1 until one
+of them discovers the mismatch.
+
+Level 2 begins when at least one player knows, or suspects, that another
+player's picture differs from their own. That player now holds a picture of
+someone else's picture. This is a real strategic advantage. The aware player can
+test the other's beliefs, correct them, exploit them, or deliberately keep them
+wrong. At level 2 deception becomes possible, because deception means acting so
+as to preserve a picture you know to be false.
+
+Level 3 and above add further layers: a player thinks about what a second player
+believes about what a third player (or the first player) believes. An opponent
+who knows that you suspect a bluff can arrange for the bluff to look like a
+bluff. Each extra layer is a belief about a belief about a belief, in the same
+way that common knowledge ([I.2]) is built from knowing that others know.
+
+To keep the counting straight, think of a ladder with a rung for each question.
+Level 0: is there a shared game? Level 1: do we each have our own? Level 2: does
+somebody know that? Level 3: does somebody know that somebody knows?
+
+Two practical features of this ladder are worth stating. First, the higher rung
+does not simply mean cleverer reasoning in a shared game. It means a larger and
+more differentiated description. A player who is aware of one more option than
+the opponent has gained information about the board, not just depth. Second, the
+levels are a modelling choice. The mathematics allows any number, but the
+published surveys restrict most work to level 3, citing the observation that
+people seldom reason through more than a few steps, and the experimental
+literature on limited reasoning depth ([VII.7]).
+
+The levels also help explain how conflicts evolve. Moving from level 1 to level
+2 happens when a player notices that the other side is acting in a way that
+makes sense only in a different picture. Moving back to level 0 happens through
+communication, inspection or observation that makes the real game visible to
+all. In many conflicts the decisive question is which side first reaches level
+2.
+
+Finally, the levels give analysts a practical checklist. For each contest, ask
+which level each side is operating at. A side that reasons one level above the
+other can often control what the other sees, while a side stuck at level 1 will
+keep being surprised and will not know why. The assumption that matters most is
+that the analyst can tell which pictures each side really holds; the levels are
+only labels for a reconstruction, and the labels are as reliable as the evidence
+behind them.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+A single layer of misperception was not enough to describe conflicts in which
+one side knows that the other is mistaken. Bennett's original development used
+higher-order perceptions, such as one decision maker's expectation about
+another's view, so that such awareness could be represented (as reported in
+source 1). Wang, Hipel and Fraser then gave the idea a standardised mathematical
+form, because the earlier definitions were considered too abstract (source 1).
+
+4. HISTORY
+- Origin of the hierarchy: Bennett's work on hypergames, including "Hypergames:
+  developing a model of conflict", Futures 12(6), 1980, pp. 489-507, introduced
+  higher-order perceptions (as reported in source 1).
+- Formalisation: M. Wang, K. W. Hipel and N. M. Fraser, "Modeling misperceptions
+  in games", Behavioral Science 33(3), 1988, pp. 207-223, defined the
+  hierarchical (multi-level) hypergame structure with perceptual functions, and
+  "Solution concepts in hypergames", Applied Mathematics and Computation 34(3),
+  1989, pp. 147-171, proposed equilibrium notions (as cited in sources 1 and 2).
+- Related formulation: Inohara's "interperceptional equilibrium" (IEEE
+  Transactions on Systems, Man, and Cybernetics A 30(6), 2000, pp. 625-638, as
+  cited in source 2) introduced the idea of inside common knowledge used below.
+- Infinite hierarchies: Y. Sasaki, "Subjective rationalizability in hypergames",
+  Advances in Decision Sciences 2014, article 263615 (source 2), considers an
+  infinite hierarchy of perceptions and proves an equivalence with
+  rationalizability under inside common knowledge.
+- Disputed origin: none found. Level-numbering conventions differ between
+  authors: the survey in source 1 numbers the classical game as level 0, whereas
+  some papers on graph-based hypergames describe a "level-1" structure and
+  restrict to "level 2" (source 4). Sources differ on the count, so the labels
+  should be read with the definitions at hand.
+- Originator versus popularizer: Bennett (idea), Wang, Hipel and Fraser (formal
+  hierarchy), Sasaki (infinite-hierarchy solution concept).
+
+5. FORMAL DEFINITION AND MATHEMATICS
+The framework of Wang, Hipel and Fraser, as presented in source 1, builds the
+levels recursively. A level-0 hypergame is a classical game H0 = (N, P, S, U,
+V), with players N, option sets P_i, strategy sets S_i (subsets of P_i),
+outcomes U (the products of strategy sets) and preferences V_i over U. Then:
+
+   Level 1:  H1 = {G_i : i in N}      each G_i is player i's own perceived game
+   Level 2:  H2 = {H1_i : i in N}     H1_i = {G_ij : j in N}: the games i
+             believes each j uses
+   Level k:  Hk = {H(k-1)_i : i in N}
+
+Symbols: G_ij = (N_ij, P_ij, S_ij, U_ij, V_ij) is the game that player i
+believes player j perceives; a third index adds one more layer, G_ijk.
+Perception of a component is a map f_i taking a component of the true game to
+i's image of it; nested beliefs compose: f_ij = f_i composed with f_j. A
+perception is an underperception if it omits elements, an overperception if it
+adds elements, and otherwise a misperception.
+
+In Sasaki's formulation (source 2) a hypergame is H = (I, (G_s) for s in Sigma),
+where Sigma is a set of viewpoints. A viewpoint is a string of agents: "i" is
+agent i's own view, "ji" is agent j's view as perceived by i, "kji" is k's view
+as perceived by j as perceived by i. G_s is the normal-form game of viewpoint s.
+
+Definition (subjective rationalizability, source 2). An action a of the lowest
+agent in viewpoint s is subjectively rationalizable if it is a best response in
+G_s to some actions of the other agents, each of which is a best response in the
+game of the next lower viewpoint to some actions of the others, and so on.
+Definition (inside common knowledge, ICK). A viewpoint s has ICK if every
+viewpoint lower than s has the same subjective game as s.
+Proposition (existence, source 2). If, for every lower viewpoint t and every
+agent i that t perceives, the actions of i as perceived by viewpoint "i t" are
+among the actions of i in t, then viewpoint s has at least one subjectively
+rationalizable action. In words: if one thinks another is aware of an option,
+one never removes that option from his action set.
+Lemma (source 2). If s has ICK, then a is subjectively rationalizable for s if
+and only if a is rationalizable (survives iterated elimination of actions that
+are never best responses) for the lowest agent in G_s.
+Proof sketch (in outline). Given ICK, all lower viewpoints share the game G_s,
+so the best-response hierarchy is just a chain of best responses in G_s. For one
+direction, rationalizability at every stage supplies, for each viewpoint, a set
+of actions to which the chosen action is a best response, and these sets are
+non-empty; for the other direction, the best-response hierarchy shows that the
+action survives every round of elimination. The infinite hierarchy is thus
+replaced by a finite computation.
+
+Assumptions: best-responding agents; viewpoints given exogenously; one-shot play
+(source 2 notes that repeated hypergames need a learning framework).
+
+Fully worked numerical example (from source 2, section 5; numbers are the
+source's). Agents i and j. Viewpoint i's game
+G^i (payoffs i, j):
+            x        y        z
+   a     (2, 2)   (2, 3)   (0, 0)
+   b     (3, 3)   (3, 2)   (0, 0)
+   c     (0, 0)   (0, 0)   (1, 1)
+Agent i believes that j sees a different game, G^ji (viewpoint "ji"):
+            x        y        z
+   a     (3, 2)   (2, 3)   (0, 0)
+   b     (2, 3)   (3, 2)   (0, 0)
+   c     (0, 0)   (0, 0)   (1, 1)
+and that j regards G^ji as common knowledge (ICK for ji).
+Step 1. Pure equilibria of G^ji. Within the rows a, b and columns x, y the best
+replies chase each other round a cycle (against x, i's best reply is a; against
+a, j's is y; against y, i's is b; against b, j's is x), so that block has no
+equilibrium. The profile (c, z) is an equilibrium: c gives i 1 against z and z
+gives j 1 against c, and every deviation gives 0. The unique pure equilibrium is
+(c, z).
+Step 2. Rationalizable actions of j in G^ji. Against a, j's best reply is y (3,
+against 2 and 0); against b it is x; against c it is z. Every action of j is
+therefore a best response to something. The same check for i (a against x, b
+against y, c against z) shows that none of i's actions is eliminated either. The
+iteration stops at once, and j's rationalizable set is {x, y, z}.
+Step 3. By the Lemma and Proposition 8 of source 2, i's subjectively
+rationalizable actions are those that are best responses in G^i to some of x, y,
+z. Against x: a gives 2, b gives 3, c gives 0, so b. Against y: a gives 2, b
+gives 3, c gives 0, so b. Against z: c gives 1, so c. Therefore i's subjectively
+rationalizable set is {b, c}.
+Step 4. A conventional two-level Nash reading would predict only (c), reasoning
+"j plays z, so i plays c". Subjective rationalizability is weaker: b is also possible.
+Step 5. Suppose j in fact perceives a smaller game G^j with actions a, b for i
+and x, y for j (payoffs a: (3,2), (2,3); b: (2,2), (3,3)). There y gives j 3
+against both a and b, so y is the only rationalizable action. Against y, i's
+best reply in G^i is b (3 against 2 for a and 0 for c). So b is a best response
+to j's actual choice, but c is not: "subjective" rationalizability does not
+guarantee objective optimality.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE scenario (invented).
+ Where taught: the levels are taught as part of hypergame theory in Institute of
+  Science Tokyo's "Decision Making B" (LAH.T208); the 2023 syllabus has two
+  classes on hypergame theory and its analysis methods:
+  https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+  (source 3). The scenario is invented.
+ Situation: a project deadline. Level 0: both colleagues know the date is
+  Friday. Level 1: Anna has noted Friday; Ben has noted Monday; each assumes the
+  other has the same date. Level 2: Anna notices that Ben has not started and
+  wonders whether he has a different date; she can ask, or she can say nothing
+  and let him fall behind. Level 3: Ben realises that Anna may be probing, and
+  answers vaguely to avoid revealing his date.
+ Players: Anna and Ben. Choices: work now or later, ask or stay silent.
+  Incentives: finish on time, avoid blame.
+ How the theory explains it: surprise at level 1 is accidental; at level 2
+  silence or a probing question is a strategic choice; at level 3 even the
+  answer is evidence to be doubted.
+
+Example 2 - Politics and policy. DOCUMENTED.
+ Where published: Shupe, Wright, Hipel and Fraser, "Nationalization of the Suez
+  Canal: a hypergame analysis", Journal of Conflict Resolution 24(3), 1980, pp.
+  477-493 (EconPapers record:
+  https://econpapers.repec.org/RePEc:sae:jocore:v:24:y:1980:i:3:p:477-493,
+  source 5). The abstract says the Suez crisis involved the use of strategic
+  surprise by the Egyptians. A later conference paper models the 1956 dispute as
+  a first-level hypergame in graph form and finds that Britain and the United
+  States met strategic surprise because they failed to predict Egypt's
+  nationalisation (abstract at
+  https://sindex.sdl.edu.sa/esploro/outputs/conferenceProceeding/Misperception-in-Nationalization-of-the-Suez/9933707908331,
+  source 6).
+ Situation: in 1956 Egypt nationalised the Suez Canal. Players: Egypt and an
+  alliance of the United States and Britain. Choices and incentives are those
+  listed in the papers, which are not reproduced here.
+ How the theory explains it: at level 1 the Western powers did not know their
+  picture lacked Egypt's move. The surprise is the signature of a level-1
+  situation; an analyst, with hindsight, works at the higher level.
+
+Example 3 - History. DOCUMENTED.
+ Where published: Bennett and Dando's study of the fall of France (source 7) is
+  called a landmark in the development of hypergames by Geldenhuys (source 8,
+  introduction), who summarises one of its points: a major cause of the Allied
+  defeat lay in an overly simplistic view in which they assumed that the enemy
+  perceived the military situation the same way as they did, while the more
+  imaginative German commanders were aware of the differences between the two
+  sides' perceptions and put this awareness to devastating use. A recent paper
+  describes the French High Command as modelling the situation as a two-option
+  game, reinforce the Maginot line or reinforce the north, and not anticipating
+  a German attack through the Ardennes (arXiv:2512.11942, source 9).
+ Situation: France and Germany in spring 1940. Players: the French High Command
+  and the German command. Choices: where to reinforce or attack. Incentives: win
+  the campaign.
+ How the theory explains it: in the vocabulary above, the Allies behaved as
+  level-1 players who took their picture to be shared, while the Germans who
+  were aware of the difference were operating at level 2. The level labels are
+  this compendium's reading of the cited summaries; the sources do not use these
+  exact labels.
+
+7. RELATIONSHIPS
+Generalises: single-level hypergames ([VIII.1]); the classical shared game as
+level 0.
+Generalised by: the combined treatment of frames, beliefs and depth of reasoning
+([VIII.9]).
+Differs from nearby theories: common knowledge ([I.2]) is the infinite ladder of
+"everyone knows that everyone knows", assumed to be true; the level ladder
+describes beliefs that may be false. Level-k and cognitive hierarchy models
+([VII.7]) count reasoning steps inside a shared game, while hypergame levels
+count layers of pictures; the survey in source 1 presents hypergames as a richer
+account of the structure of such differences. Bayesian games ([V.1]) encode
+uncertainty by probabilities over a common set of types.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- A higher level is not automatically better: a player at level 2 who misjudges
+  the other's picture can be wrong in a more complicated way.
+- Level labels depend on the author's numbering (see History).
+- Nash-type solution concepts for multi-level hypergames can be hard to justify;
+  rationalizability-based concepts are weaker and may predict several actions
+  (source 2).
+- The hierarchy can be infinite in principle; in practice analysts stop at a
+  level of inside common knowledge or at level 3.
+- Levels of hypergames are not the same as the "steps of thinking" in cognitive
+  hierarchy theory.
+
+9. SOURCES
+ 1. Trencsenyi, V., Mensfelt, A. and Stathis, K. (2025). A survey on hypergame
+    theory. https://arxiv.org/html/2507.19593v2 [SECONDARY]
+ 2. Sasaki, Y. (2014). Subjective rationalizability in hypergames. Advances in
+    Decision Sciences 2014, 263615.
+    https://dspace.jaist.ac.jp/dspace/bitstream/10119/12380/1/20490.pdf
+    [PRIMARY]
+ 3. Institute of Science Tokyo, Decision Making B (LAH.T208), 2023 syllabus.
+    https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+    [PRIMARY]
+ 4. Li, L., Ma, H., Kulkarni, A. N. and Fu, J. Dynamic hypergames for synthesis
+    of deceptive strategies with temporal logic objectives.
+    https://arxiv.org/pdf/2007.15726 [SECONDARY]
+ 5. Shupe, M. C., Wright, W. M., Hipel, K. W. and Fraser, N. M. (1980).
+    Nationalization of the Suez Canal. Journal of Conflict Resolution 24(3),
+    477-493.
+    https://econpapers.repec.org/RePEc:sae:jocore:v:24:y:1980:i:3:p:477-493
+    [PRIMARY]
+ 6. Misperception in nationalization of the Suez Canal (conference paper
+    abstract, 2016).
+    https://sindex.sdl.edu.sa/esploro/outputs/conferenceProceeding/Misperception-in-Nationalization-of-the-Suez/9933707908331
+    [SECONDARY]
+ 7. Bennett, P. G. and Dando, M. R. (1979). Complex strategic analysis: a
+    hypergame study of the fall of France. J Oper Res Soc 30(1), 23-32.
+    https://www.tandfonline.com/doi/full/10.1057/jors.1979.3 [PRIMARY]
+ 8. Geldenhuys, G. A hypergame analysis of the battle of Magersfontein. ORiON
+    7(1), 1-6. https://orion.journals.ac.za/pub/article/download/471/381
+    [PRIMARY]
+ 9. Trencsenyi, V. Hypergame rationalisability: solving agent misalignment in
+    strategic play. https://arxiv.org/pdf/2512.11942 [SECONDARY]
+
+================================================================================
+[VIII.3] METAGAMES AND THE METAGAME THEORY (Howard's metagames; metagame
+             analysis)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+
+1. ONE-SENTENCE DEFINITION
+In Nigel Howard's metagame theory, a metagame is derived from a game by letting
+a player choose a reaction rule, a function that says what they will do for each
+choice the others might make; the same word is also used informally for the game
+played around a game, such as the mix of strategies a community of players is
+currently using.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Start with an ordinary two-player game. Each player picks one action, and the
+outcome follows from the pair. Now give one player more power: instead of
+choosing an action, that player chooses a rule that says "if you do this, I will
+do that." The rule can be any mapping from the other player's possible actions
+to the first player's own actions. Because the rule is announced or at least
+fixed first, the other player has to reckon with it. A game in which players
+choose rules instead of actions is a metagame of the original game.
+
+The standard illustration is the prisoner's dilemma ([III.1]). Each player can
+cooperate (c) or defect (d). Defection is better for each player whatever the
+other does, so both defect and both do worse than if they had cooperated. Now
+let player 2 choose a reaction rule. There are four possible rules: always
+cooperate, always defect, mirror (cooperate if player 1 cooperates, defect if
+player 1 defects) and the opposite of the mirror. Player 1 still picks c or d.
+If player 1 expects player 2 to use the mirror rule, cooperating looks
+attractive. But the other player, knowing that player 1 will cooperate, can
+switch to a rule that defects against a cooperator, and the cooperative result
+falls apart. So one level of rules is not enough to rescue cooperation.
+
+Howard's key step is to go one level up. Let player 1 now choose a rule that
+reacts to player 2's rule: "if player 2 uses the mirror rule, I cooperate;
+otherwise I defect." Against that, the best thing player 2 can do is to use the
+mirror rule, because anything else triggers defection and makes player 2 worse
+off. The pair (player 1's conditional rule, player 2's mirror rule) is stable,
+and the outcome is mutual cooperation. Calculations in the sections below
+confirm this on a concrete payoff table.
+
+The idea matters for a broader reason. It shows that the paradox of the dilemma
+is not that the players are irrational. It is that each player was assumed to
+choose without regard to the policy the other will adopt. Once players are
+allowed to think in terms of policies, the set of stable outcomes changes.
+Howard went on to treat this as a descriptive tool: analysts ask what each side
+could threaten or promise, and which outcomes survive the sanctions available to
+the other side. This applied form, known as metagame analysis, is
+non-quantitative: it uses options and ranked preferences rather than numerical
+payoffs, and it was applied to real political conflicts. The later conflict
+analysis and the graph model for conflict resolution grew from it.
+
+There is a second, looser use of the word. In many competitive games, such as
+card games and online team games, players say "the metagame" or "the meta" for
+the pattern of strategies the community is currently using, and for preparation
+made in light of it. Here the "game about the game" is the contest to predict
+and counter the strategies that others are expected to bring. Researchers in
+some areas also use "meta-game" for a small game whose players choose among a
+limited set of styles of play, such as passive or aggressive, in order to
+analyse a complex game. These uses share the intuition that you respond to what
+others are likely to do, not only to what they do right now. They do not share
+Howard's mathematics, and there is no single accepted definition of the word.
+
+The assumption that matters most in Howard's version is that reaction rules are
+credible. A rule such as "I defect unless you play the mirror rule" works only
+if the other player believes you will follow it, even when following it would
+hurt you in the moment. Much of metagame analysis is about when such threats and
+promises can be believed ([VIII.7]).
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Howard's problem was the paradox of rationality in games such as the prisoner's
+dilemma, where individually rational choices lead to a collectively worse
+outcome, and, more broadly, the need for a game theory that could be applied to
+real political conflicts with unmeasurable utilities. The publisher's
+description of his book says the aim is a theory that is realistic, empirical
+and non-quantitative, and that it identifies three separate breakdowns of
+rationality (source 1).
+
+4. HISTORY
+- Inspiration: a working paper on observable strategies records that Howard was
+  inspired by von Neumann and Morgenstern's discussion of "majorant" and
+  "minorant" games when he considered metagames in which a player's action may
+  be contingent on the opponent's strategy (source 2).
+- Original publications: N. Howard, "The theory of meta-games", General Systems
+  11, 1966, pp. 167-186, and "The mathematics of meta-games", General Systems
+  11, 1966, pp. 187-200 (as cited in sources 3 and 4); the book N. Howard,
+  Paradoxes of Rationality: Theory of Metagames and Political Behavior, MIT
+  Press, Cambridge, Mass., 1971 (Peace Research Studies Series 1; ISBN
+  026208046X; source 1 and library catalogue records). An academic reprint, MIT
+  Press paperback, appeared in 2003 (source 5).
+- Applications noted in the book's description: models based on metagame theory
+  had been developed for urban transportation priorities, the New York school
+  strike, the Arab-Israeli conflict and the Vietnam conflict (source 5).
+- Descendants: N. M. Fraser and K. W. Hipel, "Solving complex conflicts", IEEE
+  Transactions on Systems, Man, and Cybernetics 9(12), 1979, pp. 805-816, and
+  Conflict Analysis: Models and Resolutions, North-Holland, 1984; L. Fang, K. W.
+  Hipel and D. M. Kilgour, Interactive Decision Making: The Graph Model for
+  Conflict Resolution, Wiley, 1993 (all as cited in sources 6 and 7); Howard's
+  later work on drama theory and confrontation analysis (as cited in source 6).
+- The competitive-play usage: Boluk and Lemieux note in their study of
+  metagaming that there is no unified definition of the word metagame, and that
+  it ranges from a subset of mathematical and economic game theory to the common
+  strategies of competitive games (source 8). Sources differ about the earliest
+  use of the word; the 1966 papers above predate the 1971 book that one
+  commentary names as the earliest substantive use found by that author (source
+  8).
+- Originator versus popularizer: Howard originated the theory; Rapoport's 1967
+  Scientific American article "Escape from paradox" is cited alongside Howard's
+  book in discussions of the prisoner's dilemma (source 9); Fraser, Hipel and
+  co-workers turned it into conflict analysis and the graph model.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Howard's framework is a construction on normal-form games. For two players with
+strategy sets S_1 and S_2 and payoffs u_1, u_2, define the metagame in which
+player 1 reacts to player 2 (called 1G):
+
+   1G = (S_1^(S_2), S_2, u'),   u'_i(sigma, s_2) = u_i(sigma(s_2), s_2)
+
+Symbols:
+   S_1^(S_2)   the set of all functions sigma: S_2 -> S_1 (player 1's reaction
+             rules)
+   sigma       a reaction rule: it tells player 1 what to do for each action s_2
+             of player 2
+   u'_i        payoff in the metagame: apply the rule to player 2's action, then
+             use the original payoff
+In words: player 1 commits to a rule and player 2 picks an action; the outcome
+is whatever the rule produces against that action. Higher metagames repeat the
+construction: in the metagame in which player 2 reacts to player 1's rules and
+then player 1 reacts to player 2's rules, player 1 chooses a function of player
+2's rule. Outcomes of a metagame are always outcomes of the original game, which
+is why a stable outcome can be read back in the original game.
+
+In conflict analysis the stability ideas descended from metagames are expressed
+without payoffs. Let a unilateral improvement of player i from state s be a
+state reachable by i alone that i strictly prefers. State s is general
+metarational (GMR) for i if every unilateral improvement by i can be answered by
+a unilateral move of the other player leading to a state that i does not prefer
+to s; source 6 describes the idea as every unilateral improvement being
+sanctioned by a later move of the others. Symmetric metarationality (SMR)
+strengthens the condition so that the sanction still holds after any further
+move by i (sources 6 and 11). State s is an equilibrium if it is stable for all
+players.
+
+Key results (stated for the example below; no general proof is given here). In
+the prisoner's dilemma the first-level metagame has a unique equilibrium,
+outcome (d, d), while a second-level metagame has equilibria whose outcome is
+(c, c) (source 12 states the first fact; the philosophy-course page in source 13
+describes the second as the introduction of conditional policies at the second
+level).
+
+Fully worked numerical example (ILLUSTRATIVE payoffs, standard prisoner's
+dilemma numbers). Payoffs (player 1, player 2): (c,c) = (2,2); (c,d) = (0,3);
+(d,c) = (3,0); (d,d) = (1,1).
+Step 1. In the original game d is better for each player whatever the other does
+(3 > 2 and 1 > 0), so the only equilibrium is (d, d) with payoffs (1, 1).
+Step 2. Player 2's reaction rules, written "x/y" meaning x if player 1 plays c
+and y if player 1 plays d, number four: c/c, c/d, d/c, d/d. First-level
+metagame: player 1 picks c or d, player 2 picks a rule. For the profile (c,
+c/d), player 1 gets 2; but player 2, given that player 1 plays c, can get 3 by
+switching to d/c or d/d. So (c, c/d) is not an equilibrium. Enumerating all
+eight profiles, the only equilibrium is (d, d/d), with outcome (d, d).
+Step 3. Second-level metagame: player 1 picks a function g from the four rules
+to {c, d}, that is 2^4 = 16 functions; player 2 picks one of four rules.
+Enumerating all 64 profiles gives exactly three equilibria. In two of them
+player 2 uses the mirror rule c/d and player 1 uses a function with g(c/d) = c
+and g(d/d) = d, g(d/c) = d (the two functions differ only in the value at c/c);
+the outcome is (c, c) with payoffs (2, 2). The third is the (d, d) outcome again.
+Step 4. Check one cooperative equilibrium directly, the one in which player 1's
+function cooperates only against c/d. Player 2 uses c/d and player 1 cooperates
+against it. If player 2 deviated to any other rule, that function would make
+player 1 defect, and player 2 would get at most 1 (against d/d) or 0, which is
+worse than 2. If player 1 deviated to defecting against c/d, the mirror rule
+would answer with d and player 1 would get 1, which is worse than 2.
+Step 5. Cooperation is also GMR for both players: if player 1 defects from (c,
+c), reaching (d, c) with payoff 3, player 2 can move to (d, d), where player 1
+gets 1, less than the 2 obtained at (c, c). By symmetry the same holds for
+player 2.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE scenario (invented).
+ Where taught: Institute of Science Tokyo's "Decision Making B" (LAH.T208) lists
+  "Metagame theory" in class 8 and "Analysis in metagame theory" in class 9
+  (https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en,
+  source 14). The scenario is invented.
+ Situation: two neighbours each decide whether to keep the shared stairwell
+  clean. Cleaning costs effort; a clean stairwell benefits both. Left alone,
+  each prefers to skip.
+ Players: the two neighbours. Choices: clean or skip, and, in the metagame, a
+  rule such as "I clean whenever you clean" or "I clean only if you have said
+  you will follow the same rule."
+ How the theory explains it: if one neighbour can fix a conditional rule first,
+  the other faces a choice between joining the rule and being left to a dirty
+  stairwell. The cooperative result is stable only if the rule is credible, that
+  is, if the neighbours believe the rule will actually be applied.
+
+Example 2 - Policy and business. DOCUMENTED.
+ Where published: Obeidi, Hipel and Kilgour, "Canadian bulk water exports:
+  analyzing the Sun Belt conflict using the graph model for conflict
+  resolution", Knowledge, Technology, and Policy 14(4), 2002, pp. 145-163,
+  hosted on TU Delft OpenCourseWare:
+  https://ocw.tudelft.nl/wp-content/uploads/TDTM_R1_Canada.pdf (source 6). The
+  paper describes the graph model as a successor of metagame analysis (Howard,
+  1971) and conflict analysis (Fraser and Hipel, 1984).
+ Situation: a US company, Sun Belt Water Inc., gave the Canadian federal
+  government notice of arbitration under NAFTA chapter 11 over British
+  Columbia's ban on bulk water exports.
+ Players: Sun Belt and the Canadian federal government (first level), and the
+  federal government, opposing provinces and the group Water Watch (second
+  level). Choices: for example negotiate, give notice of arbitration, lobby,
+  procrastinate, obtain a memorandum of understanding. Incentives: ordinal
+  rankings of the feasible states.
+ How the theory explains it: the stability concepts descended from metagames
+  (Nash, GMR, SMR, sequential stability) were applied to each phase. In the
+  first-level model of phase 4 the equilibria were states 6, 21 and 30; the
+  actual outcome was state 30, which the authors note was worse for both sides
+  than state 21, so better communication might have moved them to a better
+  equilibrium. The authors report that in all phases the results were similar to
+  what actually happened.
+
+Example 3 - Technology and games. ILLUSTRATIVE scenario (invented), using the
+informal sense of the word.
+ Where published: the notion of a meta-game as a small game over a limited set
+  of play styles, for analysing a complex game such as poker, is described in
+  arXiv:1803.06376, "A generalised method for empirical game theoretic analysis"
+  (https://arxiv.org/pdf/1803.06376, source 15). Boluk and Lemieux describe the
+  broader competitive-play usage (source 8). The community data below are invented.
+ Situation: in a card game with three deck types, the aggressive deck beats the
+  control deck, the control deck beats the combo deck, and the combo deck beats
+  the aggressive deck. A tournament community's current choice shares are 50
+  percent aggressive, 30 percent control, 20 percent combo.
+ Players: tournament entrants. Choices: which deck to bring. Incentive: win
+  matches against the field.
+ How the theory explains it: an entrant who wants to beat the field is not
+  choosing against one opponent but against a distribution, so the best response
+  to the current field is the deck that beats the most popular deck, which is
+  the combo deck, since it beats the aggressive deck (it wins against 50 percent
+  of the field, against 30 percent for aggressive and 20 percent for control),
+  and the field shifts after entrants adapt. This is the informal metagame; the
+  pattern of shifts is the object of evolutionary analysis ([IV.9]).
+
+7. RELATIONSHIPS
+Generalises: normal-form games ([I.4]) by enlarging strategy sets to reaction
+rules; it is also the ancestor of conflict analysis and the graph model.
+Generalised or extended by: drama theory and confrontation analysis (Howard's
+later work, source 6); program-based commitment ideas such as meta-games with
+programs; see the research literature on conditional delegation (source 16).
+Differs from nearby theories: hypergames ([VIII.1]) concern differing pictures
+of the game; metagames concern reaction rules in a shared game. Commitment and
+credible threats ([VIII.7]) supply the credibility on which the rules depend.
+Repeated games ([IV.1]) obtain cooperation from the future; metagames obtain it
+from conditional rules within one play, though the two are related. The beauty
+contest ([III.14]) is the competitive-play intuition in miniature.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The word has two uses; treating the competitive-play use as Howard's theory is
+  a mistake.
+- The cooperative result depends on credibility: rules that are costly to carry
+  out may not be believed.
+- The result for the prisoner's dilemma depends on the ordering of who reacts to
+  whom; with only a first-level metagame it does not arise.
+- Metagame analysis is non-quantitative: it predicts stable outcomes, not
+  probabilities.
+- In conflict analysis, stability concepts such as GMR and SMR reflect behaviour
+  styles (foresight, willingness to be sanctioned) rather than a single
+  rationality standard (source 6).
+
+9. SOURCES
+ 1. Howard, N. (1971). Paradoxes of Rationality: Theory of Metagames and
+    Political Behavior. MIT Press. Publisher-based description:
+    https://ci.nii.ac.jp/ncid/BA03785446?l=ja [SECONDARY]
+ 2. Observable strategies, commitments, and contracts (working paper).
+    https://www.cesifo.org/DocDL/cesifo1_wp5089.pdf [SECONDARY]
+ 3. Howard, N. (1966). The theory of meta-games. General Systems 11, 167-186 (as
+    cited in https://www.doi.org/10.1007/978-94-010-2161-6_3). [PRIMARY]
+ 4. Howard, N. (1966). The mathematics of meta-games. General Systems 11,
+    187-200 (as cited in
+    https://informahealthcare.com/doi/ref/10.1080/0022250X.1977.9989871).
+    [PRIMARY]
+ 5. Howard, N. Paradoxes of Rationality (MIT Press, 2003 paperback),
+    description.
+    https://www.schweitzer-online.de/en/buch/Howard/Paradoxes-Rationality/9780262582377/A1386113/
+    [SECONDARY]
+ 6. Obeidi, A., Hipel, K. W. and Kilgour, D. M. (2002). Canadian bulk water
+    exports. Knowledge, Technology, and Policy 14(4), 145-163.
+    https://ocw.tudelft.nl/wp-content/uploads/TDTM_R1_Canada.pdf [PRIMARY]
+ 7. Fraser, N. M. and Hipel, K. W. (1984). Conflict Analysis: Models and
+    Resolutions (as cited in source 6). [PRIMARY]
+ 8. Boluk, S. and Lemieux, P. (2017). Metagaming. University of Minnesota Press;
+    excerpt: https://www.academia.edu/30161878/Metagame [SECONDARY]
+ 9. Howard, J. V. (1988). Cooperation in the prisoner's dilemma. Theory and
+    Decision 24, 203-213. https://link.springer.com/article/10.1007/BF00148954
+    [SECONDARY]
+10. Kyoto University repository copy of IEEE Trans. SMC-C 32(1), 2002, on
+    robustness analysis in conflict analysis.
+    https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/40009/1/IEEE_TSMC_32_14.pdf
+    [SECONDARY]
+11. State definition for conflict analysis with four-valued logic.
+    https://arxiv.org/pdf/2207.11733 [SECONDARY]
+12. Japanese Journal of Experimental Social Psychology, abstract of a study
+    testing metagame predictions in the prisoner's dilemma.
+    https://www.jstage.jst.go.jp/browse/jjesp/26/1/_contents/-char/en
+    [SECONDARY]
+13. University course note on the prisoner's dilemma and Howard's meta-game
+    solution. https://www.philosophy.hku.hk/courses/iknow9899/pd.htm [SECONDARY]
+14. Institute of Science Tokyo, Decision Making B (LAH.T208), 2023 syllabus.
+    https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+    [PRIMARY]
+15. A generalised method for empirical game theoretic analysis.
+    https://arxiv.org/pdf/1803.06376 [SECONDARY]
+16. Voluntary commitments lead to efficiency (working paper citing Howard's
+    metagames).
+    https://www.kellogg.northwestern.edu/research/math/papers/1444.pdf
+    [SECONDARY]
+
+================================================================================
+[VIII.5] FINITE AND INFINITE GAMES (JAMES CARSE) (finite and infinite play;
+Carse's distinction)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+In James Carse's distinction, a finite game is played for the purpose of winning
+and so ends when someone has won, whereas an infinite game is played for the
+purpose of continuing the play, with rules, boundaries and even players free to
+change as long as the game does not end.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most of the games in this compendium have an end. Chess finishes in a win, a
+loss or a draw. An auction closes. A negotiation ends in a deal or a walkout. In
+each case the question 'who wins?' makes sense, and a player's whole effort is
+aimed at the final position. The philosopher James Carse pointed out that this
+is only one way of playing. There are also games that nobody wins, because the
+point of playing them is to go on playing.
+
+Carse's book Finite and Infinite Games (1986) begins with this contrast. A
+finite game, in his words, is one played for the purpose of winning, and its
+familiar examples are contests with a starting line, a finishing line and a
+champion. An infinite game is played for the purpose of ensuring that play
+continues. The publisher's summary of the book adds the key feature: in an
+infinite game the rules may change, the boundaries may change and even the
+participants may change, as long as the game is not allowed to end. The book is
+a philosophical treatise, not a mathematical one, and it gives no equations. Its
+ideas have been borrowed by writers on strategy, so it belongs in a compendium
+of game theory as a way of thinking about aims, not as a theorem.
+
+Why does the distinction matter strategically? Because the aim changes what
+counts as a good move. A player in a finite game will accept a loss of goodwill,
+trust or resources if it brings the win, since after the game nothing more is
+owed. A player in an infinite game has a reason to protect the things that keep
+the game going: relationships, the willingness of others to keep playing, and
+the ability to adapt when circumstances change. Two players who think they are
+in different kinds of game misread each other. One treats an action as a move to
+be exploited, the other as a step in a long relationship.
+
+A useful link to formal game theory is the idea of a repeated game (see [IV.1]).
+Suppose the same people meet again and again. A one-time temptation, such as
+cheating a customer, must then be weighed against what happens in the future.
+Game theorists model this by discounting: a payoff that comes one period later
+is worth only a fraction of its face value, and that fraction can be read in two
+ways. It can measure impatience, or it can be the probability that the game
+continues for another period. Under the second reading, the expected number of
+future periods is large when the continuation probability is high, so the future
+matters more. A game with a known last day is, in this respect, finite: backward
+induction then says that cooperation unravels from the last period back to the
+first (see [II.8]). A game with no known last day, or a high chance of
+continuing, can sustain cooperation.
+
+The comparison deserves care, because repeated games capture only part of
+Carse's idea. In a repeated game the players still maximise a payoff, and the
+game continues only because nobody knows when it will stop. Carse's infinite
+players aim at the continuation itself, and play with the rules, which a
+repeated game keeps fixed. The formal model therefore translates one thing from
+the philosophical distinction, the shadow of the future, and leaves the rest
+untranslated.
+
+Two practical readings follow. One is diagnostic: ask whether a situation is
+best understood as a contest to be won or as a relationship to be kept. A firm
+chasing this quarter's ranking is playing a finite game; a firm aiming to be
+around in twenty years is, in Carse's terms, playing an infinite one. The other
+is a warning about mismatch: when a finite player meets an infinite player, the
+finite player's moves, such as cutting corners to win now, can damage the thing
+the other is trying to preserve, and the finite player may not notice that the
+game is not the one they think it is.
+
+The assumption or caution that matters most is that finite and infinite are
+labels for aims and framings, not for objective properties of a situation. The
+same activity can be played finitely or infinitely depending on what the players
+are after, and any real activity ends at some point, even if no one can say
+when.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Chapters I to VII mostly take the aim of the players as given: they want to
+maximise their payoffs in a game with a clear structure. Carse's book addresses
+a prior question: what is the game for? It was written to point out that
+treating every situation as a contest to be won leads people to misjudge
+activities, such as culture, relationships and institutions, whose value lies in
+their continuing. For strategy, the distinction gives a name to a failure that
+formal models can miss, namely playing for a local win in a setting where
+long-run continuation is what matters.
+
+4. HISTORY
+James P. Carse published Finite and Infinite Games: A Vision of Life as Play and
+Possibility with the Free Press, New York, in 1986 (library records give Free
+Press, New York, 1986; another account describes a Ballantine edition of 1987,
+so the details of first publication differ by source). The publisher's
+description gives the thesis in his opening words: there are at least two kinds
+of games, one finite and one infinite, and a finite game is played for the
+purpose of winning, an infinite game for the purpose of continuing the play. The
+book explores how infinite games affect the way in which finite games are played
+and how people live their lives, and covers topics from culture and religion to
+science and evil.
+
+The connection to the mathematics of repeated games is not Carse's own: it is a
+later gloss, standard in lecture notes on repeated games, that a discount factor
+can be read as the probability that play continues. Those notes include MIT's
+14.15 networks course, the University of Georgia slides on repeated games and
+Yale's Open Yale course ECON 159, where Lecture 22 analyses the prisoner's
+dilemma repeated with a probability of continuing each period.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Carse's distinction is philosophical and has no canonical equation. The
+mathematical framework that comes closest is the theory of repeated games
+([IV.1]); the following gives its simplest version.
+
+Setting. A stage game (here the prisoner's dilemma) is played in each period.
+Payoffs for the row player in the stage game are T (temptation: defect against a
+cooperator), R (reward: both cooperate), P (punishment: both defect) and S
+(sucker: cooperate against a defector), with T > R > P > S. The stage game used
+here is the one in lecture notes from Jackson, Leyton-Brown and Shoham: T = 5, R
+= 3, P = 1, S = 0.
+
+Finite horizon. If the game is played for a known number N of periods, then in
+the last period defection is dominant ([II.1]), so both defect; knowing that,
+the same holds in the period before, and so on, and the only subgame perfect
+outcome is defection in every period. MIT 6.254 (Ozdaglar) states this as a
+theorem: if the stage game has a unique pure-strategy equilibrium, then the
+finitely repeated game has a unique subgame perfect equilibrium, playing it
+every period.
+
+Infinite horizon with continuation probability. Let the game continue after each
+period with probability delta (0 < delta < 1). A payoff stream x_0, x_1, x_2,
+... then has expected value x_0 + delta x_1 + delta^2 x_2 + ..., which is the
+same as discounting at the factor delta. MIT 14.15 and the Yale lecture describe
+this interpretation. The expected number of periods is 1 / (1 - delta).
+
+Worked example (grim trigger and the continuation probability).
+Grim trigger strategy: cooperate in the first period and as long as nobody has
+ever defected, and defect for ever after any defection. If both play it, each
+gets R in every period, worth R / (1 - delta). A player who deviates once gets T
+in the deviation period and then P in every later period, worth T + delta P / (1
+- delta). Cooperation is an equilibrium of the repeated game if
+
+    R / (1 - delta)  >=  T + delta P / (1 - delta),
+
+which rearranges to delta >= (T - R) / (T - P). With T = 5, R = 3 and P = 1 the
+threshold is (5 - 3) / (5 - 1) = 1/2. Lecture notes in the sources below show
+the same threshold of 1/2 for other prisoner's dilemma payoffs, for example MIT
+14.15 and MIT 6.254 with payoffs 1, -1, 2 and 0.
+
+Numerical check. At delta = 1/2 cooperation is worth 3 / (1 - 1/2) = 6 and the
+deviation is worth 5 + (1/2)(1) / (1/2) = 6, so the player is indifferent. At
+delta = 3/4 (expected number of periods 4) cooperation is worth 3 / (1/4) = 12
+and deviation 5 + (3/4)(1) / (1/4) = 8, so cooperating is better. At delta = 2/5
+(expected number of periods 5/3) cooperation is worth 3 / (3/5) = 5 and
+deviation 5 + (2/5)(1) / (3/5) = 5.67, so defecting is better. At delta = 3/5
+cooperation is worth 7.5 and deviation 6.5. (All figures were checked by
+computation.)
+
+Interpretation. When the game is expected to continue for long enough, the
+future is worth more than the temptation and trust is sustained; when the end is
+near, it is not. This is the translation of 'finite' and 'infinite' into
+numbers, and it is only a partial translation, since Carse's infinite players
+also play with the rules.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario with the numbers
+of the worked example. Two market traders on a street each choose daily whether
+to give honest weight or shave a little. Honest weights from both give each 3 a
+day; shaving against an honest rival gives 5; both shaving gives 1. A trader who
+knows that the market will close next month has a reason to shave every day,
+because there is no tomorrow in which rivals can punish. A trader who expects
+the street to be there for years, in the sense of a continuation probability of
+3/4 each day, finds honesty worth 12 against 8 for a one-off shave followed by
+mutual shaving, and so stays honest. The theory explains why the same person
+behaves differently depending on whether the game is expected to continue, which
+is Carse's distinction in numerical form.
+
+Example 2 (business or policy). ILLUSTRATIVE, an invented scenario. A studio
+that runs an online game can keep its monetisation fair (worth 3 per year) or
+switch to aggressive tactics (5 in the first year, then 1 a year once players
+leave). If the studio expects the game to run another year with probability 3/4,
+fairness is worth 12 and aggression 8, so it stays fair. If it expects a
+continuation of only 2/5, because it is planning to close the title or to sell
+the studio, fairness is worth 5 and aggression 5.67, so it switches. A studio
+that treats quarterly rank as its aim is in a finite frame; one that treats the
+community as its asset is in an infinite one. The theory explains why decisions
+that look short-sighted from outside can be rational when the horizon is short,
+and why a change of horizon, not a change of character, can change behaviour.
+The structure follows the repeated-game lectures cited in the sources, such as
+Yale ECON 159 Lecture 22 (https://oyc.yale.edu/node/1014).
+
+Example 3 (technology). ILLUSTRATIVE, an invented scenario of a standard-setting
+community. A group of developers maintains an open-source library with no end
+date. The rules of contribution are revised from time to time by consent,
+newcomers arrive and old maintainers leave, and the purpose is that the library
+keeps being useful. This is the pattern that Carse describes for infinite games:
+players, rules and boundaries may change as long as play continues. A release
+race to beat a rival product by a fixed date, by contrast, has a clear end and a
+winner, and is a finite game. The theory explains why a maintainer in the first
+game values the goodwill of contributors, and a team in the second may accept
+burning it for the deadline. No claim is made about any particular project.
+
+7. RELATIONSHIPS
+Finite and infinite play connects to repeated games ([IV.1]), where the
+continuation probability or discount factor measures how much the future
+matters, and to the folk theorem ([IV.2]), which says that with enough weight on
+the future many outcomes can be sustained. The grim trigger of the worked
+example is a subgame perfect strategy in the sense of [II.9] that uses credible
+punishment ([VIII.7]). Backward induction ([II.8]) is what makes a known last
+period unravel cooperation. In the language of this chapter, deciding whether a
+situation is finite or infinite is a choice of frame ([VIII.1], [VIII.2]), and
+choosing which kind of game to enter is the subject of [VIII.6]. Changing the
+horizon of a game, for instance by adding seasons or a continuing community, is
+one of the frame-breaking moves of [VIII.4]. Where many players each have a
+reason to play finitely, the result can be a multipolar trap ([VIII.8]).
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+The distinction is not a mathematical theorem, and sources that adopt it are
+often loose about what counts as an infinite game. A reader's published review
+disagrees with some of Carse's classifications, which is a reminder that the
+labels are interpretive. Repeated games formalise only the shadow of the future
+and not the changing of rules, and an 'infinite' repeated game is a modelling
+device: nobody expects it to last for ever. A common misunderstanding is that
+infinite play means refusing to compete: Carse's point is about the aim of play,
+and an infinite player may well play finite games within the larger game.
+Another is that infinite thinking is always better. A contest that is truly
+finite, such as a one-off tender, calls for finite thinking, and a long-run view
+that ignores a firm end date can be costly. A final caution is that cooperation
+in repeated games is an equilibrium, not a guarantee: other equilibria,
+including permanent defection, also exist.
+
+9. SOURCES
+1. Carse, J. P. Finite and Infinite Games: A Vision of Life as Play and
+Possibility. New York: Free Press, 1986. Publisher's description:
+https://www.simonandschuster.com/books/Finite-and-Infinite-Games/James-Carse/9781476731711
+[PRIMARY]
+
+2. Finite and Infinite Games, bibliographic record (Free Press, New York, 1986).
+WorldCat.
+https://search.worldcat.org/title/Finite-and-infinite-games/oclc/13762141
+[SECONDARY]
+
+3. Finite and Infinite Games. Wikipedia.
+https://en.wikipedia.org/wiki/Finite_and_Infinite_Games [SECONDARY]
+
+4. Review of Finite and Infinite Games, by a reader (University of York site).
+https://www-users.york.ac.uk/~ss44/books/pages/c/JamesPCarse.htm [SECONDARY]
+
+5. Repeated Games, lecture 19. 14.15 Networks, MIT OpenCourseWare, Spring 2022.
+https://www.ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec19.pdf
+[PRIMARY]
+
+6. Ozdaglar, A. Lecture 15: Repeated Games. 6.254 Game Theory with Engineering
+Applications, MIT OpenCourseWare, Spring 2010.
+https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/5a158a7558165d0e22b5b27fcfa01713_MIT6_254S10_lec15.pdf
+[PRIMARY]
+
+7. Jackson, M., Leyton-Brown, K. and Shoham, Y. Game Theory course, Discounted
+Repeated Games (lecture slides).
+https://archive.org/download/academictorrents_7b96f8f76c4af7752f35c4fc26607cf50b6bb195/05_Week_5-_Repeated_Games/06_5-6_Discounted_Repeated_Games_13-26.pdf
+[PRIMARY]
+
+8. Polak, B. ECON 159 Game Theory, Lecture 22: Repeated Games: Cheating,
+Punishment, and Outsourcing. Open Yale Courses, recorded 2007.
+https://oyc.yale.edu/node/1014 [PRIMARY]
+
+9. Partial lecture notes on repeated games (discount factor read as impatience
+or as the probability that the game ends). University of Georgia, School of
+Public and International Affairs.
+https://spia.uga.edu/faculty_pages/dougherk/tpc_repeated_games.pdf [PRIMARY]
+
+================================================================================
+[VIII.7] COMMITMENT AND CREDIBLE THREATS (commitment; credible commitment;
+strategic commitment; Schelling commitment)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Commitment is a move that irreversibly limits a player's own future options so
+that others can rely on what the player will do, and a threat or promise is
+credible only if carrying it out will actually be in the player's interest, or
+has been made so, when the time comes.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Suppose a parent says to a child: 'If you are not ready by eight, we are leaving
+without you.' The child knows that the parent would much rather have the whole
+family at the event, and that, at eight o'clock, the parent will probably wait.
+The threat is empty. Now suppose instead that the family travels on a coach that
+departs at eight exactly and cannot be asked to wait. The same words are now
+credible, because the departure no longer depends on the parent's change of
+heart. What changed is not the words but the structure. Game theory asks one
+question of any threat or promise: when the time comes, will it be in the
+speaker's interest to follow through? If it will not, rational opponents will
+ignore it.
+
+Three terms are needed. A threat is a statement that a player will take a costly
+or harmful action if the other does something. A promise is the matching
+statement of a reward. A threat or promise is credible when the player would
+indeed carry it out at the moment of choice, so that the other side has reason
+to believe it. A commitment is a way of making that true: an action taken in
+advance that changes the player's later incentives or removes later options.
+
+The central observation, due to Thomas Schelling, is that in conflict and
+bargaining a player can become stronger by having fewer options. If you can no
+longer back down, the other side knows that you will not, and may give way
+first. The popular picture is of a general who burns the bridges behind his own
+army so that retreat is impossible, which also tells the enemy that the army
+will fight. The Nobel Foundation's summary of Schelling's work says that he
+clarified why it can be advantageous to limit one's own alternatives or even
+worsen one's own options, literally to burn one's bridges.
+
+There are several ways of committing. A person can sign a binding contract with
+a penalty, or put up collateral that is lost on failure. A person can hand the
+decision to an agent whose incentives differ, or stake a public reputation so
+that backing down is costly. A person can set up an automatic mechanism that
+carries out the response without any further decision. Each works by changing
+what the person will want to do later, or by taking the later decision out of
+the person's hands. In every case the other side must be able to see the
+commitment, and must believe that it cannot be reversed. A secret commitment has
+no effect on what the other side does.
+
+Commitment has costs. The same inflexibility that makes a threat credible also
+prevents adaptation if circumstances change or if the commitment turns out to be
+a mistake. A commitment that has been made foolishly cannot be undone. There is
+also a difficulty with threats that, if carried out, would be catastrophic for
+both sides. Schelling's solution is the idea of a threat that leaves something
+to chance: instead of promising a certain response, the player creates a risk of
+a response. The Nobel Foundation's press release records his finding that
+uncertain retaliation can be more credible and more efficient than certain
+retaliation.
+
+The formal version of 'credible' is subgame perfection (see [II.9]). A strategy
+is credible, in this sense, if at every point of the game at which it calls for
+a move, the move is a best response from that point on, whether or not the point
+is expected to be reached. A Nash equilibrium (see [II.3]) can rest on a threat
+that would never be carried out because the other side never tests it. Yale's
+Ben Polak, in lecture 15 of his game theory course, uses precisely this to
+explain why some Nash equilibria are inconsistent with backward induction (see
+[II.8]): they involve a threat that is believed in equilibrium but does not seem
+credible. Commitment is the practical response: if you cannot make the threat
+credible by the structure of the game, you may be able to change the structure.
+
+The assumption that matters most is that the commitment is observable and
+irreversible. If the other side can doubt either, the effect is weakened or
+lost, and a commitment that can be quietly undone is only a statement.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Early game theory analysed simultaneous choices, where a threat has no role
+because nobody can respond to a move they have not seen. But much of conflict,
+bargaining and deterrence is sequential, and many apparently strong threats are
+empty. The Nobel Foundation's popular account of Thomas Schelling's work
+describes him as applying game-theory methods in the mid-1950s to the arms race,
+and as interested in how a party's negotiating strength is affected by its
+initial alternatives and by its ability to influence its own and the other's
+alternatives during the process. The problem was to explain how a rational party
+can make a threat or promise believable, and why a party can gain by restricting
+itself. Reinhard Selten later formalised the idea of a credible threat with
+subgame perfection.
+
+4. HISTORY
+Thomas C. Schelling, who took his PhD in economics at Harvard in 1951 (according
+to the Nobel announcement), developed the ideas in the 1950s. His own account
+lists an 'Essay on Bargaining' in the American Economic Review, volume 46, 1956,
+pages 281-306, and 'Bargaining, Communication, and Limited War' in the Journal
+of Conflict Resolution, volume 1, 1957, pages 19-36, followed by work at the
+RAND Corporation, where he developed the idea of a probabilistic threat that he
+called 'The Threat That Leaves Something to Chance'. Most of this work was
+collected in The Strategy of Conflict, published by Harvard University Press in
+1960.
+
+In a retrospective on the book, Schelling recalls that, as a graduate student
+reading reviews of von Neumann and Morgenstern's Theory of Games and Economic
+Behavior, he was struck by the idea that the capacity to bind oneself could be
+an advantage in bargaining; the retrospective is titled 'Bargaining as Binding
+Oneself'. Later books include Arms and Influence (Yale University Press; sources
+give different years, 1966 and 1969), Choice and Consequence (1984) and
+Strategies of Commitment (2006), in which he applied the idea of self-commitment
+to self-management as well as to nuclear strategy.
+
+Schelling shared the 2005 Nobel Memorial Prize in Economic Sciences with Robert
+Aumann 'for having enhanced our understanding of conflict and cooperation
+through game-theory analysis'. The Academy's press release summarises his
+results on commitment: a party can strengthen its position by overtly worsening
+its own options, the capability to retaliate can be more useful than the ability
+to resist an attack, and uncertain retaliation is more credible and more
+efficient than certain retaliation. The Nobel popular information adds that his
+ideas on credible threats and on limitation of one's own alternatives were later
+formalised by Reinhard Selten.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting. A commitment changes a game. Let G be a game in which player 1 has a
+set of actions A_1, and let G' be the game in which player 1 first removes some
+actions, and the other players observe the change before choosing. Write u_1(G)
+for player 1's equilibrium payoff in G and u_1(G') for the payoff after
+commitment.
+
+Credibility condition. A threat to take action a if the other plays b is
+credible at the decision node n where it would be executed if
+
+    u_1(a at n) >= u_1(a' at n)   for every alternative a' available at n.
+
+In words: executing is at least as good for the threatener as backing down,
+given what will follow. This is the condition of subgame perfection ([II.9]).
+
+Value of commitment: Delta = u_1(outcome with commitment) - u_1(outcome without
+commitment). The sign of Delta can be positive, as below, or negative when
+commitment forfeits useful flexibility.
+
+Worked example: Chicken. Two drivers head toward each other. Each can Swerve (S)
+or go Straight (T). Payoffs (driver 1, driver 2): (S, S) = (0, 0); (S, T) = (-1,
+1); (T, S) = (1, -1); (T, T) = (-10, -10).
+
+Without commitment (simultaneous choices). The pure-strategy Nash equilibria are
+(S, T) and (T, S): at (S, T), driver 1 gets -1 and would get -10 by going
+Straight, and driver 2 gets 1 and would get 0 by swerving, so neither deviates;
+(T, S) is symmetric. There is also a mixed equilibrium in which each driver
+swerves with probability p. Driver 2 is indifferent between S and T when p x 0 +
+(1 - p)(-1) equals p x 1 + (1 - p)(-10), that is p - 1 = 11p - 10, so p = 9/10.
+Each driver then swerves with probability 0.9 and expects -0.1.
+
+An unsupported threat. Suppose driver 1 says 'I will go Straight' but could
+still change their mind. If driver 2 goes Straight, driver 1 compares going
+Straight (-10) with swerving (-1) and swerves. The announced threat fails the
+credibility condition, because -10 is less than -1. Driver 2 therefore ignores
+it.
+
+Commitment. Suppose driver 1 visibly removes the option to swerve, say by
+locking the steering, and driver 2 sees this before choosing. Driver 2 now
+chooses between S, which gives -1, and T, which gives -10, and swerves. The
+outcome is (T, S), giving driver 1 a payoff of 1. Compared with the mixed
+equilibrium, the value of commitment is Delta = 1 - (-0.1) = 1.1; compared with
+the equilibrium (S, T) that driver 1 might otherwise end up in, it is 1 - (-1) =
+2. (All numbers checked by computation.)
+
+The example also shows the cost. If driver 2 also commits to going Straight,
+then the outcome is (T, T), where each driver gets -10. Commitment is a race to
+be first and visible, and when both commit, it can be disastrous.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, using the Chicken payoffs of the worked
+example. Two cyclists approach a narrow bridge from opposite ends. Each would
+rather the other gave way, and a collision is much worse than either of them
+giving way. A cyclist who loudly says 'I never give way' makes an empty threat
+if the cyclist can still brake, and the other cyclist ignores it. A cyclist who
+takes off the brake lever and shows it to the other makes the commitment real
+and observable, and the other, who has -1 to gain by giving way against -10 for
+the collision, gives way. The theory explains why the visible removal of an
+option, rather than a statement, is what changes behaviour, and why the second
+cyclist should avoid committing in the same way.
+
+Example 2 (business or policy). ILLUSTRATIVE, an invented loan following the
+structure of a lender-borrower game in Yale ECON 159, Lecture 13
+(https://oyc.yale.edu/node/1005), which discusses collateral and burning boats
+as commitment strategies. A lender provides 100. The borrower's project returns
+150, and the loan contract requires repayment of 120. If the borrower repays,
+the borrower keeps 30 and the lender nets 20. If the borrower absconds with the
+100, the borrower keeps 100 and the lender loses 100. The borrower will abscond,
+the lender foresees it, and there is no loan. Suppose that the borrower can
+pledge collateral worth c, seized on default. Absconding then pays 100 - c, and
+the borrower prefers to repay if 30 > 100 - c, that is c > 70. With c = 80,
+absconding pays 20 against 30 for repaying, and the loan can be made. The
+collateral is a commitment: by making default expensive for the borrower it
+makes the promise to repay credible.
+
+Example 3 (history). DOCUMENTED. During the nuclear arms race of the late 1950s,
+Schelling set out his game-theoretic analysis of deterrence in The Strategy of
+Conflict. According to the Royal Swedish Academy's press release, he showed that
+a party can strengthen its position by overtly worsening its own options and
+that the capability to retaliate can be more useful than the ability to resist
+an attack. A biographical entry on Schelling in the Concise Encyclopedia of
+Economics gives the related example of a hypothetical duel between the United
+States and the Soviet Union, in which a government that protects its weapons
+before its citizens may appear to put weapons above lives, yet a deterrent
+threat is not credible if the weapons are exposed. The theory explains why
+survivable retaliation, not just its declared intention, is what makes a
+deterrent threat credible. Sources: the 2005 Nobel press release
+(https://www.nobelprize.org/prizes/economic-sciences/2005/press-release/) and
+the Concise Encyclopedia of Economics entry on Schelling
+(https://www.econlib.org/library/Enc/bios/Schelling.html).
+
+7. RELATIONSHIPS
+Commitment is the strategic use of the credibility condition of subgame perfect
+equilibrium ([II.9]) and of backward induction ([II.8]): the first tells which
+threats are empty, the second tells how to restructure the game so that they
+stop being empty. It gives the first mover an advantage that simultaneous play
+lacks, as the Stackelberg model of sequential quantity competition does in Yale
+ECON 159, Lecture 14. It differs from the reputation arguments of repeated games
+([IV.1]), where a threat becomes credible because the future gives the
+threatener a reason to carry it out, although reputation is itself one of the
+ways of committing. It differs from signaling ([V.2]) in that a commitment
+changes the sender's own options and payoffs instead of revealing a hidden type,
+though a commitment must be observed to have effect, so the two can combine. It
+connects to the frame-changing moves of [VIII.4], where changing the structure
+of a game is the point, and to the choice of which game to enter ([VIII.6]).
+Where the trap in a game is a coordination failure that no one player can solve
+([VIII.8]), commitment by a single player is not enough and collective
+commitment devices are needed.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+Commitment is not free. It removes flexibility, so a commitment made on a wrong
+forecast can be costly or disastrous, and a visible commitment may provoke the
+other side to commit as well, as in the Chicken example where both lock their
+steering. The condition that the commitment be observable and irreversible is
+demanding: in practice commitments are partial and can sometimes be undone at a
+price, which weakens their effect. Credibility also depends on what the other
+side believes about the committer's payoffs, so a bluff can succeed or fail. A
+common misunderstanding is that commitment is the same as stubbornness: a
+stubborn person who can still change course has made no commitment that others
+must respect. Another is that a threat is always better when it is more severe.
+A threat so severe that carrying it out would be ruinous is hard to believe,
+which is why uncertain retaliation can beat certain retaliation. The anecdote of
+a general who destroyed his own ships to stop his army retreating is often told
+as history; it is used in the literature as an illustration of the logic and is
+not offered here as a documented case.
+
+9. SOURCES
+1. Schelling, T. C. The Strategy of Conflict. Cambridge, MA: Harvard University
+Press, 1960. [PRIMARY]
+
+2. Schelling, T. C. Bargaining as Binding Oneself. Author's commentary on The
+Strategy of Conflict in This Week's Citation Classic, Current Contents, 1993.
+https://garfield.library.upenn.edu/classics1993/A1993KJ42800001.pdf [PRIMARY]
+
+3. Schelling, T. C. Biographical. Les Prix Nobel 2005, Nobel Foundation.
+https://www.nobelprize.org/prizes/economic-sciences/2005/schelling/biographical/
+[PRIMARY]
+
+4. Royal Swedish Academy of Sciences. Press release, 10 October 2005: the Bank
+of Sweden Prize in Economic Sciences 2005.
+https://www.nobelprize.org/prizes/economic-sciences/2005/press-release/
+[SECONDARY]
+
+5. Nobel Prize Outreach. Popular information: the 2005 prize in economic sciences.
+https://www.nobelprize.org/prizes/economic-sciences/2005/popular-information
+[SECONDARY]
+
+6. Polak, B. ECON 159 Game Theory, Lectures 13 to 16. Open Yale Courses,
+recorded 2007. https://oyc.yale.edu/node/1005 (Lecture 13) and
+https://oyc.yale.edu/node/1007 (Lecture 15) [PRIMARY]
+
+7. Schelling, Thomas. Concise Encyclopedia of Economics, Library of Economics
+and Liberty. https://www.econlib.org/library/Enc/bios/Schelling.html [SECONDARY]
+
+8. Wright, T. Schelling Helped Stop the Cold War Turning Very Hot. The Irish
+Times, 15 October 2005 (reprinted by the Belfer Center, Harvard Kennedy School).
+https://www.belfercenter.org/index%2ephp/publication/schelling-helped-stop-cold-war-turning-very-hot
+[SECONDARY]
+
+================================================================================
+[VIII.9] FRAMES WITHIN FRAMES (nested perception; layered beliefs and depth)
+Status: PROPOSED
+--------------------------------------------------------------------------------
+
+1. ONE-SENTENCE DEFINITION
+Frames Within Frames is this project's name for reading a strategic contest as
+three layers at once, namely what each player thinks the game contains, who is
+mistaken about it, and how many steps ahead each player reasons.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The earlier entries of this chapter take one idea at a time. Hypergame theory
+([VIII.1]) says that players can hold different pictures of the game, called
+frames in this chapter. The levels of hypergames ([VIII.2]) say that players can
+also hold pictures of each other's pictures. Level-k thinking ([VII.7]) says
+that, even inside one shared game, players differ in how many steps ahead they
+reason. Bayesian games ([V.1]) say that players can be unsure about hidden
+features such as a rival's type.
+
+Real contests usually have all of these at once. A player holds a picture of the
+game. The player also guesses how the other picture differs. And the player
+guesses how far ahead the other is thinking. Frames Within Frames is the habit
+of unpacking these layers in order, so that a puzzling move can be understood.
+
+The order of questions is simple. First: which game does each player think is
+being played? Write down each frame, including which options and players it
+contains. Second: who is mistaken, and does anyone know it? That separates
+accidental misperception from deliberate deception. Third: how many steps ahead
+does each player think? A move that looks senseless in one frame can be a best
+response in another, and a deep thinker with a narrow frame can still be
+surprised by an option they cannot see.
+
+Three words need to be fixed. The breadth of a frame is how much it contains:
+which options and which players. Its accuracy is whether it matches the real
+game. Depth is the number of reasoning steps a player takes inside their frame.
+A player can be deep but narrow, or broad but shallow. The central practical
+point is that these are different dimensions: more depth does not repair a
+missing option, and a broader frame does not by itself give you the depth to use
+it.
+
+To see why, imagine a player who reasons very carefully about two doors, never
+knowing a third exists. Thinking harder about two doors can never lead to the
+third. A player who knows about all three doors but has only thought one step
+ahead may pick a poor door, but at least the right door is on the list. Frames
+Within Frames asks which of these two limits is binding on each side.
+
+This is a synthesis. Nothing in the published literature is called by this name.
+What is established is each component: hypergames and their levels, unawareness
+in epistemic game theory, Bayesian games and models of limited depth. What this
+entry proposes is the organising habit of treating them together, with a
+bookkeeping device that records frame, accuracy and depth for each player. A
+small amount of recent research combines two of the components: work by
+Trencsenyi, Mensfelt and Stathis builds reasoners that use a hypergame
+representation of hierarchical beliefs and compares them with k-level theory in
+beauty contests (source 1).
+
+The assumption or caution that matters most: the separation of the three layers
+is a modelling choice. In real people the layers interact, because a player who
+knows the frame is incomplete may reason differently, and the bookkeeping here
+does not model that feedback.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Each established model captures one layer and leaves the others fixed. Bayesian
+models assume a shared list of possibilities; level-k models assume one shared
+game; hypergame models usually treat reasoning depth as a given. A reader
+looking at a real contest has to decide which tool to use at each layer. The
+proposal supplies an order of questions to do that. Sasaki notes that hypergames
+can directly deal with unawareness of agents, whereas a Bayesian reformulation
+requires the agents to be aware of every relevant possibility (source 2). That
+difference is the reason both frames and types have to be kept in view.
+
+4. HISTORY
+- This entry has no single originator. It is an original synthesis of this
+  project, built from published components.
+- Components (the first three as cited in source 2): hypergames (Bennett, 1977,
+  Omega 5(6), 749-751); hierarchical hypergames (Wang, Hipel and Fraser, 1988,
+  Behavioral Science 33(3), 207-223); Bayesian games (Harsanyi, 1967-68,
+  Management Science 14); unawareness in interactive epistemology (Heifetz,
+  Meier and Schipper, "Interactive unawareness", Journal of Economic Theory
+  130(1), 2006, pp. 78-94, source 3); the cognitive hierarchy model (Camerer, Ho
+  and Chong, Quarterly Journal of Economics 119(3), 2004, pp. 861-898, source
+  4).
+- Related published combinations: Sasaki and Kijima compare hypergames with
+  Bayesian games (source 5); Trencsenyi, Mensfelt and Stathis use hypergames as
+  the belief structure for LLM-driven reasoners compared with k-level theory
+  (sources 1 and 6).
+- Disputed origin: not applicable.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+No canonical equation exists for the combination. The nearest defensible
+formalisation is a hypergame in the sense of [VIII.1] and [VIII.2] in which each
+viewpoint's subjective game is solved with a step-k rule from [VII.7]. The
+compendium's proposed bookkeeping records, for each player i:
+
+   frame F_i     the perceived game G_i (players, options, preferences)
+   accuracy      whether G_i matches the true game G, component by component
+   depth k_i     the number of reasoning steps the player takes inside G_i
+   view          the pictures i attributes to others, G_ij, with their own depth
+
+Step rule (after the cognitive hierarchy model, source 4): a step-0 player
+randomises; a step-k player best-responds to a belief about the others' steps.
+For the worked example below, step-1 means best-responding to a uniform random
+opponent in the perceived game, and step-2 means best-responding to a step-1
+opponent in the same frame.
+
+Known results used. Sasaki shows that hypergames can express unawareness and
+that the Bayesian reformulation needs awareness (source 5); Heifetz, Meier and
+Schipper note that standard state-space models of asymmetric information
+preclude non-trivial unawareness, and construct a generalised model that allows
+it (source 7).
+
+Proposed claim (not a theorem): when the true game contains an option that a
+player's frame omits, no amount of depth within that frame can lead the player
+to choose a move designed around that option. The claim follows directly from
+the definition, because the best-response computation ranges only over options
+in the frame.
+
+Open problems: no equilibrium concept is given for frames and depth together;
+how a player updates the frame on discovering an omitted option (a learning
+process) is not modelled; and how to estimate depth and frame from observed
+play.
+
+Fully worked numerical example (ILLUSTRATIVE; the game of [VIII.1] is reused).
+Payoffs (player 1, player 2):
+            L        R        M
+   U     (4, 1)   (3, 2)   (0, 5)
+   D     (2, 3)   (1, 0)   (2, 1)
+Player 2 sees all three columns. Player 1's frame is either the narrow frame {L,
+R} or the full frame {L, R, M}, and player 1's depth is step-1 or step-2. Player
+2 has the full frame and models player 1 as a narrow-frame step-1 player.
+Step 1. Narrow frame, step-1: against a uniform opponent on {L, R}, U earns (4 +
+3)/2 = 3.5 and D earns (2 + 1)/2 = 1.5. Player 1 plays U.
+Step 2. Narrow frame, step-2: a step-1 opponent in the narrow frame picks the
+column with the best expected payoff against a uniform row: L gives (1 + 3)/2 =
+2 and R gives (2 + 0)/2 = 1, so L. Against L, U earns 4 and D earns 2. Player 1
+again plays U.
+Step 3. Full frame, step-1: against a uniform opponent on {L, R, M}, U earns (4
++ 3 + 0)/3 = 7/3 and D earns (2 + 1 + 2)/3 = 5/3. Player 1 plays U.
+Step 4. Full frame, step-2: a step-1 opponent compares L at 2, R at 1 and M at
+(5 + 1)/2 = 3, so M. Against M, U earns 0 and D earns 2. Player 1 plays D.
+Step 5. Player 2 predicts that player 1 is narrow-frame step-1, hence plays U,
+and best-responds with M (5 against 2 and 1).
+Step 6. Outcomes against player 2's M: narrow/step-1 plays U, payoff (0, 5);
+narrow/step-2 plays U, payoff (0, 5); full/step-1 plays U, payoff (0, 5);
+full/step-2 plays D, payoff (2, 1). Only the combination of the broad frame and
+the deeper reasoning avoids the loss. Depth alone (narrow/step-2) does not help,
+and breadth alone (full/step-1) does not either.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE scenario (invented).
+ Where taught: the components are taught separately; hypergame theory appears in
+  Institute of Science Tokyo's "Decision Making B" (LAH.T208),
+  https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+  (source 8). No course teaching the combination under this name was identified.
+ Situation: two friends choose a restaurant by text. Mira believes the options
+  are the two places she knows. Jonas knows a third place that is closed on
+  Mondays and guesses that Mira is not aware of it. He also guesses that Mira
+  will simply pick the nearer of her two.
+ Players: Mira and Jonas. Choices: which place to propose. Incentive: a good
+  meal with little fuss.
+ How the theory explains it: Mira's frame is narrow, so however carefully she
+  compares her two options she cannot propose the third; Jonas has a broader
+  frame and a model of Mira's depth, so he can predict her choice. If Jonas is
+  mistaken about her depth he may plan around the wrong prediction.
+
+Example 2 - Business. ILLUSTRATIVE scenario (invented).
+ Where taught: as above (source 8); the scenario is invented.
+ Situation: a supplier and a retailer negotiate a price. The retailer believes
+  the supplier's only alternative buyer is a small shop. The supplier has an
+  offer from a large chain, but the retailer is not aware of it. The supplier
+  also expects the retailer to open with a standard discount.
+ Players: supplier and retailer. Choices: asking price, concession pattern.
+  Incentive: profit.
+ How the theory explains it: the retailer's reasoning, however deep, is anchored
+  in a frame without the large chain; the supplier, knowing the true frame and
+  the retailer's likely opening, can set a price the retailer will find
+  surprisingly firm. In terms of the three layers, the supplier has accuracy and
+  some depth; the retailer has depth but not breadth.
+
+Example 3 - Technology. DOCUMENTED.
+ Where published: Trencsenyi, Mensfelt and Stathis, "Approximating human
+  strategic reasoning with LLM-enhanced recursive reasoners leveraging
+  multi-agent hypergames", arXiv:2502.07443, https://arxiv.org/abs/2502.07443v1
+  (source 1). A follow-up paper examines agent designs in two-player guessing
+  games: https://arxiv.org/html/2505.09396v1 (source 6).
+ Situation: software agents play one-shot two-player beauty contests, a game
+  used to study recursive reasoning. The agents use a formal hypergame-based
+  model of hierarchical beliefs and a large language model as the decision
+  mechanism, and the authors compare them with an established economics baseline
+  and with human data.
+ Players: artificial reasoners (and human participants in the comparison data).
+  Choices: a number in a guessing game. Incentive: to guess close to a target
+  computed from the other's guess.
+ How the theory explains it: the authors report that the artificial reasoners
+  can outperform the baseline in approximating human behaviour and in reaching
+  the optimal solution, and they introduce a measure of reasoning that
+  complements k-level theory. This is a documented case in which belief
+  structure (hypergames) and depth (k-level) are used together.
+
+7. RELATIONSHIPS
+Generalises: nothing in the strict sense; it organises [VIII.1], [VIII.2],
+[VII.7] and [V.1].
+Generalised by: the capstone [VIII.10], where frames are one of several forces
+on a single board.
+Differs from nearby theories: hypergames treat frames; level-k treats depth;
+Bayesian games treat uncertain types over a known list; signaling ([V.2]) models
+how information is revealed by actions. Frame-breaking ([VIII.4]) is the active
+use of the framework, changing someone's frame, while Frames Within Frames is
+the diagnostic reading.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- This is a synthesis by this project, not an established theory; do not cite it
+  as one.
+- The three-layer separation is a simplification; people's depth and frame interact.
+- The framework is descriptive: it gives questions to ask, not a solution concept.
+- Reading frames and depth off observed behaviour is hard; different
+  combinations can produce the same move.
+- The cognitive hierarchy model assumes players do not realise that others are
+  using as many steps as they are (source 4); this is a restriction that the
+  bookkeeping inherits when step rules are used.
+
+9. SOURCES
+ 1. Trencsenyi, V., Mensfelt, A. and Stathis, K. (2025). Approximating human
+    strategic reasoning with LLM-enhanced recursive reasoners leveraging
+    multi-agent hypergames. arXiv:2502.07443. https://arxiv.org/abs/2502.07443v1
+    [PRIMARY]
+ 2. Sasaki, Y. (2014). Subjective rationalizability in hypergames. Advances in
+    Decision Sciences 2014, 263615.
+    https://dspace.jaist.ac.jp/dspace/bitstream/10119/12380/1/20490.pdf
+    [PRIMARY]
+ 3. Heifetz, A., Meier, M. and Schipper, B. C. (2006). Interactive unawareness.
+    Journal of Economic Theory 130(1), 78-94.
+    https://econpapers.repec.org/RePEc:eee:jetheo:v:130:y:2006:i:1:p:78-94
+    [PRIMARY]
+ 4. Camerer, C. F., Ho, T.-H. and Chong, J.-K. (2004). A cognitive hierarchy
+    model of games. Quarterly Journal of Economics 119(3), 861-898.
+    https://econpapers.repec.org/RePEc:oup:qjecon:v:119:y:2004:i:3:p:861-898.
+    [PRIMARY]
+ 5. Sasaki, Y. and Kijima, K. (2012). Hypergames and Bayesian games. J Syst Sci
+    Complex 25, 720-735. https://doi.org/10.1007/s11424-012-1074-5 [PRIMARY]
+ 6. Trencsenyi, V., Mensfelt, A. and Stathis, K. The influence of human-inspired
+    agentic sophistication in LLM-driven strategic reasoners.
+    https://arxiv.org/html/2505.09396v1 [PRIMARY]
+ 7. Heifetz, A., Meier, M. and Schipper, B. C. A canonical model for interactive
+    unawareness. https://www.econ.ucdavis.edu/faculty/schipper/unawcan.pdf
+    [PRIMARY]
+ 8. Institute of Science Tokyo, Decision Making B (LAH.T208), 2023 syllabus.
+    https://syllabus.s.isct.ac.jp/courses/2023/7/0-907-0-110100-0/202300906?hl=en
+    [PRIMARY]
+
+================================================================================
+[VIII.10] THE WHOLE BOARD (a checklist of forces; potential and harmonic parts)
+Status: PROPOSED
+--------------------------------------------------------------------------------
+
+1. ONE-SENTENCE DEFINITION
+The Whole Board is this project's name for analysing a strategic situation by
+checking in turn each force that earlier chapters isolate (dominance, mixing,
+trust, fairness and frames) and then asking which force is strongest where the
+players actually stand.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most introductions to game theory teach one force at a time, each with a tiny
+game that isolates it.
+
+Dominance is the first. A choice is dominant if it is best whatever the others
+do ([II.1]). Where a dominant choice exists, the player has no need to guess
+about anyone else.
+
+Mixing is the second. In a game where any predictable pattern can be exploited,
+such as matching pennies or rock-paper-scissors ([III.5]), the stable behaviour
+is to randomise ([II.4]).
+
+Trust is the third. In the stag hunt ([III.2]) the best result needs both
+players to reach for it, and each fears that the other will take the safe
+option. There is more than one stable outcome, and which one occurs depends on
+beliefs.
+
+Fairness is the fourth. In the ultimatum game ([III.6]) people often reject
+offers they find insulting even though rejecting costs them, so a purely
+money-based calculation misses a force that real players feel.
+
+Frames are the fifth. As [VIII.1] and [VIII.2] explain, players may not be
+looking at the same game at all.
+
+A real situation rarely isolates one force. In a single contest a move can be
+dominant for one player, a risk for another, and a matter of fairness for a
+third. A split that all parties accept can be undone by a rumour about what the
+game really is. The Whole Board is the practice of looking at all of these
+together: name the dominant moves, find where mixing is forced, locate the trust
+points, note the fairness lines, check the frames, and ask which force decides
+the matter.
+
+There is a precise piece of mathematics behind part of this picture, and it
+helps to know it. For finite games, there is a published way of splitting any
+game into three parts. One part is the nonstrategic part: bonuses or penalties
+that do not depend on your own choice, which change what you get but not what
+you should do. The second is the potential part, the part of the game in which
+players' interests are aligned enough that the whole game behaves like a team
+trying to climb one hill. The third is the harmonic part, the part in which
+interests go round in circles, as in rock-paper-scissors, so that every move can
+be answered and then answered again. The authors summarise it as the potential
+part describing the possibility of agreement and coordination, and the harmonic
+part describing conflicts between players' interests.
+
+This decomposition covers dominance, mixing and trust as parts of one picture,
+but it does not cover fairness or frames. Fairness comes from what players care
+about, and enters the picture only if the payoffs are changed to include it
+([VII.9]). Frames concern differences in the description of the game and are
+outside any single payoff table. So the Whole Board is a combination: a
+published split of the payoff structure, plus two further checks that this
+project adds.
+
+It also helps to see that a mild change can alter which force dominates. A stag
+hunt with a small cyclic conflict added to it can lose its trust equilibrium
+entirely, as the worked example shows. That is a general lesson: the board is
+not a sum of separate boards, and a game can change character when parts of it
+are added.
+
+The Whole Board is the last entry of the chapter because it is the first one
+with no single answer to memorise. It asks for judgement: which theory applies,
+where, and what to do when two of them pull in opposite directions.
+
+The caution that matters most is that the checklist describes; it does not
+predict. Knowing which forces are present tells you what to watch, not which of
+them will win.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Teaching games one force at a time leaves a gap: a reader who has learned each
+force may still not know how to read a situation in which several are present.
+The checklist provides an order for doing that. The decomposition of Candogan,
+Menache, Ozdaglar and Parrilo gives the payoff-structure part of the order a
+precise basis, because it asks which part of a game is aligned and which part
+cycles (source 1).
+
+4. HISTORY
+- This entry has no single originator. The checklist is an original synthesis of
+  this project; its components are established.
+- Components: dominance and Nash equilibrium (see [II.1] and [II.3]); mixing in
+  matching pennies and rock-paper-scissors ([III.5]); the stag hunt, whose
+  source story is in Rousseau's Discourse on Inequality, as retold in B. Skyrms,
+  The Stag Hunt and the Evolution of Social Structure, Cambridge University
+  Press, 2004 (source 2); the ultimatum game, first experimentally analysed by
+  W. Güth, R. Schmittberger and B. Schwarze, "An experimental analysis of
+  ultimatum bargaining", Journal of Economic Behavior and Organization 3(4),
+  1982, pp. 367-388 (source 3); hypergames ([VIII.1]).
+- The decomposition: O. Candogan, I. Menache, A. Ozdaglar and P. A. Parrilo,
+  "Flows and decompositions of games: harmonic and potential games", Mathematics
+  of Operations Research 36(3), 2011, pp. 474-503 (source 1; arXiv:1005.2405
+  posted in 2010). The authors relate the decomposition to earlier work on
+  decomposing games into a zero-sum part and an identical-interest part, and
+  argue that theirs separates strategic from nonstrategic information more
+  naturally (source 1).
+- Potential games: D. Monderer and L. S. Shapley, "Potential games", Games and
+  Economic Behavior 14(1), 1996, pp. 124-143 (as cited in source 1).
+- Disputed origin: not applicable.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no canonical equation for the checklist. Its payoff part uses the
+decomposition of source 1. A finite game consists of players M, strategy sets
+E_m and utilities u^m. Two games are strategically equivalent if they have the
+same utility differences when one player changes strategy; the Nash equilibria
+of strategically equivalent games coincide. The space of games splits as a
+direct sum:
+
+   game = potential part + harmonic part + nonstrategic part
+
+Symbols:
+   potential part    P: a game in which there is a function phi on strategy
+             profiles whose change equals each deviating player's payoff change
+             (an exact potential game)
+   harmonic part     H: a game whose improvement flows go around cycles; rock-
+             paper-scissors and matching pennies are harmonic
+   nonstrategic part N: utilities that depend only on the others' choices, which
+             changes no player's incentives
+In words: the potential part is the common-interest core of the game, the
+harmonic part is its cyclic conflict, and the nonstrategic part changes the
+payoffs without changing the incentives.
+
+Key results (source 1, stated without proof here): potential games are exactly
+those with no harmonic part (P plus N); finite potential games always have a
+pure Nash equilibrium; harmonic games generically have none; in a harmonic game
+the uniform mixed profile is always a Nash equilibrium; the nonstrategic part
+does not change the equilibria of a game but can change their efficiency. For
+two-player games with the same number h of strategies and normalised payoffs (A
+for the row player, B for the column player), the components have closed forms:
+
+   S = (A + B)/2,  D = (A - B)/2,  Gamma = (1/(2h)) (A 1 1^T - 1 1^T B)
+   potential part = (S + Gamma, S - Gamma)
+   harmonic part  = (D - Gamma, -D + Gamma)
+
+where 1 is the vector of ones and the normalisation means column sums of A and
+row sums of B are zero.
+
+Assumptions: finite games in strategic form; payoffs given. Fairness enters only
+if the utilities include it; frames are not represented.
+
+Fully worked numerical example (ILLUSTRATIVE; invented numbers built from a stag
+hunt and a matching-pennies game). The stag hunt uses the pattern of Skyrms:
+hare pays 3 whatever the other does, stag with a partner pays 4 each, and stag
+alone pays 0 (the zero is this entry's assumption for a failed hunt). Payoffs
+(row, column), rows and columns ordered Stag, Hare:
+   Stag hunt:        Stag         Hare
+        Stag       (4, 4)       (0, 3)
+        Hare       (3, 0)       (3, 3)
+   Matching pennies (row wins on a match):
+        Stag       (1, -1)     (-1, 1)
+        Hare      (-1, 1)      (1, -1)
+Add them to obtain the combined game G:
+        Stag       (5, 3)      (-1, 4)
+        Hare       (2, 1)       (4, 2)
+Step 1. Pure Nash equilibria of G. At (Stag, Stag) the column player gets 3 but
+would get 4 from Hare, so it fails. At (Stag, Hare) the row player gets -1 and
+would get 4 from Hare, so it fails. At (Hare, Stag) the row player gets 2 and
+would get 5 from Stag, so it fails. At (Hare, Hare) the row player gets 4
+against -1 and the column player 2 against 1, so it holds. The only pure
+equilibrium is (Hare, Hare). Indeed Hare strictly dominates Stag for the column
+player (4 > 3 and 2 > 1), so the trust equilibrium of the stag hunt has vanished.
+Step 2. Decompose G. Nonstrategic part (row payoffs, then column payoffs):
+        rows:  [3.5  1.5]      columns: [3.5  3.5]
+               [3.5  1.5]               [1.5  1.5]
+   Potential part:
+        rows:  [ 0.5  -1.5]    columns: [ 0.5  -0.5]
+               [-0.5   1.5]             [-1.5   1.5]
+   Harmonic part:
+        rows:  [ 1  -1]        columns: [-1   1]
+               [-1   1]                 [ 1  -1]
+Check the top-left cell: row 3.5 + 0.5 + 1 = 5 and column 3.5 + 0.5 - 1 = 3,
+matching G. All eight cells add up in the same way.
+Step 3. The harmonic part is exactly the matching-pennies game that was added,
+and it is zero-sum (each pair adds to 0). The potential part together with the
+nonstrategic part reproduces the original stag hunt payoffs: (4,4), (0,3),
+(3,0), (3,3). A potential function for the potential part, defined up to a
+constant, takes the values 0 at (Stag, Stag), -1 at (Stag, Hare) and at (Hare,
+Stag), and 2 at (Hare, Hare).
+Step 4. Size of the parts under the paper's inner product (each player's squared
+payoffs weighted by the number of strategies, here 2): potential part 20,
+harmonic part 16 (nonstrategic part 116, which does not affect incentives). The
+cyclic force is of the same order as the trust force here, so the cyclic part is
+not negligible beside the trust part.
+Step 5. Read the board: dominance now decides for the column player; mixing is
+present in the harmonic part but not needed in equilibrium; trust is present in
+the potential part but its second equilibrium is gone. A reader who looked only
+at the stag hunt would have predicted two equilibria.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE scenario (invented).
+ Where taught: the stag hunt and the ultimatum game appear in many game theory
+  courses; for the decomposition itself no course was identified. The source for
+  the decomposition is the paper (source 1).
+ Situation: three flatmates decide how much to turn the heating up on a cold
+  weekend. Each would like warmth but dislikes a high bill, and the bill is shared.
+ Players: three flatmates. Choices: low or high heating. Incentives: warmth,
+  bill, and resentment if one person always decides.
+ How the theory explains it: a dominance check asks whether high heating is best
+  for each regardless of the others (if the bill is shared equally and small, it
+  may be); a trust check asks whether everyone prefers a coordinated low setting
+  but fears being the only one to cut back; a fairness check asks whether the
+  person who sets the thermostat is seen as taking more than a fair share; a
+  frame check asks whether one flatmate thinks the bill is shared and another
+  thinks it is split by room. The answer depends on which of these checks bites,
+  which is the point of the checklist.
+
+Example 2 - Policy and transport. DOCUMENTED (a published example game).
+ Where published: Candogan, Menache, Ozdaglar and Parrilo, example 1.1,
+  "Road-sharing game", arXiv:1005.2405 (source 1).
+ Situation: three players each choose one of two roads. Player s tries to avoid
+  sharing a road: its payoff falls by 2 for each of d1 and d2 on the same road.
+  Player d1 receives -1 if d2 shares its road and 0 otherwise, and d2's payoff
+  is the negative of d1's, so d1 tries to avoid d2 while d2 wants to share with
+  d1.
+ Players: s, d1, d2. Choices: road 0 or road 1. Incentives: as described.
+ How the theory explains it: the decomposition splits the flows of payoff
+  improvements into a potential part and a harmonic part. The harmonic part has
+  improvement flows of size 2 on six edges of the game graph, reflecting the
+  chasing relation between d1 and d2 that makes the game cycle; for example the
+  improvement of 4 that s obtains by leaving a road shared by both others splits
+  into 2 in the potential part and 2 in the harmonic part. The game has no pure
+  Nash equilibrium, consistent with the presence of a harmonic component.
+
+Example 3 - Technology and online play. DOCUMENTED.
+ Where published: Batzilis, Jaffe, Levitt, List and Picel, "Behavior in
+  strategic settings: evidence from a million rock-paper-scissors games", Games
+  10(2), 2019, 18, https://doi.org/10.3390/g10020018 (source 4).
+ Situation: players of a Facebook rock-paper-scissors application played over a
+  million matches, and before each match they saw information about the
+  opponent's past play.
+ Players: pairs of users. Choices: rock, paper or scissors. Incentive: win matches.
+ How the theory explains it: rock-paper-scissors is a purely harmonic game
+  (source 1), so the equilibrium prediction is uniform randomisation, and the
+  authors show that in Nash equilibrium players must expect opponents to mix
+  equally. The authors report three findings: most people use strategies
+  consistent with Nash at least some of the time; players nonetheless use
+  information on opponents' previous play, which is non-equilibrium behaviour,
+  more often when the expected payoffs rise; and experienced players use the
+  information more effectively and win more. In terms of the board: the harmonic
+  force predicts mixing, while limited-depth reasoning, a force outside the
+  payoff decomposition, explains the systematic departures; the authors test
+  level-k and quantal-response variants.
+
+7. RELATIONSHIPS
+Generalises: nothing in the strict sense; it is a reading procedure over [II.1],
+[II.4], [III.2], [III.5], [III.6] and [VIII.2].
+Generalised by: richer models that include fairness preferences ([VII.9]) and
+unawareness ([VIII.9]).
+Differs from nearby theories: potential games ([IV.6]) are the class with no
+harmonic part, so the decomposition tells how far a given game is from one; the
+Frames Within Frames reading ([VIII.9]) is the frame component of this
+checklist; metagames ([VIII.3]) change the strategy sets rather than diagnose a
+fixed game.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- This is a synthesis by this project, not an established theory.
+- The decomposition covers finite games in strategic form and does not include
+  fairness or frames, which have to be checked separately.
+- Splitting a game into parts is not the same as saying which part will dominate
+  behaviour; the sizes of the parts do not predict outcomes by themselves.
+- The potential part is not "cooperation" and the harmonic part is not
+  "conflict" in a moral sense; they are properties of the payoff structure.
+- A game can change character when forces are added, so checking forces one by
+  one on separate games may mislead.
+- No course that teaches this synthesis or the checklist under this name was
+  identified.
+
+9. SOURCES
+ 1. Candogan, O., Menache, I., Ozdaglar, A. and Parrilo, P. A. (2011). Flows and
+    decompositions of games: harmonic and potential games. Mathematics of
+    Operations Research 36(3), 474-503. https://arxiv.org/pdf/1005.2405 ; DOI
+    10.1287/moor.1110.0500; MIT repository:
+    https://dspace.mit.edu/handle/1721.1/72680 [PRIMARY]
+ 2. Skyrms, B. (2004). The Stag Hunt and the Evolution of Social Structure.
+    Cambridge University Press. Chapter 1 summary:
+    https://www.cambridge.org/core/product/identifier/CBO9781139165228A007/type/BOOK_PART
+    [PRIMARY]
+ 3. Guth, W., Schmittberger, R. and Schwarze, B. (1982). An experimental
+    analysis of ultimatum bargaining. Journal of Economic Behavior and
+    Organization 3(4), 367-388.
+    https://econpapers.repec.org/RePEc:eee:jeborg:v:3:y:1982:i:4:p:367-388
+    [PRIMARY]
+ 4. Batzilis, D., Jaffe, S., Levitt, S., List, J. A. and Picel, J. (2019).
+    Behavior in strategic settings: evidence from a million rock-paper-scissors
+    games. Games 10(2), 18. https://mdpi.com/2073-4336/10/2/18 [PRIMARY]
+
+================================================================================
+End of Chapter VIII.
+================================================================================

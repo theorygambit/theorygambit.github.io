@@ -1,8 +1,8 @@
 THEORY GAMBIT COMPENDIUM
-Part 4 of the series: Chapter II, Solution Concepts, entries 1-3
+Chapter II - Solution Concepts (3 of 14 entries written)
 ================================================================================
 
-Contents of this part
+Contents of this chapter
   [II.1] Dominant Strategy
   [II.2] Iterated Elimination of Dominated Strategies
   [II.3] Nash Equilibrium
@@ -19,10 +19,7 @@ How to read an entry
 
 ================================================================================
 
-PART I - THE TEN THEORY GAMBIT CHAPTERS
-================================================================================
-
-CHAPTER II - SOLUTION CONCEPTS (14 entries; this part covers entries 1-3)
+CHAPTER II - SOLUTION CONCEPTS (14 entries)
 --------------------------------------------------------------------------------
 Chapter introduction
 
@@ -49,8 +46,7 @@ is a statement of what follows from stated assumptions about rationality and
 knowledge, and the evidence from experiments shows that real choices often
 depart from them. Second, different authors define some of these concepts with
 slightly different technical conditions, particularly for refinements; each
-entry states the version used and names its source. Entries 4 to 14 of this
-chapter appear in later parts.
+entry states the version used and names its source.
 
 ================================================================================
 [II.1] DOMINANT STRATEGY (strictly dominant strategy; weakly dominant strategy;
@@ -918,5 +914,5 @@ Standing and Voting on a Line, and related Lectures 4 to 6 (course index). Open
 Yale Courses, recorded 2007. https://oyc.yale.edu/node?page=95 [PRIMARY]
 
 ================================================================================
-End of Part 04. Part 05 continues with Chapter II, entry 4 (slot 16), Mixed
-Strategy [II.4].
+End of Chapter II.
+================================================================================

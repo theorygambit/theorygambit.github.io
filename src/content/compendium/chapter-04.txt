@@ -1,8 +1,8 @@
 THEORY GAMBIT COMPENDIUM
-Chapter IV, Time, Repetition and Evolution: slots 48-56
+Chapter IV - Time, Repetition and Evolution (9 of 9 entries written)
 ================================================================================
 
-Contents of this part
+Contents of this chapter
   [IV.1] Repeated Games
   [IV.2] Folk Theorem
   [IV.3] Axelrod's Tournaments and Tit for Tat
@@ -17,25 +17,23 @@ How to read an entry
   Each entry has nine parts: definition, plain-language explanation, the problem
   it solved, history, formal mathematics with a worked example, three examples,
   relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
-  real case with a cited source) or ILLUSTRATIVE (an invented teaching scenario).
-  Sources are labelled PRIMARY (original papers, books, course materials) or
-  SECONDARY (surveys, encyclopedias, commentary). Formulas are written in plain
-  text: x_i means x with subscript i, and ^ marks a power or a transpose.
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
 
 ================================================================================
 
-PART I - THE TEN THEORY GAMBIT CHAPTERS
-================================================================================
-
-CHAPTER IV - TIME, REPETITION AND EVOLUTION (9 entries; slots 48-56)
+CHAPTER IV - TIME, REPETITION AND EVOLUTION (9 entries)
 --------------------------------------------------------------------------------
 Chapter introduction
 
 The first three chapters treated a game as something played once, at one moment.
 Chapter IV adds time. Time enters in three ways. The first is repetition: the
 same game is played again, so today's choice can be rewarded or punished
-tomorrow. Repeated Games, the Folk Theorem and Axelrod's Tournaments and Tit
-for Tat belong to this group, and they explain how cooperation can last among
+tomorrow. Repeated Games, the Folk Theorem and Axelrod's Tournaments and Tit for
+Tat belong to this group, and they explain how cooperation can last among
 players who each care only about their own payoff. The second is a changing
 situation: Dynamic Games and Markov (Stochastic) Games let the setting itself
 evolve, so that choices today shape the options available tomorrow. Potential
@@ -47,11 +45,11 @@ strategies spread in a population when better-performing behaviour is copied
 more often.
 
 The three groups share one move. Each replaces the question "what should a
-rational player do now?" with "what pattern of play can persist over time?"
-They also share a caution: models of time depend heavily on what is assumed
-about the future, such as whether the end is known, how much players value
-tomorrow, and how quickly strategies are copied. Each entry states those
-assumptions. The entries follow the order used in the Theory Gambit game.
+rational player do now?" with "what pattern of play can persist over time?" They
+also share a caution: models of time depend heavily on what is assumed about the
+future, such as whether the end is known, how much players value tomorrow, and
+how quickly strategies are copied. Each entry states those assumptions. The
+entries follow the order used in the Theory Gambit game.
 
 ================================================================================
 [IV.1] REPEATED GAMES (supergames; iterated games)
@@ -221,8 +219,7 @@ Example 1 - Everyday life (classroom). DOCUMENTED teaching case.
  sustain cooperation; the lecture chapters include "The Breakdown of
  Cooperation and the Lame Duck Effect".
  Situation, players, choices: two students repeatedly choose to cooperate or
- defect for a known number of rounds. Incentives: the payoffs of the stage
- game.
+ defect for a known number of rounds. Incentives: the payoffs of the stage game.
  How the theory explains it: with a known final round, backward induction
  pushes defection back to the first round (Theorem 1), so cooperation breaks
  down near the end. The page does not give the exact scoring or class results,
@@ -564,8 +561,7 @@ result on strong equilibrium.
   finding Nash equilibria of (k + 1)-player infinitely repeated games is as hard as
   finding them in k-player one-shot games, which is hard in a technical sense
   (source 14).
-- "Folk" refers to its origin as unpublished common knowledge, not to its being
-  informal.
+- "Folk" refers to its origin as unpublished common knowledge, not to its being informal.
 - The Nash version allows non-credible threats; only the perfect versions require
   punishments to be carried out in every subgame.
 
@@ -1839,8 +1835,7 @@ Example 2 - Everyday life and policy (social conventions). DOCUMENTED teaching.
  outcome can be worse than the alternative. The lecture's exact payoff numbers are not
  reproduced here.
 
-Example 3 - Business, society and technology (cooperation in populations). DOCUMENTED
- research.
+Example 3 - Business, society and technology (cooperation in populations). DOCUMENTED research.
  Where published: Imhof, Fudenberg and Nowak, "Tit-for-tat or win-stay, lose-shift?", an
  evolutionary analysis of four strategies in finite populations: always defect, always
  cooperate, Tit for Tat and win-stay, lose-shift (source 11).
@@ -2058,8 +2053,7 @@ Example 1 - Biology (animal contests). DOCUMENTED.
  How the theory explains it: the worked example shows that with cost above value neither
  pure strategy is stable and a mixed state with share V/C of Hawks is the ESS.
 
-Example 2 - Everyday life and policy (conventions). DOCUMENTED teaching, ILLUSTRATIVE
- payoffs.
+Example 2 - Everyday life and policy (conventions). DOCUMENTED teaching, ILLUSTRATIVE payoffs.
  Where taught: Yale ECON 159 Lecture 12, whose overview states that it applies the idea of
  evolutionary stability to the evolution of social conventions, and whose transcript
  discusses driving on the right or on the left (source 10).
@@ -2077,8 +2071,7 @@ Example 3 - History and technology of cooperation (the repeated Prisoner's Dilem
  statement in a later paper that Tit for Tat is not an evolutionarily stable strategy
  (source 11).
  Situation: a population repeatedly plays the Prisoner's Dilemma. Players: individuals.
- Choices: strategies such as Tit for Tat and Always Cooperate. Incentives: total discounted
- payoff.
+ Choices: strategies such as Tit for Tat and Always Cooperate. Incentives: total discounted payoff.
  How the theory explains it: against a population of Tit for Tat players a mutant that always
  cooperates earns exactly the same as a resident, since both cooperate every round; and the
  resident against that mutant earns the same as the mutant against itself. So condition (1)
@@ -2247,8 +2240,7 @@ Basic properties: the set of states with shares adding to 1 is forward invariant
 is each of its faces (source 4): a strategy absent from the population stays absent.
 Theorem (Folk Theorem of Evolutionary Game Theory, replicator version; stated in source 4):
 (a) a stable rest point is a Nash equilibrium; (b) an ESS is a locally asymptotically
-stable rest point; (c) an ESS in the interior of the simplex is globally asymptotically
-stable.
+stable rest point; (c) an ESS in the interior of the simplex is globally asymptotically stable.
 Proof sketch of the conserved quantity in a balanced cyclic game: for rock-paper-scissors with
 payoffs +1, -1 and 0 (A with rows (0, -1, 1), (1, 0, -1), (-1, 1, 0)), the column sums of A
 are zero, so the payoffs (Ax)_i add up to zero, and x^T A x = 0 since A is antisymmetric. Then
@@ -2268,8 +2260,7 @@ slope is -2/3, negative, so that point is stable, and it is the ESS of [IV.8].
 Path from 10 per cent Hawks (numerical solution): x = 0.100 at time 0; 0.493 at time 2; 0.626
 at time 4; 0.656 at time 6; 0.664 at time 8; 0.666 at time 10. From 95 per cent Hawks: 0.950;
 0.829 at time 2; 0.723 at time 4; 0.683 at time 6; 0.671 at time 8; 0.668 at time 10. Both
-approach 2/3 with a time constant of about 1/(2/3) = 1.5 time units, as the slope -2/3
-predicts.
+approach 2/3 with a time constant of about 1/(2/3) = 1.5 time units, as the slope -2/3 predicts.
 Second computation (rock-paper-scissors): start at shares (0.5, 0.3, 0.2); the product x_1 x_2 x_3
 is 0.5 x 0.3 x 0.2 = 0.03. Numerical integration to time 40 gives shares such as (0.177, 0.406,
 0.417) at time 5, (0.505, 0.205, 0.290) at time 10 and (0.190, 0.327, 0.483) at time 40, and the
@@ -2305,8 +2296,7 @@ Example 2 - Business and society (imitation). ILLUSTRATIVE scenario built on a D
  two-thirds, and settles there, for any starting share, as in the worked example. The scenario
  is invented.
 
-Example 3 - Technology and theory (strategies in the repeated Prisoner's Dilemma). DOCUMENTED
- research.
+Example 3 - Technology and theory (strategies in the repeated Prisoner's Dilemma). DOCUMENTED research.
  Where published: Hofbauer and Sigmund's book (chapter 9) and an arXiv paper on good strategies
  for the iterated Prisoner's Dilemma and their dynamics, which considers evolutionary dynamics
  among memory-one strategies and writes the dynamical system as the Taylor-Jonker game dynamics
@@ -2328,8 +2318,7 @@ while this entry describes motion; Fictitious Play and Multiplicative Weights (C
 learning algorithms with a different interpretation.
 
 8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
-- It models only selection, not mutation; strategies absent from the population cannot
-  appear.
+- It models only selection, not mutation; strategies absent from the population cannot appear.
 - Results can change under other dynamics or time delays: an ESS can be unstable once time
   constraints are added (source 11).
 - Discrete-generation versions can overshoot and behave differently from the continuous
@@ -2372,6 +2361,5 @@ learning algorithms with a different interpretation.
     https://www.math.u-szeged.hu/12QTDE/abspdf.php?tid=112 [SECONDARY]
 
 ================================================================================
-End of Chapter IV. The next entries are in Chapter V, Information and Mechanisms,
-beginning with slot 57.
+End of Chapter IV.
 ================================================================================

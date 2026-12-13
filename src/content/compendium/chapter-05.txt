@@ -1,8 +1,8 @@
 THEORY GAMBIT COMPENDIUM
-Part 5 of the series: Chapter V, Information and Mechanisms, entries 1-2
+Chapter V - Information and Mechanisms (2 of 11 entries written)
 ================================================================================
 
-Contents of this part
+Contents of this chapter
   [V.1] Bayesian Games and Bayesian Nash Equilibrium
   [V.2] Signaling Games
 
@@ -18,10 +18,7 @@ How to read an entry
 
 ================================================================================
 
-PART I - THE TEN THEORY GAMBIT CHAPTERS
-================================================================================
-
-CHAPTER V - INFORMATION AND MECHANISMS (11 entries; this part: entries 1-2)
+CHAPTER V - INFORMATION AND MECHANISMS (11 entries)
 --------------------------------------------------------------------------------
 Chapter introduction
 
@@ -48,8 +45,7 @@ what is assumed to be known to whom, including the probabilities with which
 hidden features are distributed, and a change in these assumptions can change
 the conclusion. Second, equilibrium analysis shows what is consistent with
 rational behaviour given the assumptions; it does not show that real markets or
-negotiations behave that way. Entries 2 to 11 of this chapter appear in later
-parts.
+negotiations behave that way.
 
 ================================================================================
 [V.1] BAYESIAN GAMES AND BAYESIAN NASH EQUILIBRIUM (games of incomplete
@@ -365,15 +361,13 @@ https://www.nobelprize.org/prizes/economic-sciences/1994/press-release/
 5. Yildiz, M. 14.12 Economic Applications of Game Theory, Fall 2012: Chapter 14
 (Static Games with Incomplete Information) and Chapter 15 (Static Applications
 with Incomplete Information). MIT OpenCourseWare.
-https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/8d21a4940548a7c801d4cc18d9b88bb1_MIT14_12F12_chapter14.pdf
-and
+https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/8d21a4940548a7c801d4cc18d9b88bb1_MIT14_12F12_chapter14.pdf and
 https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/777164baec3d203bc6da462488d371e0_MIT14_12F12_chapter15.pdf
 [PRIMARY]
 
 6. Yildiz, M. 14.12 Game Theory, Fall 2012: Lectures 16 and 17-19 (slides). MIT
 OpenCourseWare.
-https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/c2e12cf10cc638dcb529fdf66146fabd_MIT14_12F12_slides16.pdf
-and
+https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/c2e12cf10cc638dcb529fdf66146fabd_MIT14_12F12_slides16.pdf and
 https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/297ac916c057ab6d8183d2b740a4ed1a_MIT14_12F12_slides17.pdf
 [PRIMARY]
 
@@ -700,5 +694,5 @@ https://www.unife.it/economia/lm.economia/insegnamenti/theory-of-the-firm-and-of
 [PRIMARY]
 
 ================================================================================
-End of Part 05. Part 06 continues with Chapter V, entry 3 (slot 59), Adverse
-Selection and the Market for Lemons [V.3].
+End of Chapter V.
+================================================================================
