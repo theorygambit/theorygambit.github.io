@@ -13,4 +13,15 @@ shifts of the promo's Feel slide.
 - The manifest is merged, so adding a picture and running the tool again keeps the older ones even if their sources are gone. Use `npm run portraits -- --clean` to rebuild it from this folder only.
 - To remove a portrait, delete its `.webp` from `public/portraits/` and its name from `manifest.json`.
 - The originals are not shipped (only `public/` is deployed). Keeping them in this folder is optional.
-- Placements: the cover, the closing "Pick a door" section and the opening of every theory page each start on a different portrait and shift through the rest on their own, so more portraits means more variety with no code change.
+- Placements: the cover uses the top-level pictures; the theory-page opening and the closing "Pick a door" section use the framed sets below.
+
+## Framed sets (theory-page opening and the closing footer)
+
+Two sub-folders hold pictures that are shown whole, edge to edge, inside a fixed frame:
+
+- `opening/` - 3:4 (1086x1448), the portrait at the head of every theory page. Which one is shown follows the theory's number.
+- `footer/` - 16:9 (1672x941), the "Pick a door" frame at the end of the home page; it shifts to the next picture on its own.
+
+Put the pictures in the folder (white background, the same ratio as the frame), run `npm run portraits`, and the manifest lists
+them under `sets`. Add as many as you like; no code changes. The frames are drawn with finer dots than the cover so a whole
+figure stays readable in a small box.
