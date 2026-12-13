@@ -3,7 +3,7 @@ import { prefs } from "../core/Store";
 import { SECTIONS, type SectionKey } from "../book/types";
 import { readerSettings, ReaderSettingsStore } from "../app/stores";
 import { useStore } from "../app/useStore";
-import { MoonIcon, SunIcon } from "../shared/Icons";
+import { MoonIcon, SunIcon, TextLargerIcon, TextSmallerIcon } from "../shared/Icons";
 import { Sheet } from "../shared/Sheet";
 
 interface Props {
@@ -67,11 +67,11 @@ export function ReaderMenu({ initial, current, furthest, onJump, onClose }: Prop
             <span>Text size</span>
             <div className="stepper">
               <button type="button" aria-label="Smaller text" disabled={s.textStep <= ReaderSettingsStore.MIN_STEP} onClick={() => readerSettings.stepText(-1)}>
-                A
+                <TextSmallerIcon />
               </button>
               <b>{Math.round((1 + s.textStep * 0.0875) * 100)}%</b>
-              <button type="button" className="big" aria-label="Larger text" disabled={s.textStep >= ReaderSettingsStore.MAX_STEP} onClick={() => readerSettings.stepText(1)}>
-                A
+              <button type="button"  aria-label="Larger text" disabled={s.textStep >= ReaderSettingsStore.MAX_STEP} onClick={() => readerSettings.stepText(1)}>
+                <TextLargerIcon />
               </button>
             </div>
           </div>
