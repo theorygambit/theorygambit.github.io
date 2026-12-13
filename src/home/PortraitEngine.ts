@@ -11,6 +11,13 @@ import { clamp, ease, hash, TAU } from "../ui/hero/clock";
  */
 export type PortraitCrop = "bust" | "face" | "wide";
 
+/**
+ * A placement that can have pictures made exactly for its frame (see docs/PORTRAITS.md for the sizes). When
+ * public/portraits/manifest.json lists pictures for a frame, they are shown whole, fitted to the frame, and the crop
+ * option is ignored. Without them the placement falls back to a crop of the general portraits.
+ */
+export type PortraitFrame = "opening" | "finale";
+
 export interface PortraitOptions {
   /** How much of the portrait is framed. */
   crop: PortraitCrop;
@@ -18,6 +25,8 @@ export interface PortraitOptions {
   seed: number;
   /** Milliseconds between automatic shifts. 0 turns them off. */
   every: number;
+  /** The placement. Pictures made for it are preferred over a crop of the general ones. */
+  frame?: PortraitFrame;
 }
 
 const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/+$/, "");
@@ -41,22 +50,36 @@ interface Shift {
 
 const tones = new Map<string, Promise<HTMLImageElement>>();
 const focusOf = new Map<string, number>();
-let manifest: Promise<string[]> | null = null;
+interface Manifest {
+  portraits?: string[];
+  /** Pictures made for one placement, by frame name. File names are relative to public/portraits/frames/<frame>/. */
+  frames?: Partial<Record<PortraitFrame, string[]>>;
+  focus?: Record<string, number>;
+}
 
-/** The list of portrait tone maps. Empty when none have been generated yet. */
-export function loadPortraits(): Promise<string[]> {
+let manifest: Promise<Manifest> | null = null;
+
+/**
+ * The tone maps for a placement. `fill` is true when they were made for that frame, so they are shown whole.
+ * Empty when none have been generated yet.
+ */
+export function loadPortraits(frame?: PortraitFrame): Promise<{ srcs: string[]; fill: boolean }> {
   manifest ??= fetch(`${BASE}/portraits/manifest.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<{ portraits?: string[]; focus?: Record<string, number> }>) : { portraits: [] }))
-    .then((j: { portraits?: string[]; focus?: Record<string, number> }) =>
-      (j.portraits ?? []).map((n) => {
-        const src = `${BASE}/portraits/${n.replace(/^\/+/, "")}`;
-        const f = j.focus?.[n];
-        if (typeof f === "number") focusOf.set(src, f);
-        return src;
-      }),
-    )
-    .catch(() => [] as string[]);
-  return manifest;
+    .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : ({} as Manifest)))
+    .catch(() => ({}) as Manifest);
+  return manifest.then((j) => {
+    const own = frame ? (j.frames?.[frame] ?? []) : [];
+    const fill = own.length > 0;
+    const names = fill ? own : (j.portraits ?? []);
+    const dir = fill ? `frames/${frame}/` : "";
+    const srcs = names.map((n) => {
+      const src = `${BASE}/portraits/${dir}${n.replace(/^\/+/, "")}`;
+      const f = j.focus?.[`${dir}${n}`];
+      if (typeof f === "number") focusOf.set(src, f);
+      return src;
+    });
+    return { srcs, fill };
+  });
 }
 
 function loadTone(src: string): Promise<HTMLImageElement> {
@@ -84,6 +107,8 @@ const canvasOf = (w: number, h: number): HTMLCanvasElement => {
 export class PortraitEngine {
   private readonly ctx: CanvasRenderingContext2D;
   private srcs: string[] = [];
+  /** The pictures were made for this frame: show them whole. */
+  private fill = false;
   private imgs: (HTMLImageElement | null)[] = [];
   private plates = new Map<number, Plate>();
   private cur = 0;
@@ -133,9 +158,10 @@ export class PortraitEngine {
     });
     window.addEventListener("pointermove", this.onMove, { passive: true });
     document.addEventListener("visibilitychange", this.onVisible);
-    void loadPortraits().then((list) => {
+    void loadPortraits(this.opt.frame).then(({ srcs: list, fill }) => {
       if (this.dead) return;
       this.srcs = list;
+      this.fill = fill;
       this.imgs = list.map(() => null);
       if (!list.length) return;
       this.cur = Math.abs(this.opt.seed) % list.length;
@@ -243,7 +269,7 @@ export class PortraitEngine {
     const rows = Math.ceil(H / cell);
 
     // frame the tone map inside the canvas: fit the width, hang from the top, crop to the chosen part
-    const crop = CROPS[this.opt.crop];
+    const crop = this.fill ? CROPS.bust : CROPS[this.opt.crop];
     const sy = img.height * crop.y;
     const sh = img.height * crop.h;
     const boxAr = cols / rows;
