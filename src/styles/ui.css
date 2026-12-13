@@ -138,3 +138,16 @@
 .tg-grid > b.tg-h { text-align: center; }
 .tg-cell { gap: var(--sp-2); }
 .teaser-out { min-height: 3.5em; }
+
+/* ------------------------------------------------------ no dead space on the home page */
+/* The cover starts at the top (it was centred in a full-height box, leaving a blank band above the hero) and ends
+   after its buttons. Acts are separated by one 56px step, and reserved result areas are only as tall as their text. */
+.cover { min-height: 0; justify-content: flex-start; padding: calc(max(var(--safe-top), 20px) + var(--sp-2)) 0 var(--sp-6); }
+.cover-hint { display: none; }
+.act { padding-top: 56px; padding-bottom: var(--sp-2); }
+.act-hyper { padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; }
+.meta-out { min-height: 0; margin-top: var(--sp-4); }
+.rules { margin: var(--sp-5) 0 0; }
+.fusion { min-height: 0; margin-top: var(--sp-4); }
+.act-wall .wall { margin-top: var(--sp-6); }
+.act-finale { padding-bottom: var(--sp-8); }

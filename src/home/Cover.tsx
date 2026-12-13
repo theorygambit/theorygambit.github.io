@@ -40,9 +40,6 @@ export function Cover() {
         </div>
         {last && <p className="cover-sub muted">{last.title}</p>}
       </div>
-      <span className="cover-hint" aria-hidden="true">
-        scroll
-      </span>
     </header>
   );
 }
