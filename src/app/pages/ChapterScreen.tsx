@@ -3,7 +3,8 @@ import { library } from "../../book";
 import { router } from "../Router";
 import { useScrollMemory } from "../../ui/useScrollMemory";
 import { Blocks } from "../../reader/Prose";
-import { ArrowLeftIcon, ArrowRightIcon, MinusIcon, PlusIcon } from "../../shared/Icons";
+import { ArrowLeftIcon, MinusIcon, PlusIcon } from "../../shared/Icons";
+import { PagerCard } from "../../shared/PagerCard";
 import { NotFoundScreen } from "./NotFound";
 import { TheoryRow } from "./TheoryRow";
 
@@ -53,23 +54,8 @@ export function BookChapterScreen({ id }: { id: string }) {
           ))}
         </ol>
         <nav className="pager" aria-label="Other chapters">
-          {prev ? (
-            <a href={router.href(prev.href)}>
-              <small>Previous</small>
-              {prev.numeral}. {prev.title}
-            </a>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <a href={router.href(next.href)}>
-              <small>Next</small>
-              {next.numeral}. {next.title}
-              <ArrowRightIcon />
-            </a>
-          ) : (
-            <span />
-          )}
+          {prev && <PagerCard href={router.href(prev.href)} dir="prev" kicker={prev.numeral} title={prev.title} />}
+          {next && <PagerCard href={router.href(next.href)} dir="next" kicker={next.numeral} title={next.title} />}
         </nav>
       </div>
     </main>
