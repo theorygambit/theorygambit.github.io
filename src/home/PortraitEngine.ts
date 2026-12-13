@@ -10,13 +10,8 @@ import { clamp, ease, hash, TAU } from "../ui/hero/clock";
  * One engine owns one canvas. It does nothing while off screen or while the tab is hidden.
  */
 export type PortraitCrop = "bust" | "face" | "wide";
-
-/**
- * A placement that can have pictures made exactly for its frame (see docs/PORTRAITS.md for the sizes). When
- * public/portraits/manifest.json lists pictures for a frame, they are shown whole, fitted to the frame, and the crop
- * option is ignored. Without them the placement falls back to a crop of the general portraits.
- */
-export type PortraitFrame = "opening" | "finale";
+/** "host" is the cover's set; "opening" (3:4) and "footer" (16:9) are framed sets shown whole, edge to edge. */
+export type PortraitSet = "host" | "opening" | "footer";
 
 export interface PortraitOptions {
   /** How much of the portrait is framed. */
@@ -25,8 +20,8 @@ export interface PortraitOptions {
   seed: number;
   /** Milliseconds between automatic shifts. 0 turns them off. */
   every: number;
-  /** The placement. Pictures made for it are preferred over a crop of the general ones. */
-  frame?: PortraitFrame;
+  /** Which list of pictures to use. A framed set fills its frame with the whole picture. */
+  set?: PortraitSet;
 }
 
 const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/+$/, "");
@@ -52,33 +47,24 @@ const tones = new Map<string, Promise<HTMLImageElement>>();
 const focusOf = new Map<string, number>();
 interface Manifest {
   portraits?: string[];
-  /** Pictures made for one placement, by frame name. File names are relative to public/portraits/frames/<frame>/. */
-  frames?: Partial<Record<PortraitFrame, string[]>>;
   focus?: Record<string, number>;
+  sets?: Record<string, string[]>;
 }
-
 let manifest: Promise<Manifest> | null = null;
 
-/**
- * The tone maps for a placement. `fill` is true when they were made for that frame, so they are shown whole.
- * Empty when none have been generated yet.
- */
-export function loadPortraits(frame?: PortraitFrame): Promise<{ srcs: string[]; fill: boolean }> {
+/** The list of portrait tone maps for a set. Empty when none have been generated yet. */
+export function loadPortraits(set: PortraitSet = "host"): Promise<string[]> {
   manifest ??= fetch(`${BASE}/portraits/manifest.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : ({} as Manifest)))
     .catch(() => ({}) as Manifest);
   return manifest.then((j) => {
-    const own = frame ? (j.frames?.[frame] ?? []) : [];
-    const fill = own.length > 0;
-    const names = fill ? own : (j.portraits ?? []);
-    const dir = fill ? `frames/${frame}/` : "";
-    const srcs = names.map((n) => {
-      const src = `${BASE}/portraits/${dir}${n.replace(/^\/+/, "")}`;
-      const f = j.focus?.[`${dir}${n}`];
+    const names = set === "host" ? (j.portraits ?? []) : (j.sets?.[set] ?? []);
+    return names.map((n) => {
+      const src = `${BASE}/portraits/${n.replace(/^\/+/, "")}`;
+      const f = j.focus?.[n];
       if (typeof f === "number") focusOf.set(src, f);
       return src;
     });
-    return { srcs, fill };
   });
 }
 
@@ -107,8 +93,6 @@ const canvasOf = (w: number, h: number): HTMLCanvasElement => {
 export class PortraitEngine {
   private readonly ctx: CanvasRenderingContext2D;
   private srcs: string[] = [];
-  /** The pictures were made for this frame: show them whole. */
-  private fill = false;
   private imgs: (HTMLImageElement | null)[] = [];
   private plates = new Map<number, Plate>();
   private cur = 0;
@@ -158,10 +142,9 @@ export class PortraitEngine {
     });
     window.addEventListener("pointermove", this.onMove, { passive: true });
     document.addEventListener("visibilitychange", this.onVisible);
-    void loadPortraits(this.opt.frame).then(({ srcs: list, fill }) => {
+    void loadPortraits(this.opt.set).then((list) => {
       if (this.dead) return;
       this.srcs = list;
-      this.fill = fill;
       this.imgs = list.map(() => null);
       if (!list.length) return;
       this.cur = Math.abs(this.opt.seed) % list.length;
@@ -264,12 +247,14 @@ export class PortraitEngine {
     const H = this.cv.height;
     const c = Palette.colors;
     this.light = document.documentElement.dataset.theme === "light";
-    const cell = clamp(this.cssW / 84, 3.6, 6.5) * this.dpr;
+    const framed = (this.opt.set ?? "host") !== "host";
+    // a framed picture shows the whole figure in a small box, so its dots are finer to keep the face readable
+    const cell = (framed ? clamp(this.cssW / 112, 2.1, 3.6) : clamp(this.cssW / 84, 3.6, 6.5)) * this.dpr;
     const cols = Math.ceil(W / cell);
     const rows = Math.ceil(H / cell);
 
     // frame the tone map inside the canvas: fit the width, hang from the top, crop to the chosen part
-    const crop = this.fill ? CROPS.bust : CROPS[this.opt.crop];
+    const crop = framed ? { y: 0, h: 1 } : CROPS[this.opt.crop];
     const sy = img.height * crop.y;
     const sh = img.height * crop.h;
     const boxAr = cols / rows;
@@ -301,7 +286,7 @@ export class PortraitEngine {
         const t = px[o]! / 255;
         // on a dark page the light parts are the dots; on a light page the dark parts are
         const l = (this.light ? 1 - t * 0.92 : t) * a;
-        const r = cell * 0.56 * Math.pow(l, 0.95);
+        const r = cell * (framed ? 0.5 : 0.56) * Math.pow(l, framed ? 0.75 : 0.95);
         if (r < 0.45 * this.dpr) continue;
         fc.fillStyle = (x * 7 + y * 13) % 47 === 0 && l > 0.5 ? (this.light ? "#a82860" : "#e58aa9") : this.light ? c.ink : "#ece0cf";
         fc.beginPath();
@@ -311,15 +296,16 @@ export class PortraitEngine {
     }
     // dissolve into the page at the foot and the sides, as the promo's portraits do
     fc.globalCompositeOperation = "destination-in";
-    const vf = fc.createLinearGradient(0, H * 0.55, 0, H * 0.93);
+    const vf = fc.createLinearGradient(0, H * (framed ? 0.9 : 0.55), 0, H * (framed ? 1 : 0.93));
     vf.addColorStop(0, "rgba(0,0,0,1)");
     vf.addColorStop(1, "rgba(0,0,0,0)");
     fc.fillStyle = vf;
     fc.fillRect(0, 0, W, H);
     const hf = fc.createLinearGradient(0, 0, W, 0);
+    const side = framed ? 0.035 : 0.16;
     hf.addColorStop(0, "rgba(0,0,0,0)");
-    hf.addColorStop(0.16, "rgba(0,0,0,1)");
-    hf.addColorStop(0.88, "rgba(0,0,0,1)");
+    hf.addColorStop(side, "rgba(0,0,0,1)");
+    hf.addColorStop(1 - (framed ? side : 0.12), "rgba(0,0,0,1)");
     hf.addColorStop(1, "rgba(0,0,0,0)");
     fc.fillStyle = hf;
     fc.fillRect(0, 0, W, H);

@@ -8,7 +8,7 @@ export function Finale() {
   return (
     <section className="act act-finale" aria-labelledby="fin-h">
       <div className="finale-fig" aria-hidden="true">
-        <Portrait seed={2} crop="wide" frame="finale" every={9000} />
+        <Portrait seed={2} set="footer" every={9000} />
       </div>
       <Reveal>
         <h2 id="fin-h" className="display">
@@ -17,11 +17,11 @@ export function Finale() {
       </Reveal>
       <Words text="Read the book from the first page, jump to any theory, or go straight to the games. Everything is linked both ways." />
       <div className="btnrow">
-        <a className="btn btn-solid" href={router.href("/contents")}>
+        <a className="btn btn-solid btn-big" href={router.href("/contents")}>
           <span>Contents</span>
           <ArrowRightIcon />
         </a>
-        <a className="btn" href={router.href("/search")}>
+        <a className="btn btn-big" href={router.href("/search")}>
           <span>Search {library.total}</span>
         </a>
       </div>
