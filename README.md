@@ -315,3 +315,8 @@ Read `docs/FOUNDATION.md` before changing anything. If a new game breaks one of 
 | `DEPLOY` | One time setup, releases, and adding the app to a phone |
 | `GAMBIT_HIGHLIGHT` | How the game is shown on The Gambit page |
 | `NEXT` | What shipped, and notes for adding a game |
+
+
+## The book
+
+Theory Gambit is now a book you can play: read all 118 theories, then play each one. Text lives in `src/content/compendium/` and is documented in `docs/CONTENT.md`. Routes: `/`, `/contents`, `/chapter/:id`, `/theory/:slug`, `/search`, `/you`, `/games`, `/games/:chapter`, `/g/:slug`.
