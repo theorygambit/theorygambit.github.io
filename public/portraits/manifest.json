@@ -12,5 +12,21 @@
     "img-2960.webp": 0.505,
     "img-2962.webp": 0.511,
     "img-2965.webp": 0.472
+  },
+  "sets": {
+    "footer": [
+      "footer/footer-1.webp",
+      "footer/footer-2.webp",
+      "footer/footer-3.webp",
+      "footer/footer-4.webp",
+      "footer/footer-5.webp"
+    ],
+    "opening": [
+      "opening/opening-1.webp",
+      "opening/opening-2.webp",
+      "opening/opening-3.webp",
+      "opening/opening-4.webp",
+      "opening/opening-5.webp"
+    ]
   }
 }
