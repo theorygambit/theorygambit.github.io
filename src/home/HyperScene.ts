@@ -1,5 +1,7 @@
 import { clamp, ease, lerp, smooth, TAU } from "../ui/hero/clock";
 
+const MONO = '"JetBrains Mono", ui-monospace, monospace';
+
 /**
  * The hypergame, drawn live. A pure function of (level, time, viewpoint, pointer): nested triangles, one per frame of
  * mind, in the promo's grammar.
@@ -9,7 +11,9 @@ import { clamp, ease, lerp, smooth, TAU } from "../ui/hero/clock";
  *   level 2  a rose triangle locks inside it: you know the other is misperceiving
  *   level 3  the nesting goes on: they know you know, each frame a little smaller than the last
  *
- * `eyes` flips whose frame is rose, so you can stand in either player's place.
+ * `flip` (0 to 1, animated by the caller) turns the whole picture around to the other player's seat: the drawing mirrors
+ * through a blink, an eye hops from corner A to corner B, and the frames swap owners. Each seat is labelled on the
+ * canvas, so what changes is visible, not just colour.
  */
 export interface HyperInk {
   ink: string;
@@ -21,7 +25,12 @@ export interface HyperInk {
 export interface HyperState {
   level: number;
   t: number;
+  /** 0 is Player A's seat, 1 is Player B's. Kept for callers that only need the settled seat. */
   eyes: 0 | 1;
+  /** The turn between seats, eased: 0 at A, 1 at B, anything between while it moves. */
+  flip: number;
+  /** 0 at the instant of the switch, up to 1 a moment later; drives a ripple from the eye. */
+  burst: number;
   px: number;
   py: number;
   calm: boolean;
@@ -79,17 +88,23 @@ export class HyperScene {
     ctx.clearRect(0, 0, w, h);
     const cx = w / 2 + s.px * w * 0.03;
     const cy = h * 0.5 + s.py * h * 0.02;
-    const R = Math.min(w, h) * 0.4;
+    const R = Math.min(w, h) * 0.34;
+    const m = Math.cos(s.flip * Math.PI); // 1 to -1: the picture turns around to the other seat
+    const seat = s.flip > 0.5 ? 1 : 0;
     const lw = Math.max(1, w / 380);
     const spin = s.calm ? 0 : s.t * 0.05;
     const L = s.level;
-    const mine = s.eyes === 0 ? ink.ink : ink.rose2;
-    const theirs = s.eyes === 0 ? ink.rose2 : ink.ink;
+    const theirs = seat === 0 ? ink.rose2 : ink.ink;
 
     // L0: the shared game. Always there, the ground the other frames are measured against.
     const a0 = poly(ctx, cx, cy, R, -Math.PI / 2 + spin);
+    ctx.save();
+    ctx.translate(cx, 0);
+    ctx.scale(m, 1);
+    ctx.translate(-cx, 0);
     stroke(ctx, a0, ink.ink, 0.95, lw * 1.4);
-    a0.forEach(([x, y], i) => disc(ctx, x, y, w / 90, i === 0 ? mine : ink.ink, 0.9, i !== 0));
+    // two seats, A and B; the one you are sitting in is filled
+    a0.forEach(([x, y], i) => disc(ctx, x, y, w / 90, i === seat ? ink.rose2 : ink.ink, 0.9, i !== seat));
     // faint crosshair: the board they both think they share
     ctx.save();
     ctx.globalAlpha = 0.18 * (1 - smooth(L - 1));
@@ -144,5 +159,78 @@ export class HyperScene {
     }
     // the point they converge on, when you have gone deep enough
     disc(ctx, cx + R * 0.1 * k2, cy - R * 0.05 * k2 + R * 0.04, w / 150, ink.rose2, k3 * 0.9, false, w / 20);
+    ctx.restore();
+
+    // ---- labels and the eye, drawn flat so the letters never mirror -----------------------------------------
+    const X = (x: number) => cx + (x - cx) * m;
+    const fs = clamp(w / 32, 10, 13);
+    ctx.save();
+    ctx.font = `500 ${fs}px ${MONO}`;
+    ctx.textBaseline = "middle";
+    const tag = (x: number, y: number, text: string, col: string, a: number) => {
+      const right = x >= cx;
+      const wd = ctx.measureText(text).width;
+      let tx = x + (right ? 1 : -1) * (fs * 0.9);
+      // keep the words on the canvas
+      tx = right ? Math.min(tx, w - 6 - wd) : Math.max(tx, 6 + wd);
+      ctx.globalAlpha = clamp(a);
+      ctx.fillStyle = col;
+      ctx.textAlign = right ? "left" : "right";
+      ctx.fillText(text, tx, y);
+    };
+    const away = (x: number, y: number, d: number): [number, number] => {
+      const dx = x - cx;
+      const dy = y - cy;
+      const n = Math.hypot(dx, dy) || 1;
+      return [x + (dx / n) * d, y + (dy / n) * d];
+    };
+    // the other seat's label; yours is drawn beside the eye below
+    {
+      const o = 1 - seat;
+      const [lx, ly] = away(X(a0[o]![0]), a0[o]![1], w / 16);
+      tag(lx, ly, o ? "B" : "A", ink.ink, 0.65);
+    }
+    // what the other seat sees, named, once the frames exist (on the corner no seat is using)
+    const k1l = ease.o3(L - 0.2);
+    if (k1l > 0.05) {
+      const [lx, ly] = away(X(b[2]![0]), b[2]![1], w / 26);
+      tag(lx, ly, `${seat === 0 ? "B" : "A"} SEES THIS`, ink.ink, 0.7 * k1l * Math.abs(m));
+    }
+    // the eye: it sits at your corner, and hops across to the other corner when you switch
+    const f = smooth(s.flip);
+    const ax = X(a0[0]![0]);
+    const bx = X(a0[1]![0]);
+    const ex0 = lerp(ax, bx, f);
+    const ey0 = lerp(a0[0]![1], a0[1]![1], f);
+    const [ex, ey] = away(ex0, ey0, w / 14 - Math.sin(f * Math.PI) * w * 0.02);
+    const er = w / 30;
+    const open = 0.16 + 0.84 * Math.abs(m);
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.translate(ex, ey);
+    ctx.strokeStyle = ink.rose2;
+    ctx.fillStyle = ink.rose2;
+    ctx.lineWidth = lw * 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-er, 0);
+    ctx.quadraticCurveTo(0, -er * open * 1.15, er, 0);
+    ctx.quadraticCurveTo(0, er * open * 1.15, -er, 0);
+    ctx.stroke();
+    const ang = Math.atan2(cy - ey, cx - ex);
+    ctx.beginPath();
+    ctx.arc(Math.cos(ang) * er * 0.3, Math.sin(ang) * er * 0.22 * open, er * 0.36 * Math.sqrt(open), 0, TAU);
+    ctx.fill();
+    ctx.restore();
+    tag(ex + (ex >= cx ? 1 : -1) * (er + fs * 0.2), ey, `YOU · ${seat ? "B" : "A"}`, ink.rose2, 1);
+    // a ripple from the eye at the moment of the switch
+    if (s.burst < 1) {
+      ctx.globalAlpha = (1 - s.burst) * 0.55;
+      ctx.strokeStyle = ink.rose2;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(ex, ey, er + s.burst * w * 0.34, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 }

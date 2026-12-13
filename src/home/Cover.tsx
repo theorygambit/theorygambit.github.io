@@ -4,9 +4,9 @@ import { router } from "../app/Router";
 import { reading } from "../app/stores";
 import { useStore } from "../app/useStore";
 import { ArrowRightIcon, PlayIcon } from "../shared/Icons";
-import { Figure } from "./Figure";
+import { Portrait } from "./Portrait";
 
-/** The opening page: a large figure that leans toward the finger, the title, and where to go next. */
+/** The opening page: a large halftone portrait that leans toward the finger, the title, and where to go next. */
 export function Cover() {
   const fig = useRef<HTMLDivElement>(null);
   const rd = useStore(reading);
@@ -36,7 +36,7 @@ export function Cover() {
   return (
     <header className="cover">
       <div className="cover-fig" ref={fig} aria-hidden="true">
-        <Figure seed={0} title="" />
+        <Portrait seed={0} crop="face" tap />
       </div>
       <div className="cover-body">
         <span className="eyebrow">A book you can play</span>
