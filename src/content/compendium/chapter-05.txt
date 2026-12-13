@@ -1,0 +1,698 @@
+THEORY GAMBIT COMPENDIUM
+Chapter V - Information and Mechanisms (2 of 11 entries written)
+================================================================================
+
+Contents of this chapter
+  [V.1] Bayesian Games and Bayesian Nash Equilibrium
+  [V.2] Signaling Games
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+CHAPTER V - INFORMATION AND MECHANISMS (11 entries)
+--------------------------------------------------------------------------------
+Chapter introduction
+
+The games of the earlier chapters assumed that every player knows the rules, the
+payoffs and the options of everyone else. Chapter V drops that assumption. Its
+subject is what happens when people know different things, and what can be done
+about it. The chapter begins with the basic model of private information, the
+Bayesian game, and then follows two families of ideas. The first asks how
+information is revealed or concealed in the course of play: signaling, in which
+an informed party takes a costly action to convey a hidden quality; adverse
+selection, in which hidden quality can make a market unravel; screening, in
+which the uninformed party designs the choices offered; cheap talk, in which
+messages are free; and Bayesian persuasion, in which a sender commits in advance
+to how much to reveal. The second family reverses the question and asks how to
+design the rules of the game so that self-interested people with private
+information produce a desired outcome: mechanism design, the revelation
+principle, auctions, the Vickrey-Clarke-Groves mechanism and matching markets.
+
+Several entries of this chapter, such as the market for lemons and the
+revelation principle, were developed within economic theory and are presented
+here as game-theoretic models, using the common vocabulary of types, beliefs and
+equilibrium. Two cautions apply to the whole chapter. First, results depend on
+what is assumed to be known to whom, including the probabilities with which
+hidden features are distributed, and a change in these assumptions can change
+the conclusion. Second, equilibrium analysis shows what is consistent with
+rational behaviour given the assumptions; it does not show that real markets or
+negotiations behave that way.
+
+================================================================================
+[V.1] BAYESIAN GAMES AND BAYESIAN NASH EQUILIBRIUM (games of incomplete
+information; Bayesian equilibrium point; Harsanyi's Bayesian game)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A Bayesian game is a game in which each player has private information, called a
+type, that the others do not know, and a Bayesian Nash equilibrium is a list of
+strategies, one for every type of every player, such that each type chooses the
+action with the highest expected payoff given the player's beliefs about the
+others' types and what the others' types will do.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most of the games met so far assume that everyone knows the rules, including
+everyone's payoffs. Real situations are rarely like that. A bidder knows how
+much an item is worth to them but not to the other bidders. A firm knows its own
+costs but not its rival's. A negotiator knows how far they would be prepared to
+go but not how far the other side would. Game theorists call such situations
+games of incomplete information: some player lacks knowledge of some feature of
+the game, such as another player's payoffs.
+
+The central difficulty is that, to decide what to do, you must guess what the
+other person will do, and what they do depends on facts that you cannot see.
+John Harsanyi's solution was to make the hidden facts part of the game. Imagine
+that, before play starts, a referee called Nature draws a private description
+for each player from a known set of possibilities, tells each player their own
+description and nobody else's, and then play proceeds. The private description
+is called the player's type. A type can stand for a cost, a valuation, a skill,
+a taste or an intention: whatever the player knows privately that affects the
+payoffs.
+
+The key move is that everyone is assumed to know how Nature draws the types,
+even though nobody sees the draw. This is the common prior assumption: each
+player starts with the same probability distribution over the possible
+combinations of types, and then updates it using Bayes' rule (the rule for
+revising probabilities in the light of evidence) after learning their own type.
+A bidder who learns that their own value is high, for example, may revise their
+view of how high the others' values are, if values are related. The game then
+has a well-defined structure: a list of players, a set of types for each, a
+probability distribution over type combinations, a set of actions for each, and
+a payoff that depends on the actions and the types.
+
+What is a strategy in such a game? Since a player knows only their own type, a
+strategy is a rule that tells the player what to do for each type they might
+turn out to have. A bidder's strategy is not 'bid 40' but a whole schedule: 'bid
+20 if the value is 40, bid 30 if the value is 60', and so on. This is why the
+definition speaks of strategies for every type. The other players, who do not
+know your type, can think about your strategy only as a rule, and they treat
+your action as random from their point of view, with probabilities given by how
+likely each type is.
+
+A Bayesian Nash equilibrium is then the natural extension of Nash equilibrium
+(see [II.3]). Each type of each player chooses the action that gives the highest
+expected payoff, where the expectation is taken over the other players' types
+using the player's beliefs, and where the others are assumed to follow their
+equilibrium rules. It is as if every type of every player were a separate
+decision-maker, each choosing the best action given what they believe about
+everyone else. No type, given its information, wants to change its action.
+
+Two features are worth noticing. First, the same player's different types may
+take different actions, and this is how information shapes behaviour. In an
+example worked out below, a firm with a high cost chooses to produce less than
+the same firm with a low cost. Second, a player's action depends not only on
+their own type but on what they think the others' types, and so the others'
+actions, will be. A firm's output depends on its beliefs about its rival's cost,
+and the rival's output depends on the first firm's beliefs about its own cost.
+
+Harsanyi's framework has a clever consequence. Because the draw of types is
+modelled as a move by Nature, a game of incomplete information becomes a game of
+imperfect information, in which a player does not observe an earlier move. The
+existing machinery of game theory can then be used without change. That is why
+the Bayesian game became the base of much of what follows in this chapter:
+signaling ([V.2]), markets with hidden quality ([V.3]), mechanism design ([V.7])
+and auctions ([V.9]).
+
+The assumption that matters most is the common prior. It says that differences
+in what players believe come only from differences in what they have observed,
+not from different views about how the world works. Where players hold genuinely
+different beliefs about the same facts, the standard model does not apply
+without modification, and its predictions may be wrong.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The Nash equilibrium of [II.3] was built for situations in which every player
+knows the full structure of the game, including all the players' preferences.
+The Royal Swedish Academy's 1994 press release notes that, interpreted in terms
+of rationality, the equilibrium concept presupposes that each player has
+complete information about the other players' situation. Many real strategic
+problems, from bargaining to arms control, do not satisfy that condition. John
+Harsanyi recalled that he and other game theorists advising the US Arms Control
+and Disarmament Agency found that they could not advise it with the existing
+tools, because each side knew little about the other. A way was needed to
+analyse games in which the players are uncertain about parameters such as
+payoffs or available strategies, without being forced to guess the unknown
+facts. Harsanyi supplied it, and the Haas School of Business at Berkeley credits
+his three-part article as the basis for all work on games with incomplete
+information.
+
+4. HISTORY
+John C. Harsanyi, a Hungarian-born economist who taught at the Haas School of
+Business at the University of California, Berkeley, from 1964 to 1990, published
+the theory as a three-part article, 'Games with Incomplete Information Played by
+Bayesian Players', in the journal Management Science. Part I, 'The Basic Model',
+appeared in volume 14, issue 3, November 1967, pages 159-182
+(doi:10.1287/mnsc.14.3.159); it had been received in June 1965 and revised
+several times. Part III, 'The Basic Probability Distribution of the Game',
+appeared in volume 14, issue 7, March 1968, pages 486-502
+(doi:10.1287/mnsc.14.7.486). Part II, on Bayesian equilibrium points, was
+published in issue 5 of the same volume.
+
+The abstracts describe the structure. Part I introduces the basic model and
+shows how, when the players' subjective probabilities are mutually consistent,
+so that they can be derived from one basic probability distribution, the
+original game can be replaced by a game in which Nature first conducts a
+lottery. That game, which Harsanyi calls the Bayes-equivalent, has complete
+(though imperfect) information. Part II shows that the Nash equilibrium points
+of the Bayes-equivalent game yield the Bayesian equilibrium points of the
+original game. Part III proves that in consistent games the basic probability
+distribution is essentially unique, argues that unless there are special reasons
+to the contrary one should model a situation with incomplete information as a
+consistent game, and extends the theory to inconsistent games.
+
+On origins, the sources opened for this entry give two slightly different dates.
+A 1994 Haas School of Business news item says that in 1964, when Harsanyi joined
+the faculty, he was asked to be one of ten game theorists advising the US Arms
+Control and Disarmament Agency on its negotiations with the Soviet Union, and a
+biographical encyclopedia entry places his work for the agency under contract to
+Mathematica, the Princeton consulting group in which Harold Kuhn and Oskar
+Morgenstern were principals. A report by Robert Aumann and Michael Maschler for
+the agency on gradual disarmament, prepared by Mathematica in June 1966, is
+cited in the later literature on repeated games with incomplete information.
+Harsanyi himself described the origin of his model in terms of arms control: to
+have reasonable arms control with the Soviet Union, there had to be a model to
+predict outcomes when you do not know everything about your opponent. In his
+Nobel autobiography he writes that the three-part paper showed how to convert a
+game with incomplete information into one with complete yet imperfect
+information.
+
+Harsanyi shared the 1994 Nobel Memorial Prize in Economic Sciences with John
+Nash and Reinhard Selten. The Academy's press release says that he showed how
+games of incomplete information can be analysed and thereby gave a foundation to
+the economics of information. The Bayesian Nash equilibrium name for the
+solution concept is the one used in the textbook and lecture-note literature
+listed below, while Harsanyi's own term was Bayesian equilibrium point.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting (following the formulation in MIT 14.12, Fall 2012, Chapter 14). A
+Bayesian game is a list
+
+    G = ( A_1, ..., A_n ; T_1, ..., T_n ; p ; u_1, ..., u_n ),
+
+where A_i is the set of actions of player i, T_i is the set of types of player
+i, p is a probability distribution over the combinations t = (t_1, ..., t_n) of
+types (the common prior), and u_i(a_1, ..., a_n ; t) is the payoff of player i
+when the actions are a and the types are t. Nature draws t from p, and each
+player i is told only t_i. After learning t_i, player i holds the belief p(t_-i
+| t_i) about the others' types, obtained from p by Bayes' rule.
+
+A strategy of player i is a function s_i from T_i to A_i. A strategy profile s*
+= (s_1*, ..., s_n*) is a Bayesian Nash equilibrium if, for every player i and
+every type t_i that has positive probability,
+
+    s_i*(t_i) is in argmax over a_i of
+
+         sum over t_-i of  p(t_-i | t_i) u_i( a_i, s_-i*(t_-i) ; t_i, t_-i ).
+
+In words: each type picks the action that maximises its expected payoff against
+the others' equilibrium rules, using its beliefs about their types. If every
+type occurs with positive probability, a Bayesian Nash equilibrium is exactly a
+Nash equilibrium of the game in which each type of each player is treated as a
+separate player whose payoff is the expected payoff above. This is Harsanyi's
+Bayes-equivalent game (also called the Bayesian normal form or type-agent form),
+and the statement is a theorem stated in the lecture notes of the University of
+Oslo and Graz courses listed below.
+
+Existence. A finite Bayesian game (finitely many players, types and actions) has
+a Bayesian Nash equilibrium, possibly in mixed strategies. Proof sketch: the
+type-agent form is a finite game with finitely many players, so by Nash's
+theorem ([II.3]) it has an equilibrium, and by the equivalence just stated that
+equilibrium is a Bayesian Nash equilibrium.
+
+Worked example: Cournot duopoly with a privately known cost. The set-up is that
+of MIT 14.12, Chapter 15, with numbers chosen for this entry. Two firms choose
+quantities q_1 and q_2 and the price is P = 12 - (q_1 + q_2). Firm 1 has cost 0
+per unit, known to both. Firm 2's cost per unit is c_2, known only to Firm 2: it
+is 4 with probability 1/2 (type H) and 0 with probability 1/2 (type L). A
+strategy for Firm 2 is a pair (q_2(H), q_2(L)).
+
+Best replies. Firm 2 of type c maximises (12 - q_1 - q_2 - c) q_2, which gives
+q_2(c) = (12 - q_1 - c) / 2. Firm 1 maximises its expected profit (12 - q_1 -
+E[q_2]) q_1, where E[q_2] = (1/2) q_2(H) + (1/2) q_2(L), which gives q_1 = (12 -
+E[q_2]) / 2.
+
+Solving. The expected cost of Firm 2 is E[c] = (1/2)(4) + (1/2)(0) = 2, so
+E[q_2] = (12 - q_1 - 2) / 2 = (10 - q_1) / 2. Then q_1 = (12 - (10 - q_1) / 2) /
+2, so 2 q_1 = 12 - 5 + q_1 / 2, so (3/2) q_1 = 7 and q_1 = 14/3, about 4.67.
+Therefore q_2(H) = (12 - 14/3 - 4) / 2 = 5/3, about 1.67, and q_2(L) = (12 -
+14/3 - 0) / 2 = 11/3, about 3.67.
+
+Check. E[q_2] = (5/3 + 11/3) / 2 = 8/3 and the best reply of Firm 1 is (12 -
+8/3) / 2 = 14/3, as required. The prices are 12 - 14/3 - 5/3 = 17/3 when Firm 2
+has high cost and 12 - 14/3 - 11/3 = 11/3 when it has low cost. Firm 2's profits
+are (17/3 - 4)(5/3) = 25/9 for type H and (11/3)(11/3) = 121/9 for type L. Firm
+1's expected profit is (1/2)(238/9) + (1/2)(154/9) = 196/9, about 21.78.
+Deviations lower payoffs: Firm 1 producing 4 earns 64/3, about 21.33, and
+producing 5 earns 65/3, about 21.67; type H producing 2 earns 8/3, about 2.67,
+below 25/9, about 2.78; type L producing 4 earns 40/3, about 13.33, below 121/9,
+about 13.44. (All figures were checked by computation.)
+
+Reading the result. The low-cost type produces more than the high-cost type, as
+it should. If Firm 1 knew that Firm 2's cost was 4 it would produce 16/3, and if
+it knew that the cost was 0 it would produce 4; its equilibrium output 14/3 is
+the average of the two, a feature of the linear demand and cost in this model
+rather than a general rule.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario of the kind used
+to teach Bayesian games in MIT 14.12 (Lecture 16,
+https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/).
+Two neighbours share a fence that needs repairing. If at least one of them pays
+for the repair, both gain 4. The repair costs the person who pays either 1 or 3,
+each equally likely, independently for the two neighbours; each knows only their
+own cost. In the Bayesian Nash equilibrium a neighbour whose cost is 1 pays, and
+a neighbour whose cost is 3 does not. Check: the other pays with probability
+1/2, so by not paying a neighbour expects 4 x 1/2 = 2. For cost 1, paying gives
+4 - 1 = 3, which is more than 2. For cost 3, paying gives 4 - 3 = 1, which is
+less than 2. So the cheap type pays and the expensive type waits, and the
+expected payoffs are 3 and 2. The theory explains why identical neighbours
+behave differently and why the outcome depends on what each believes about the
+other's costs.
+
+Example 2 (business or policy). ILLUSTRATIVE, an invented sale in the standard
+model of a first-price sealed-bid auction, which MIT 14.12 treats in Chapter 15
+(https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/).
+Two bidders each know their own value for an item, drawn independently and
+evenly from the range 0 to 1. The highest bid wins and the winner pays their own
+bid. A strategy is a bidding rule b(v). If the rival bids half their value, a
+bidder with value v who bids b wins with probability 2b (for b up to 1/2) and
+earns (v - b)(2b), which is largest at b = v/2, so bidding half one's value is a
+best reply to the rival doing the same, and the rule is a Bayesian Nash
+equilibrium. With v = 0.8, the equilibrium bid is 0.4 and the expected payoff
+0.32; bidding 0.3 gives 0.30 and bidding 0.5 gives 0.30. The theory explains why
+bidders shade their bids below their values.
+
+Example 3 (history). DOCUMENTED. According to a 1994 University of California
+news item, Harsanyi was one of a group of game theorists asked to advise the US
+Arms Control and Disarmament Agency on its negotiations with the Soviet Union.
+He recalled that the group could not advise on the matter with the existing
+theory, because the negotiations were a game in which each side knew little
+about the other, and that a model was needed to predict outcomes when you do not
+know everything about your opponents. The model he developed assigns each side a
+private type drawn by a chance move from a distribution that both know, and
+analyses the resulting game with the Nash equilibrium concept. The theory
+explains why the existing tools did not fit (they assumed complete information)
+and why this change made them usable. Sources: the Berkeleyan article of 12
+October 1994
+(https://newsarchive.berkeley.edu/news/berkeleyan/1994/1012/nobel.html) and the
+Haas School of Business news item of 15 October 1994
+(https://newsroom.haas.berkeley.edu/john-harsanyi-wins-nobel-economic-prize).
+
+7. RELATIONSHIPS
+A Bayesian game generalises the games of Chapter I and the Nash equilibrium of
+[II.3]: a game with one possible type for each player is an ordinary game, and a
+Bayesian Nash equilibrium is then simply a Nash equilibrium. It rests on the
+idea of common knowledge ([I.2]) applied to the probability distribution that
+generates types. It differs from a game of imperfect information in what the
+player is unsure of (the structure of the game, rather than an earlier move),
+although Harsanyi's construction turns the first into the second. Because it is
+static, it does not say how beliefs change as play unfolds; dynamic games with
+incomplete information are handled by perfect Bayesian equilibrium ([II.12]) and
+sequential equilibrium ([II.11]). The same framework underlies signaling games
+([V.2]), the market for lemons ([V.3]), screening ([V.4]), mechanism design
+([V.7]) and auctions ([V.9]). The second-price auction of [II.1] is a Bayesian
+game in which truthful bidding is dominant, so that no beliefs about the other
+types are needed.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+The framework requires the common prior: all players must share one probability
+distribution over type combinations. Harsanyi's Part III argues that it should
+be the default modelling choice, but the assumption is a substantive restriction
+and is disputed. A model must also specify the type space and the probabilities,
+which are often unknown to the modeller, and results can be sensitive to those
+choices. Types are static in the basic model, so the framework says nothing
+about learning over time without further structure. Bayesian Nash equilibria,
+like Nash equilibria, are often not unique. A frequent confusion is to treat
+'incomplete information' as meaning that a player is irrational or uninformed in
+general: it means only that the player lacks specific facts, and rational
+players reason about the facts they do not have. Another is to read a strategy
+as an action: in a Bayesian game it is a schedule that assigns an action to
+every type, and an observer who sees only one action cannot infer the schedule.
+
+9. SOURCES
+1. Harsanyi, J. C. Games with Incomplete Information Played by 'Bayesian'
+Players, I-III. Part I. The Basic Model. Management Science 14(3), November
+1967, 159-182. doi:10.1287/mnsc.14.3.159. https://doi.org/10.1287/mnsc.14.3.159
+[PRIMARY]
+
+2. Harsanyi, J. C. Games with Incomplete Information Played by 'Bayesian'
+Players, Part III. The Basic Probability Distribution of the Game. Management
+Science 14(7), March 1968, 486-502. doi:10.1287/mnsc.14.7.486.
+https://ideas.repec.org/a/inm/ormnsc/v14y1968i7p486-502.html [PRIMARY]
+
+3. Harsanyi, J. C. Biographical. Les Prix Nobel 1994, ed. T. Frangsmyr, Nobel
+Foundation, 1995.
+https://www.nobelprize.org/prizes/economic-sciences/1994/harsanyi/biographical/
+[PRIMARY]
+
+4. Royal Swedish Academy of Sciences. Press release, 11 October 1994: the Bank
+of Sweden Prize in Economic Sciences 1994.
+https://www.nobelprize.org/prizes/economic-sciences/1994/press-release/
+[SECONDARY]
+
+5. Yildiz, M. 14.12 Economic Applications of Game Theory, Fall 2012: Chapter 14
+(Static Games with Incomplete Information) and Chapter 15 (Static Applications
+with Incomplete Information). MIT OpenCourseWare.
+https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/8d21a4940548a7c801d4cc18d9b88bb1_MIT14_12F12_chapter14.pdf and
+https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/777164baec3d203bc6da462488d371e0_MIT14_12F12_chapter15.pdf
+[PRIMARY]
+
+6. Yildiz, M. 14.12 Game Theory, Fall 2012: Lectures 16 and 17-19 (slides). MIT
+OpenCourseWare.
+https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/c2e12cf10cc638dcb529fdf66146fabd_MIT14_12F12_slides16.pdf and
+https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/297ac916c057ab6d8183d2b740a4ed1a_MIT14_12F12_slides17.pdf
+[PRIMARY]
+
+7. Spiro, D. Incomplete information: Bayesian Nash equilibrium, ECON3200 Lecture
+5, University of Oslo, Fall 2012.
+https://uio.no/studier/emner/sv/oekonomi/ECON3200/h12/undervisningsmateriale/3200lecture5gt.pdf
+[PRIMARY]
+
+8. Wendner, R. Information Economics, Part 4: Games of incomplete information.
+University of Graz, course 320.412.
+https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/wendner_ronald/320.412/IE-MA-Econ-4.pdf
+[PRIMARY]
+
+9. Scalise, K. and Kell, G. Economist Harsanyi Wins Nobel. The Berkeleyan, 12
+October 1994.
+https://newsarchive.berkeley.edu/news/berkeleyan/1994/1012/nobel.html
+[SECONDARY]
+
+10. John Harsanyi Wins Nobel Economic Prize. Haas News, 15 October 1994.
+https://newsroom.haas.berkeley.edu/john-harsanyi-wins-nobel-economic-prize
+[SECONDARY]
+
+11. Harsanyi, John Charles (biographical entry). Encyclopedia.com.
+https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/harsanyi-john-charles
+[SECONDARY]
+
+12. Zamir, S. On the relation between finitely and infinitely repeated games
+with incomplete information. International Journal of Game Theory 1, 1971,
+179-198 (reference list citing Aumann and Maschler's 1966 report to the US Arms
+Control and Disarmament Agency). doi:10.1007/BF01753442.
+https://link.springer.com/doi/10.1007/BF01753442 [SECONDARY]
+
+================================================================================
+[V.2] SIGNALING GAMES (Spence signaling; job market signaling; sender-receiver
+games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A signaling game is a game in which a privately informed player, the sender,
+takes a visible and costly action that the uninformed player, the receiver, uses
+to infer the sender's hidden type, and the signal is credible when it costs
+enough more for the types that would like to be mistaken for better ones.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Suppose you are hiring and two applicants both say they are excellent. You
+cannot check. Words are cheap, so both will say it, and the statement tells you
+nothing. Now suppose that one of them can do something that is easy for a truly
+excellent person and hard for a mediocre one, such as passing a demanding test,
+and that this something is visible to you. If the mediocre person would find it
+too costly to be worth the extra pay it might earn, then only the excellent
+person will do it, and doing it tells you the truth. That is the idea of a
+signal. The action need not be useful in itself; what matters is that it is
+costly in a way that differs between types.
+
+The terms are these. The sender is the party who knows something the other does
+not, such as a worker who knows their own ability. The type is that private
+information. The signal is a visible action chosen by the sender, such as a
+level of education. The receiver is the party who sees the signal but not the
+type, such as an employer, and who then takes an action, such as offering a
+wage. The receiver cannot see the type, but can hold beliefs about it, and
+updates those beliefs from the signal by Bayes' rule, the rule for revising
+probabilities after evidence (see [V.1]).
+
+Everything turns on beliefs. The employer pays more to those who send a signal
+that the employer believes comes from able people, and what the employer
+believes in turn depends on who the employer expects to send the signal. In
+equilibrium these two things fit together: the employer's beliefs are correct
+about who sends what, and each type of worker sends the signal that is best for
+them given the pay that the employer will offer. There are two basic patterns.
+In a separating equilibrium different types send different signals, so the
+receiver learns the type. In a pooling equilibrium all types send the same
+signal and the receiver learns nothing from it beyond the average.
+
+Michael Spence's model of the job market makes the point sharply. Suppose there
+are two types of worker, fast learners and slow learners, whose productivity is
+high and low respectively. Suppose that education, the signal, is observable and
+does not change productivity at all, but costs the slow learner more effort than
+the fast learner for the same level. Competing firms pay each worker what they
+expect the worker to be worth. A separating equilibrium then exists if the
+required level of education is high enough that a slow learner would not want to
+pretend to be a fast learner, but not so high that the fast learner would give
+up on it. Education works as a signal even though it teaches nothing in this
+stripped-down version. Spence's own model was a caricature of this kind; real
+education probably also raises skills, and the model does not deny it.
+
+Two lessons stand out. The first is that for a signal to work the cost must
+differ by type: the more able must find the signal cheaper. If the signal cost
+the same for everyone, nobody would be separated by it. The second is that
+signaling is typically wasteful. In the example below, the effort spent on the
+signal creates no output; it exists only to distinguish the types. Everyone may
+then be worse off than in a world where types could be seen directly, and
+sometimes even than in a world where nobody tried to signal at all. The slow
+learners may prefer the pooling outcome, in which they are paid the average.
+
+The reasoning is also fragile in one respect. The model usually has many
+equilibria, and which one occurs depends on what the receiver would believe if
+it saw a signal that nobody is supposed to send. These beliefs off the path of
+play are not pinned down by Bayes' rule. For this reason the standard solution
+concept, perfect Bayesian equilibrium (see [II.12]), says what beliefs must
+satisfy on the path and leaves them free off it, and a large literature asks
+which off-path beliefs are reasonable.
+
+The assumption that matters most is that the signal can be observed and cannot
+be faked at a lower cost. If the sender could obtain the signal at the same
+price whatever the type, or if the receiver cannot tell whether the signal was
+really obtained, it does not separate. Whether real education plays this role,
+or mainly builds skill, is an empirical question about which the evidence is
+mixed.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Akerlof's analysis of the market for lemons ([V.3]) showed that when sellers
+know more than buyers about quality, good sellers can be driven out of the
+market. The 2001 Nobel announcement describes Michael Spence as having
+identified an important form of adjustment, in which the better informed take
+costly actions in an attempt to improve on their market outcome by credibly
+transmitting information to the poorly informed. Spence's question was how a
+better informed individual can credibly convey information to the less informed
+and so avoid some of the problems of adverse selection. He asked what, in the
+structure of a market, accounts for the information that observable personal
+characteristics such as education carry, and under what conditions a signal
+actually works.
+
+4. HISTORY
+Michael Spence published 'Job Market Signaling' in The Quarterly Journal of
+Economics, volume 87, number 3, August 1973, pages 355-374 (stable URL
+https://www.jstor.org/stable/1882010). The paper's sections include hiring as
+investment under uncertainty, applicant signaling, informational feedback and
+the definition of equilibrium, and properties of informational equilibria
+illustrated by an example. In it Spence treats hiring as an investment under
+uncertainty and analyses how the employer's beliefs, which are updated through
+what applicants do, feed back into what applicants choose; the paper builds
+towards a definition of equilibrium on this feedback. A lecture note for an LSE
+labour economics course summarises the paper's main points, including that there
+are also equilibria that do not perfectly inform the employer, and that the
+private returns to a screening mechanism such as education can differ from the
+social returns.
+
+Spence received his doctorate from Harvard in 1972, according to the Nobel
+announcement. The Royal Swedish Academy of Sciences awarded the 2001 Bank of
+Sweden Prize in Economic Sciences in Memory of Alfred Nobel to George Akerlof,
+Michael Spence and Joseph Stiglitz for their analyses of markets with asymmetric
+information. The announcement says that Spence showed when signaling will
+actually work, that his own research emphasised education as a productivity
+signal in job markets, and that later research suggested many other
+applications, such as firms using dividends to signal profitability to the stock
+market. The equilibrium vocabulary of this entry, perfect Bayesian equilibrium,
+is the one used in current textbook treatments (see [II.12]).
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting. A signaling game has a sender with a private type t drawn from a set T
+with prior probabilities p(t); the sender chooses a message (signal) m from a
+set M; the receiver observes m but not t, and chooses an action a from a set A.
+The sender's payoff is U_S(t, m, a) and the receiver's is U_R(t, m, a).
+
+Perfect Bayesian equilibrium (see [II.12]): a strategy of the sender, a strategy
+of the receiver and beliefs mu(t | m) of the receiver after each message such
+that (1) each type of sender chooses a message that maximises U_S given the
+receiver's strategy; (2) after each message the receiver chooses an action that
+maximises expected U_R given mu(. | m); and (3) mu(. | m) is derived from the
+sender's strategy by Bayes' rule whenever m is sent with positive probability.
+Beliefs after messages that are never sent are not restricted by Bayes' rule.
+
+Worked example: Spence's model in a numerical version used in the University of
+Michigan lecture notes by Jeffrey MacKie-Mason. There are two types of designer:
+Fast (F) and Slow (S), with fraction rho = 1/3 of Fast. Output to the firm is
+q_F = 2q = 18 and q_S = q = 9, with q = 9, whatever the education e. The cost of
+education is c_F(e) = e^2 / 2 and c_S(e) = 3 e^2 / 4, so Slow types find it
+dearer. Competing firms pay each worker the expected output given beliefs, and
+the worker's payoff is the wage minus the cost.
+
+Pooling. Suppose firms believe that everyone chooses the same education. Then
+the expected output is rho x 18 + (1 - rho) x 9 = 6 + 6 = 12, which equals (1 +
+rho) q = 12. Suppose firms pay 12 to anyone with education at least s and 9 to
+anyone below s. A Slow type finds s worth choosing if 12 - (3/4) s^2 > 9, that
+is s^2 < 4, so s < 2; the Fast type finds it worthwhile for a larger range. Thus
+pooling equilibria exist for every s below 2, and the least wasteful is s = 0
+(no education at all), in which everyone earns 12.
+
+Separating. Suppose firms believe that anyone with education at least s is Fast
+and anyone below s is Slow, and pay 18 and 9 accordingly. The Fast type is
+willing to choose s if 18 - s^2 / 2 > 9, that is s^2 < 18. The Slow type prefers
+no education (and wage 9) to imitating if 9 > 18 - (3/4) s^2, that is s^2 > 12.
+So separating equilibria exist for every s with 12 < s^2 < 18, that is s between
+2 x sqrt(3), about 3.46, and 3 x sqrt(2), about 4.24 (equilibrium education s;
+Fast chooses s and Slow chooses 0).
+
+Numerical check. At s = 4: the Fast type earns 18 - 8 = 10, which beats the 9
+that it would earn with no education; the Slow type would earn 18 - 12 = 6 by
+imitating and 9 by not doing so. At s = 3: the Slow type would earn 18 - 6.75 =
+11.25 by imitating, which beats 9, so s = 3 is not an equilibrium. At the lowest
+separating level, s = 2 x sqrt(3), the Fast type earns 12 and the Slow type is
+indifferent at 9. At s = 4.3 the Fast type would earn 8.76 (less than 9), so
+that level is also not an equilibrium. All figures were checked by computation.
+
+Welfare comparison. Pooling at s = 0 gives everyone 12, average 12. Separating
+at s = 4 gives the Fast type 10 and the Slow type 9, average 10/3 + 6 = 9.33.
+Separating at the lowest possible level gives the Fast type 12 and the Slow type
+9, average 4 + 6 = 10. In every separating equilibrium the Slow type is worse
+off than under pooling at s = 0 (9 against 12), and the Fast type is no better
+off. Signaling separates the types but wastes real effort.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented story used in lecture notes
+at the University of Michigan (SI 680, Jeffrey MacKie-Mason, Winter 2008), where
+the notes say they borrowed it from Macho-Stadler and Perez-Castrillo (2001). An
+old king wants his son to marry a wise princess. Every princess says that she is
+wise, so the king sets a test that requires first going to college to learn how
+to solve fifty optimisation problems. Only one princess bothers. The test is a
+good signal because it costs the wise princess little, and costs the others more
+than the kingdom is worth to them. The test teaches nothing the kingdom will
+need, yet it reveals who is wise. The theory explains why a costly and useless
+hurdle can still convey truthful information, provided that its cost falls more
+heavily on those who should not pass.
+
+Example 2 (business or policy). DOCUMENTED. A large empirical literature tests
+whether education works partly as a signal. One approach, used by David Jaeger
+and Marianne Page in 1996, compares the wages of people with the same number of
+years of schooling who differ in whether they hold the diploma. Using matched
+1991 and 1992 US Current Population Survey data that record both years of
+education and diplomas received, they find that using true information on degree
+receipt substantially increases the estimated 'sheepskin' effects of high school
+and college degrees. A working paper on the signaling value of the high school
+diploma explains the intuition: if equally productive workers earn more with the
+credential, the difference reflects the credential's signaling value. The same
+paper, quoting Jaeger and Page, notes that the authors are reluctant to
+interpret their results as purely causal effects of diploma receipt on wages,
+because other factors correlated with completion could also matter. The theory
+predicts that a credential can pay off even if it does not raise productivity,
+and the evidence is consistent with it, but not conclusive. Sources: Jaeger and
+Page, Review of Economics and Statistics 78(4), 1996, 733-740 (doi
+10.2307/2109960); working paper at
+https://www.economics.uci.edu/files/docs/micro/s10/martorell.pdf.
+
+Example 3 (technology). ILLUSTRATIVE, with invented numbers. A maker of a
+household appliance knows whether its model is reliable. A reliable model fails
+with probability 0.1 per year and an unreliable one with probability 0.5; each
+failure costs 100 to repair. Buyers cannot tell the difference and will pay 120
+if they believe the model is reliable and 80 if they believe it is not. A
+one-year warranty that covers repairs costs the reliable maker 0.1 x 100 = 10 on
+average and the unreliable maker 0.5 x 100 = 50. If only reliable makers offer
+the warranty, a reliable maker earns 120 - 10 = 110 with it and 80 without it,
+so it offers it; an unreliable maker would earn 120 - 50 = 70 by imitating, less
+than the 80 it earns without a warranty, so it does not. The warranty separates
+the types because it costs the unreliable maker more. The theory explains why a
+promise that is cheap to keep for a good product is a credible signal. (The
+Swedish-language edition of the Nobel Foundation's popular information on the
+2001 prize cites car dealers' warranties as an example of institutions that
+offset information problems.)
+
+7. RELATIONSHIPS
+Signaling is a Bayesian game ([V.1]) in which one player moves first and the
+other responds after observing, so its equilibrium notion is perfect Bayesian
+equilibrium ([II.12]); sequential equilibrium ([II.11]) is a stricter variant.
+It is the informed-party-moves-first counterpart of screening ([V.4]), where the
+uninformed party moves first by designing the options offered. It is the remedy
+that the better informed can apply to the adverse selection problem of [V.3]. It
+differs from cheap talk ([V.5]), in which messages cost nothing and therefore
+need extra conditions to carry information, and from Bayesian persuasion
+([V.6]), in which the sender commits in advance to a rule for sending messages.
+In mechanism design ([V.7]) the designer can ask for reports directly, which
+makes costly signaling unnecessary in principle. The separating and pooling
+equilibria are the two extremes of a continuum of partially informative
+equilibria that arise when there are more than two types or when types are
+continuous.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+Signaling models generally have many equilibria, including separating and
+pooling ones, so the model alone does not say which will occur. Results depend
+on beliefs after unexpected signals, which are a modelling choice. The model
+does not show that education is only a signal: the example is built so that
+education has no effect on productivity in order to isolate the signaling
+motive, and real education can do both. Empirically it is hard to separate the
+effect of signaling from the effect of skills, as the sheepskin literature
+shows, and authors in that literature are cautious about causal readings. A
+common misunderstanding is that signals are lies or are useless: in the model
+they are truthful precisely because they are costly. Another is that a
+better-informed party always benefits from being able to signal. In the example
+the Slow type is worse off than if signaling were impossible, and the average
+payoff falls, so a ban on a socially wasteful signal could help some people. The
+social returns to a signal can differ from its private returns, as the LSE
+lecture note summarises.
+
+9. SOURCES
+1. Spence, M. Job Market Signaling. The Quarterly Journal of Economics 87(3),
+August 1973, 355-374. https://www.jstor.org/stable/1882010 (text consulted at
+https://www.eco.uc3m.es/docencia/economiainformacion/notes/Spence.pdf) [PRIMARY]
+
+2. MacKie-Mason, J. Hidden Characteristics III: Signaling. SI 680, Signaling and
+Contracting, University of Michigan, lecture notes, 11 April 2008.
+https://open.umich.edu/sites/default/files/downloads/MacKie-Mason-SI680-w08-class6-LectureNotes-hidden-characteristics-gnaling_0.pdf
+[PRIMARY]
+
+3. Royal Swedish Academy of Sciences. Press release, 10 October 2001: the Bank
+of Sweden Prize in Economic Sciences 2001.
+https://www.nobelprize.org/prizes/economic-sciences/2001/press-release/
+[SECONDARY]
+
+4. Nobel Prize Outreach. Information for the Public: the 2001 prize in economic
+sciences. https://www.nobelprize.org/prizes/economics/2001/popular-information/
+[SECONDARY]
+
+5. Signaling and Screening: Theory and Evidence. Ec 423 Labour Economics, London
+School of Economics, Lent Term 2009, lecture note.
+https://personal.lse.ac.uk/iyengarr/Signaling.pdf [PRIMARY]
+
+6. Jaeger, D. A. and Page, M. E. Degrees Matter: New Evidence on Sheepskin
+Effects in the Returns to Education. The Review of Economics and Statistics
+78(4), 1996, 733-740. doi:10.2307/2109960.
+https://econpapers.repec.org/RePEc:tpr:restat:v:78:y:1996:i:4:p:733-40 [PRIMARY]
+
+7. Working paper on the signaling value of a high school diploma (Florida and
+Texas administrative data), Department of Economics, University of California,
+Irvine. https://www.economics.uci.edu/files/docs/micro/s10/martorell.pdf
+[SECONDARY]
+
+8. Nobel Prize Outreach. Ekonomipriset 2001: Popularvetenskaplig information
+(Swedish edition of the public information on the 2001 prize).
+https://www.nobelprize.org/prizes/economic-sciences/2001/9304-popular-information-swedish/
+[SECONDARY]
+
+9. Spence's job market signaling model, lecture slides, Theory of the Firm and
+of the Markets, University of Ferrara.
+https://www.unife.it/economia/lm.economia/insegnamenti/theory-of-the-firm-and-of-the-markets/teaching-materials-1/6.%20SPENCE_MODEL.pdf
+[PRIMARY]
+
+================================================================================
+End of Chapter V.
+================================================================================

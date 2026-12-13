@@ -1,0 +1,918 @@
+THEORY GAMBIT COMPENDIUM
+Chapter II - Solution Concepts (3 of 14 entries written)
+================================================================================
+
+Contents of this chapter
+  [II.1] Dominant Strategy
+  [II.2] Iterated Elimination of Dominated Strategies
+  [II.3] Nash Equilibrium
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+CHAPTER II - SOLUTION CONCEPTS (14 entries)
+--------------------------------------------------------------------------------
+Chapter introduction
+
+Chapter I described games; Chapter II asks what should be expected when they are
+played. A solution concept is a rule that picks out, from all the outcomes of a
+game, the ones that deserve to be called predictions or recommendations. The
+chapter's fourteen entries move from the weakest and most widely acceptable
+rules to stronger and more specialised ones. Dominant Strategy and Iterated
+Elimination of Dominated Strategies rely only on the idea that a player never
+chooses an option that is worse than another whatever the others do. Nash
+Equilibrium, Mixed Strategy and the Minimax Theorem ask that every player's
+choice be the best reply to the others'. Pareto Efficiency and the Price of
+Anarchy judge outcomes by their quality for the group, and Correlated
+Equilibrium allows a shared signal. Backward Induction, Subgame Perfect,
+Trembling Hand Perfect, Sequential and Perfect Bayesian Equilibrium refine
+equilibrium for games that unfold over time or contain hidden information, by
+removing equilibria that rest on empty threats or implausible beliefs. Focal
+Points addresses how people choose among equilibria when the mathematics does
+not.
+
+The entries follow the order used in the Theory Gambit game. Two caveats apply
+to the whole chapter. First, solution concepts are not laws of behaviour. Each
+is a statement of what follows from stated assumptions about rationality and
+knowledge, and the evidence from experiments shows that real choices often
+depart from them. Second, different authors define some of these concepts with
+slightly different technical conditions, particularly for refinements; each
+entry states the version used and names its source.
+
+================================================================================
+[II.1] DOMINANT STRATEGY (strictly dominant strategy; weakly dominant strategy;
+dominant strategy equilibrium)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A dominant strategy is a choice that gives a player at least as good a result as
+every alternative whatever the other players do, and a strictly dominant
+strategy gives a strictly better result against every possible choice of the
+others.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most strategic choices are hard because the best move depends on what other
+people do. Which price is best depends on the rival's price; which road to take
+depends on how many other drivers choose it. A dominant strategy is the happy
+exception: a move that is best, or at least never worse, whatever anyone else
+does. A player who has one does not need to guess, to read minds or to worry
+about being outwitted.
+
+To say this exactly we need three terms. A strategy is a complete plan of what
+to do. A payoff is a number that measures how good an outcome is for a player,
+with larger numbers better (see [I.1] and [I.3]). A profile is one strategy for
+each player. Now compare two strategies, A and B, of the same player. Strategy A
+strictly dominates B if, for every possible combination of choices by the other
+players, A gives a strictly higher payoff than B. Strategy A weakly dominates B
+if A is never worse than B, and is strictly better against at least one
+combination of the others' choices. A strategy is dominant if it dominates every
+other strategy the player has.
+
+A picture helps. Imagine two taxi firms deciding whether to run a night service.
+Suppose that for each of the rival's possible choices, running the night service
+earns more than not running it. Then running it strictly dominates, and the firm
+should run it without asking what the rival will do. If instead running it earns
+more against some rival choices and exactly the same against the rest, the
+dominance is weak: the night service can never hurt and sometimes helps.
+
+Dominance matters because it needs very little from the players. A player who
+simply wants a higher payoff will never choose a strictly dominated strategy,
+because another strategy of their own does better in every case. No guess about
+the rivals is required, and no assumption that the rivals are rational. When
+every player has a strictly dominant strategy, the game has one obvious outcome,
+called a dominant strategy equilibrium, and it is the most convincing prediction
+game theory can offer.
+
+The best-known example is the prisoner's dilemma. In it each player does better
+by defecting whatever the other does, so defection is strictly dominant for
+both. Yet when both defect they end up worse off than if both had cooperated.
+This shows that dominance describes what is best for one player given the
+possible choices of the others. It does not say that the resulting outcome is
+good for the group. The gap between individually sensible choices and a
+collectively poor result is one of the main lessons of the chapter on solution
+concepts.
+
+Weak dominance needs more care than strict dominance. A weakly dominated
+strategy can still be part of a Nash equilibrium (see [II.3]), because it can
+tie with the dominating strategy against the particular choices the rivals
+actually make. Weakly dominant strategies also behave differently from strictly
+dominant ones when they are eliminated step by step: the order of removal can
+matter (see [II.2]). A weakly dominant strategy is also not necessarily a strict
+improvement anywhere that matters in practice. If the situations in which it
+does better never arise, choosing it is harmless but gains nothing.
+
+Dominance is also the building block of the next entries. If a game has no
+dominant strategy, players can still strike out the strategies that are
+dominated and see what remains. That repeated clean-up is the subject of [II.2].
+When even that does not settle the game, the stronger and more general idea of
+equilibrium takes over ([II.3]).
+
+The assumption that matters most is that the payoffs are the true ones. A
+strategy is dominant only relative to the numbers in the model. If real players
+care about fairness, reputation or the future, as people often do, the payoff
+table is wrong, and the strategy that is dominant in the model may not be the
+best choice in practice.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Early game theory solved the two-player zero-sum case with the minimax theorem
+(see [II.5]), but most real conflicts are not zero-sum and many have several
+players. Solving them in general requires strong tools. Dominance was a way to
+reach firm predictions with weak assumptions. It asks for no beliefs about the
+others and no coordination, only that a player prefers more payoff to less. It
+identified games, such as the prisoner's dilemma, where the answer is
+unambiguous, and it gave designers a criterion for mechanisms in which honest
+behaviour can be a safe choice for each participant whatever the others do. The
+second-price auction is the standard example.
+
+4. HISTORY
+The idea of preferring a strategy that is never worse is so basic that the
+sources opened for this entry do not credit it to a single originating paper,
+and no priority claim is made here. It appears in the standard textbook and
+lecture-note treatment of normal-form games (see [I.4]), for example in MIT
+14.12 (Fall 2012), Warwick EC202 and the Indian Institute of Science lecture
+notes by Y. Narahari, all listed below.
+
+What can be documented is the role of the prisoner's dilemma. According to a
+PNAS perspective by Charles Holt and Alvin Roth, the dilemma began as an
+experiment run in January 1950 at the RAND Corporation by Melvin Dresher and
+Merrill Flood. Each player's best reply to either choice of the other was to
+defect, yet both would earn more if both cooperated. Albert Tucker later
+supplied the story of the two prisoners. The case made dominance visible: the
+dominant strategy exists, and the equilibrium it produces is poor for both.
+
+The second-price sealed-bid auction is the other standard application. Holt and
+Roth attribute the economic theory of auctions in large part to William
+Vickrey's 1961 paper in the Journal of Finance (volume 16, pages 8-37), for
+which Vickrey received a Nobel Prize in 1996. The lecture notes opened here
+prove that bidding one's true value is a weakly dominant strategy in this
+auction, the sense in which the auction is called truthful.
+
+Later work separated strict, weak and very weak dominance and studied dominance
+by mixed strategies, as in the McGill and Indian Institute of Science lecture
+notes listed below. Peter Hammond's chapter on rationalizable behaviour links
+iterated removal of dominated strategies to the 1984 rationalizability papers of
+Bernheim and Pearce (see [II.2]).
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting. A game has players i = 1, ..., n. Player i has a set of strategies S_i
+and a payoff function u_i. Write s_-i for a list of strategies for all players
+except i.
+
+Strict dominance: strategy s_i strictly dominates s_i' if
+
+    u_i(s_i, s_-i) > u_i(s_i', s_-i)   for every s_-i.
+
+Weak dominance: s_i weakly dominates s_i' if
+
+    u_i(s_i, s_-i) >= u_i(s_i', s_-i)  for every s_-i,
+
+and the inequality is strict for at least one s_-i. Very weak dominance requires
+only the weak inequality for every s_-i, so two strategies can very weakly
+dominate each other. In words: a dominating strategy is better against every
+possible choice of the others, and the weak versions allow ties.
+
+A strategy is strictly (weakly) dominant if it strictly (weakly) dominates every
+other strategy of the player. A profile in which every player uses such a
+strategy is a strictly (weakly) dominant strategy equilibrium.
+
+Facts stated, with proofs, in the lecture notes opened for this entry. (1) A
+rational player never plays a strictly dominated strategy, because the
+dominating strategy gives more whatever the others do. (2) A strictly dominant
+strategy equilibrium is unique, and a player has at most one weakly dominant
+strategy; very weakly dominant strategies need not be unique. (3) A dominant
+strategy equilibrium is also a Nash equilibrium ([II.3]). Proof sketch of (2) in
+the strict case: if two different strategies each strictly dominated all the
+others, each would be strictly better than the other against the same choices of
+the rivals, which is impossible.
+
+Mixed strategies ([II.4]). Dominance can also be defined for mixed strategies,
+which are probability distributions over pure strategies. A pure strategy can be
+strictly dominated by a mixture of other strategies even when no single pure
+strategy dominates it. The McGill and Indian Institute of Science lecture notes
+give the definitions for mixtures.
+
+Worked example: the second-price auction. One item is sold. Each bidder
+simultaneously submits a sealed bid. The highest bid wins and the winner pays
+the second-highest bid; losers pay nothing. A bidder with value v who wins at
+price p gains v - p. Claim: bidding b = v weakly dominates every other bid.
+
+Take v = 10. Let b' be the highest bid among all the other bidders. A tie is
+treated as a loss; this changes nothing here, because at a tie the gain v - b'
+is zero anyway. The computed gains are:
+
+  rival's top bid b'   :    4    8   10   12   13
+
+  bid 7  (underbid)    :    6    0    0    0    0
+
+  bid 10 (truthful)    :    6    2    0    0    0
+
+  bid 13 (overbid)     :    6    2    0   -2    0
+
+Reading the table. Against b' = 8 the truthful bid gains 2 while the underbid
+gains 0, so bid 10 is strictly better than bid 7 in that case, and never worse
+elsewhere. Against b' = 12 the overbid wins at price 12 and loses 2, while the
+truthful bid gains 0, so bid 10 is strictly better than bid 13 there, and never
+worse elsewhere. Hence bid 10 weakly dominates both. The general argument is the
+same: bidding more than v only changes the outcome when b' lies between v and
+the bid, where winning costs more than the item is worth; bidding less than v
+only changes the outcome when b' lies between the bid and v, where a profitable
+win is forgone. The dominance is weak, not strict, because against b' = 4 all
+three bids do equally well.
+
+Contrast, a strict case. In the prisoner's dilemma with the payoffs (cooperate,
+cooperate) = (5, 5), (cooperate, defect) = (0, 6), (defect, cooperate) = (6, 0),
+(defect, defect) = (1, 1), as in MIT 14.12 Lecture 4, defect gives 6 against
+cooperate and 1 against defect, against 5 and 0 for cooperate. Defect is
+strictly better in both cases, so it is strictly dominant, and (defect, defect)
+is a strictly dominant strategy equilibrium.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario. Two flatmates
+each decide whether to do a share of the washing-up (cooperate) or leave it
+(defect). Suppose the payoffs follow the pattern of the prisoner's dilemma used
+in MIT 14.12 Lecture 4 (5, 0, 6 and 1 as above). Leaving it gives 6 if the other
+does their share and 1 if the other also leaves it, while doing a share gives 5
+and 0. Whatever the flatmate does, leaving it pays more, so it is strictly
+dominant. Each flatmate can see this without predicting the other. Both leave it
+and both get 1 instead of 5. The theory explains why a pile of dishes builds up
+although both would prefer a clean kitchen: the outcome is stable but not good.
+Where taught: the pattern is the one in the MIT OpenCourseWare 14.12 Lecture 4
+slides on dominance
+(https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/)
+and in Yale ECON 159 Lecture 2 (https://oyc.yale.edu/node/993).
+
+Example 2 (business or policy). ILLUSTRATIVE, an invented sale that follows the
+standard textbook model. A council sells a spare plot by a sealed-bid
+second-price auction. A developer values the plot at 10 (in units of 100,000
+pounds). The developer does not know the other bids. By the table in the worked
+example, bidding exactly 10 never does worse than any other bid, and does
+strictly better against some rival bids, so the developer can bid the true value
+without researching rivals. The theory explains why the rule is called truthful
+and why a designer might choose it. The model is proved in the Indian Institute
+of Science lecture notes
+(https://gtl.csa.iisc.ac.in/gametheory/ln/web-ncp4-dominance.pdf) and appears as
+a topic in MIT 14.12 Lecture 4
+(https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/).
+The scenario itself is invented.
+
+Example 3 (history or technology). DOCUMENTED. In January 1950 at the RAND
+Corporation, Melvin Dresher and Merrill Flood ran an experiment with two players
+who each chose to cooperate or defect. According to Holt and Roth, the payoffs
+were such that each player's best reply to either choice of the other was to
+defect, but both would earn more if both cooperated. Defection was therefore
+dominant for each, and the equilibrium (defect, defect) was worse for both than
+cooperation. The experiment was designed to show that the Nash equilibrium need
+not predict behaviour well, and the authors report that players often did
+cooperate to some degree. The theory explains why cooperation was fragile (every
+player was tempted) while the observed cooperation shows that the payoff numbers
+did not capture everything the players cared about. Source: C. A. Holt and A. E.
+Roth, PNAS 101(12), 2004, https://pmc.ncbi.nlm.nih.gov/articles/PMC384684/.
+
+7. RELATIONSHIPS
+Dominance is the simplest solution concept in the chapter, and the others build
+on or generalise it. Iterated elimination of dominated strategies ([II.2])
+applies the idea repeatedly: after strategies are removed, new dominance can
+appear. A dominant strategy equilibrium is always a Nash equilibrium ([II.3]),
+but a Nash equilibrium need not use dominant strategies, so Nash equilibrium is
+the broader notion. Dominance is stated in the normal form of a game ([I.4]) and
+rests on the payoff assumptions of [I.3]. The prisoner's dilemma ([III.1]) is
+the classic game with strictly dominant strategies and a Pareto-dominated
+outcome ([II.6]). In mechanism design, a mechanism in which truthful reporting
+is dominant is called dominant-strategy incentive compatible, and the
+second-price auction is the standard example (see [V.7] and [V.9]). It differs
+from Nash equilibrium in what it demands of beliefs: dominance needs none,
+equilibrium requires correct beliefs about the others.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+Dominance is a strong condition and many games have no dominant strategy, so it
+often predicts nothing. Weak dominance has its own difficulties: a weakly
+dominated strategy can be a best reply to the choices that rivals actually make
+and can belong to a Nash equilibrium, so a ban on weakly dominated strategies is
+an extra assumption (it corresponds to caution about rivals' mistakes, see
+[II.10]). A common misunderstanding is that a dominant strategy produces a good
+outcome. It produces the best reply to everything the others might do, which can
+leave everyone worse off than another outcome, as in the prisoner's dilemma. A
+second misunderstanding is that dominance is about winning. It is about doing
+better than the player's own alternatives, not about beating the rival. A third
+is that dominance is a property of a player's real preferences; it is a property
+of the payoff numbers in a model, and different payoffs, for example from
+concern for fairness, can remove it. In the second-price auction, truthful
+bidding is dominant only under the stated rules (private values, independent
+decisions, no collusion between bidders).
+
+9. SOURCES
+1. Narahari, Y. Game Theory Lecture Notes, Chapter 4: Dominant Strategy
+Equilibria. Indian Institute of Science, Bangalore, 2012.
+https://gtl.csa.iisc.ac.in/gametheory/ln/web-ncp4-dominance.pdf [PRIMARY]
+
+2. Yildiz, M. 14.12 Economic Applications of Game Theory, Fall 2012: Chapter 4
+(Dominance) and Lecture 4 slides. MIT OpenCourseWare.
+https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/
+[PRIMARY]
+
+3. EC202, Term 2, University of Warwick: Dominant strategies and iterated
+elimination of strictly dominated strategies (lecture slides).
+https://warwick.ac.uk/fac/soc/economics/staff/dsgroi/ec202/w06_dominant_strategies_and_iesds.pdf
+[PRIMARY]
+
+4. COMP/MATH 553 Algorithmic Game Theory, Lecture 2. McGill University, 2016.
+https://cs.mcgill.ca/~cai/COMP_MATH_553_2016/lec2.pdf [PRIMARY]
+
+5. Holt, C. A. and Roth, A. E. The Nash equilibrium: a perspective. Proceedings
+of the National Academy of Sciences 101(12), 2004, 3999-4002.
+doi:10.1073/pnas.0308738101. https://pmc.ncbi.nlm.nih.gov/articles/PMC384684/
+[SECONDARY]
+
+6. Polak, B. ECON 159 Game Theory, Lecture 2: Putting Yourselves into Other
+People's Shoes. Open Yale Courses, 2007-08. https://oyc.yale.edu/node/993
+[PRIMARY]
+
+7. ISCI 330 Lecture 10 (Domination). University of British Columbia, 2006-07.
+https://www.cs.ubc.ca/~kevinlb/teaching/isci330%20-%202006-7/Lectures/lect10.pdf
+[PRIMARY]
+
+8. Hammond, P. J. Aspects of Rationalizable Behaviour. Chapter for Frontiers of
+Game Theory, eds. Binmore, Kirman and Tani, MIT Press, 1993 (draft revised
+1992).
+https://text.www2.warwick.ac.uk/fac/soc/economics/staff/pjhammond/gametheory/aspratbeh.pdf
+[SECONDARY]
+
+================================================================================
+[II.2] ITERATED ELIMINATION OF DOMINATED STRATEGIES (IESDS; iterated dominance;
+successive elimination of dominated strategies)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Iterated elimination of dominated strategies is the procedure of deleting every
+strategy that is strictly dominated for some player, re-examining the smaller
+game, and repeating until nothing more can be deleted.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Suppose you are asked to choose among options, and one of them is so poor that,
+whatever anyone else does, another option of yours would do better. You would
+never pick it. That is the idea of dominance from [II.1]. Iterated elimination
+takes the next step. If you know that your rival is also sensible, you can cross
+the poor options out of the rival's menu too, and ask whether this shrinks the
+game enough to make new options look poor. You repeat the clean-up until it
+stops.
+
+Here is the method in words. First, list every player's strategies. Second, find
+any strategy that is strictly dominated, meaning that some other strategy of the
+same player does strictly better against every possible choice of the others.
+Delete it, for every player. Third, look at the smaller game that remains. A
+strategy that was acceptable before may now be dominated, because the choices of
+the others against which it did well have been deleted. Delete those. Keep going
+until no strategy can be deleted. What remains is called the set of strategies
+that survive iterated elimination.
+
+A famous classroom picture is the guessing game in which each person picks a
+number from 0 to 100 and the winner is whoever is closest to two-thirds of the
+average. Nobody can sensibly guess above 66.67, because the average can never
+exceed 100 and so two-thirds of it can never exceed 66.67. Guesses above 66.67
+are therefore dominated and can be deleted. Once they are gone, the average can
+never exceed 66.67, so two-thirds of it cannot exceed 44.44, and guesses above
+44.44 are dominated. Each round cuts the ceiling by one third. The ceiling
+shrinks towards zero, and the only guess that survives every round is 0.
+
+Why call this reasoning about reasoning? Each round assumes something more about
+the other players. Round one needs only that players avoid strictly dominated
+strategies. Round two needs that each player believes the others will avoid
+them. Round three needs that each player believes the others believe this, and
+so on. Iterated elimination to the end therefore corresponds to common knowledge
+that everyone is rational (see [I.2]), and the number of rounds you carry out
+matches the depth of reasoning you assume. How many rounds real people actually
+carry out is a question for behavioural research, taken up in the chapter on the
+human mind.
+
+The method has attractive properties when only strictly dominated strategies are
+deleted. The set that survives does not depend on the order in which you delete,
+and no Nash equilibrium (see [II.3]) is ever deleted. When one strategy per
+player survives, the game is said to be dominance solvable, and the surviving
+profile is the unique Nash equilibrium. Many games are not dominance solvable.
+Then iterated elimination narrows the game but does not finish it, and other
+concepts are needed.
+
+There is a trap with weak dominance. If you also delete strategies that are
+merely weakly dominated, the answer can depend on the order in which you delete
+them, and a Nash equilibrium can be lost. Some strategies are deleted only
+because they tie with another strategy against the choices that happen to
+remain. For this reason the standard textbook procedure uses strict dominance,
+and any use of weak dominance should state its order and justify it, for
+instance by a belief that rivals may make small mistakes (see [II.10]).
+
+A final caution is that iterated elimination is a conclusion about what follows
+from assumptions, not a description of what people do. Each extra round demands
+a stronger belief about the beliefs of others. The result is only as persuasive
+as the assumption that everyone is rational and knows that everyone is rational,
+all the way down.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The classical solution concept for games without a dominant strategy was Nash
+equilibrium ([II.3]), but equilibrium demands that every player correctly
+predicts the others. A natural question in 1984 was what can be concluded about
+play from rationality alone, without assuming that players guess each other's
+strategies correctly. Iterated elimination of strictly dominated strategies
+answers part of this. It identifies the strategies that a rational player can
+never use if rationality is commonly known, and it shows that in some games such
+as the two-thirds guessing game these assumptions alone force a unique answer.
+
+4. HISTORY
+Dominance reasoning in textbooks predates the work discussed here, and no single
+origin of the elimination procedure is claimed. The formal link to rationality
+was made in 1984 by two papers published in the same issue of Econometrica
+(volume 52, issue 4, July 1984), written independently. B. Douglas Bernheim's
+'Rationalizable Strategic Behavior' appears on pages 1007-1028 and David G.
+Pearce's 'Rationalizable Strategic Behavior and the Problem of Perfection' on
+pages 1029-1050. Bernheim's paper states that it is based on a chapter of his
+dissertation and that it is closely related to Pearce's independent work.
+Bernheim motivates rationalizability as an extension of the Savage axioms of
+choice under uncertainty to strategic settings. Pearce's abstract adds that
+rationalizable profiles are not always Nash equilibria and that a stronger form
+applies if players are known to be cautious.
+
+The abstract of Pearce's paper gives the DOI 10.2307/1911197 and Bernheim's is
+listed at JSTOR stable URL https://www.jstor.org/stable/1911196. A later paper
+analysing Pearce's extensive-form rationalizability notes that, in two-person
+finite normal-form games, rationalizability is equivalent to iterated deletion
+of strictly dominated strategies, and that every Nash equilibrium is
+rationalizable. Peter Hammond's chapter relates a version of cautious
+rationalizability, with correlated beliefs, to an iterative procedure that
+removes all strictly and some weakly dominated strategies. Ben Polak's Yale
+course (ECON 159, 2007) names the procedure 'iterative deletion of dominated
+strategies' and applies it to elections in its Lecture 3.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting. A finite game has players i = 1, ..., n, finite strategy sets S_i and
+payoff functions u_i. Write S_-i for the set of profiles of the other players'
+strategies.
+
+Round structure. Put S_i^0 = S_i. For each round k >= 0, define
+
+    S_i^(k+1) = { s_i in S_i^k : there is no t_i in S_i^k with
+                 u_i(t_i, s_-i) > u_i(s_i, s_-i) for all s_-i in S_-i^k }.
+
+The strategies that survive iterated elimination of strictly dominated
+strategies are S_i^infinity, the intersection over k of S_i^k. In words: each
+round deletes the strategies that something else in the current game beats
+everywhere in the current game. For a finite game this stops after finitely many
+rounds.
+
+Properties stated in the lecture notes opened for this entry. (1) Order
+independence: for strict dominance, any order of deletion leads to the same
+final game, a property the University of British Columbia slides call the
+Church-Rosser property. For weak or very weak dominance the order can change the
+final game. (2) No Nash equilibrium uses a strictly dominated strategy, so none
+is deleted, and every Nash equilibrium survives. (3) If a single strategy per
+player survives, that profile is the unique Nash equilibrium. (4) In two-player
+finite games, the surviving strategies are exactly the rationalizable ones. A
+strategy can also be strictly dominated by a mixed strategy, so a complete check
+allows mixtures, as stated in the McGill notes.
+
+Proof sketch of (2). Suppose s* is a Nash equilibrium and some s_i* is deleted
+in the first round. Then another strategy t_i of player i does strictly better
+against every profile of the others, including s_-i*, so s_i* is not a best
+reply to s_-i*, contradicting equilibrium. The argument repeats round by round,
+since the equilibrium strategies of the others are never deleted.
+
+Worked example 1: a three-by-three game. This is a game from Problem Set 2 of
+Yale ECON 159 (attributed there to Gibbons). Player 1 chooses a row T, M or B;
+Player 2 chooses a column L, C or R. Payoffs are (Player 1, Player 2):
+
+          L      C      R
+
+   T    2, 0   1, 1   4, 2
+
+   M    3, 4   1, 2   2, 3
+
+   B    1, 3   0, 2   3, 0
+
+Round 1. Compare B with T for Player 1: against L, 2 > 1; against C, 1 > 0;
+against R, 4 > 3. So B is strictly dominated by T and is deleted. No other row
+or column is strictly dominated at this stage: T and M tie against C, and for
+Player 2, R beats C against T and M but not against B, so C is safe while B is
+present. Round 2. With B gone, Player 2 compares C with R: against T, 2 > 1;
+against M, 3 > 2. So C is strictly dominated by R and is deleted. Round 3. The
+game left has rows T, M and columns L, R: T gives (2, 0) and (4, 2), M gives (3,
+4) and (2, 3). Player 1 prefers M against L (3 > 2) but T against R (4 > 2).
+Player 2 prefers L against M (4 > 3) but R against T (2 > 0). Nothing further is
+strictly dominated. The survivors are {T, M} and {L, R}. A computer check of
+every comparison confirms this sequence. The game is not dominance solvable, so
+elimination narrows it from nine cells to four without choosing between them.
+
+Worked example 2: two-thirds of the average. With guesses in the interval 0 to
+100, round k deletes guesses above 100 times (2/3)^k. The ceilings are 66.67,
+44.44, 29.63, 19.75, 13.17, 8.78, 5.85 and 3.90 after rounds 1 to 8 (each
+rounded to two decimals), and they tend to 0. The McGill lecture notes state
+that the all-zero profile is the only one surviving iterated elimination of
+strictly dominated strategies in this game.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario of a standard
+classroom game. Five friends each write down a whole number from 0 to 100 and
+the closest to two-thirds of the average wins a meal. Nobody should write above
+66, because two-thirds of an average of at most 100 cannot exceed 66.67 (round 1
+of the example). A friend who believes the others will reason this way should
+write no more than 44 (round 2), and so on; a friend who reasons all the way
+writes 0. A group that carries out only two rounds of reasoning guesses near 44,
+and against such a group 0 is not the winning guess, even though 0 is the only
+strategy that survives every round. The theory explains the structure of the
+reasoning and why each extra round needs a stronger belief about others. The
+game is used in the McGill COMP/MATH 553 notes
+(https://cs.mcgill.ca/~cai/COMP_MATH_553_2016/lec2.pdf), which cite it from
+their first lecture.
+
+Example 2 (business or policy). ILLUSTRATIVE, an invented model that follows the
+topic of Yale ECON 159 Lecture 3 (https://oyc.yale.edu/node/994), which applies
+iterative deletion to an election in which candidates choose positions. Suppose
+five voters sit at positions 1, 2, 3, 4 and 5 on a policy line, each voting for
+the nearer of two candidates (ties split). Each candidate chooses a position
+from 1 to 5 to maximise votes. A computer check shows that position 1 is
+strictly dominated by 2, 3 and 4, and position 5 likewise, since from the edge a
+candidate can only match or lose the voters in the middle. After 1 and 5 are
+deleted, position 3 strictly beats 2 and 4 against every position that remains
+(for example against a rival at 2: position 3 earns 3 voters and position 2
+earns 2.5). Only position 3, the median voter, survives, so both candidates
+choose it. The theory explains the median-voter result as a sequence of
+dominance arguments, and it also shows what the result depends on: voters spread
+along one line and candidates who care only about votes.
+
+Example 3 (history or technology). ILLUSTRATIVE, an invented scenario for a
+topic taught in the course. The overview of Yale ECON 159 Lecture 2
+(https://oyc.yale.edu/node/993) says that it applies dominance ideas to
+defending the Roman Empire against Hannibal; the content of the lecture is not
+described here. In an invented simplification, an invader chooses between two
+mountain passes and a defender chooses where to place a garrison, and one
+defensive position is so poor that it is worse than another against every move
+of the invader. A commander who reasons that the opponent will never use that
+position can then delete the poor options on the other side as well, and if the
+second round leaves only one sensible move, the plan is settled by reasoning
+alone. The theory explains this as one round of deletion followed by a second.
+No number or historical claim is made about the actual campaign.
+
+7. RELATIONSHIPS
+Iterated elimination generalises dominance ([II.1]) by repeating it. Its
+survivors always include every Nash equilibrium ([II.3]), and in two-player
+games they coincide with the rationalizable strategies of Bernheim and Pearce,
+which is the weaker non-equilibrium standard that requires only common knowledge
+of rationality ([I.2]). Where it leaves one profile, that profile is the unique
+Nash equilibrium; where it leaves several, mixed strategies ([II.4]) and
+refinements such as trembling-hand perfection ([II.10]) can be used. It is a
+different kind of reasoning from backward induction ([II.8]), which works from
+the end of a game tree, although in finite perfect-information games both remove
+strategies by step-by-step reasoning about what others will do. The guessing
+game also leads to the level-k and cognitive-hierarchy ideas of the behavioural
+chapter, which model how many rounds people actually carry out.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+The conclusions are conditional on common knowledge of rationality, which is a
+strong assumption. Each extra round needs one more level of belief about
+beliefs. How many rounds people actually carry out is an empirical question, and
+the prediction of the fully iterated argument should not be read as a forecast
+of behaviour. Deleting weakly dominated strategies is more controversial because
+order matters and equilibria can be lost. The procedure can also eliminate
+nothing: games such as matching pennies ([II.4]) have no dominated strategy and
+the full strategy set survives. Another common mistake is to read elimination as
+a claim that the surviving strategies are good. They are only the strategies
+that are not ruled out by reasoning, and the surviving profile can be Pareto
+dominated ([II.6]). Finally, a strategy may be strictly dominated by a mixture
+even though no pure strategy dominates it, so a check that considers only pure
+strategies can miss deletions.
+
+9. SOURCES
+1. Bernheim, B. D. Rationalizable Strategic Behavior. Econometrica 52(4), July
+1984, 1007-1028. https://www.jstor.org/stable/1911196 (abstract and details at
+https://www.econometricsociety.org/publications/econometrica/1984/07/01/rationalizable-strategic-behavior)
+[PRIMARY]
+
+2. Pearce, D. G. Rationalizable Strategic Behavior and the Problem of
+Perfection. Econometrica 52(4), July 1984, 1029-1050. doi:10.2307/1911197.
+https://www.jstor.org/stable/1911197 [PRIMARY]
+
+3. Polak, B. ECON 159 Game Theory, Lectures 2 and 3. Open Yale Courses, recorded
+2007. https://oyc.yale.edu/node/993 and https://oyc.yale.edu/node/994 [PRIMARY]
+
+4. Problem Set 2, ECON 159 Game Theory (question 3, attributed to Gibbons). Open
+Yale Courses. https://oyc.yale.edu/sites/default/files/problemset2_1_0.pdf
+[PRIMARY]
+
+5. COMP/MATH 553 Algorithmic Game Theory, Lecture 2. McGill University, 2016.
+https://cs.mcgill.ca/~cai/COMP_MATH_553_2016/lec2.pdf [PRIMARY]
+
+6. ISCI 330 Lecture 10 (Domination). University of British Columbia, 2006-07.
+https://www.cs.ubc.ca/~kevinlb/teaching/isci330%20-%202006-7/Lectures/lect10.pdf
+[PRIMARY]
+
+7. Hammond, P. J. Aspects of Rationalizable Behaviour. Chapter for Frontiers of
+Game Theory, eds. Binmore, Kirman and Tani, MIT Press, 1993.
+https://text.www2.warwick.ac.uk/fac/soc/economics/staff/pjhammond/gametheory/aspratbeh.pdf
+[SECONDARY]
+
+8. Narahari, Y. Game Theory Lecture Notes, Chapter 8 (Rationality, iterated
+elimination). Indian Institute of Science, 2012.
+https://gtl.csa.iisc.ac.in/gametheory/ln/web-ncp8-rational.pdf [PRIMARY]
+
+9. Paper on extensive form rationalizability (analysing Pearce's EFR), Journal
+of Economic Theory, 1997, article ET962252, hosted on a Bocconi University
+course page.
+https://didattica.unibocconi.it/mypage/upload/48808_20141011_064250_JET97EFR.PDF
+[SECONDARY]
+
+================================================================================
+[II.3] NASH EQUILIBRIUM (Nash equilibrium point; non-cooperative equilibrium;
+mutual best reply)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A Nash equilibrium is a profile of strategies, one for each player, in which
+each player's strategy is a best reply to the strategies of the others, so that
+no player can gain by changing their own strategy alone.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Imagine a group of people who have each made a choice, say which route to drive
+to work, which price to charge or which side of a path to walk on. Now ask a
+simple question: would anyone, looking at what everybody else has chosen, want
+to change their own choice? If the answer is no for every person, the situation
+is stable. That is a Nash equilibrium. It is a state of mutual consistency in
+which each person is doing the best they can given what the others are doing.
+
+To state this exactly, we need two terms. A strategy is a complete plan of
+action for a player, and a strategy profile is one strategy for each player. A
+best reply (or best response) of a player to the others' strategies is a
+strategy that gives that player the highest payoff, given what the others do. A
+Nash equilibrium is a profile in which every player's strategy is a best reply
+to the others'. The test is always unilateral: we ask whether one player acting
+alone could improve, holding everyone else fixed. We do not ask whether two
+players could improve together by changing at once.
+
+A useful way to feel the idea is the announcement test. Suppose every player
+publicly announced their strategy before play. If the profile is a Nash
+equilibrium, nobody would want to change after hearing the others. A profile
+that is not an equilibrium has the property that, if people followed advice to
+play it, at least one of them would wish they had done otherwise. For this
+reason a Nash equilibrium is the natural candidate for a recommendation that is
+self-enforcing: it needs no outside police because following it is in each
+person's own interest.
+
+The concept has three common readings. It can be read as advice to rational
+players who can work out what everyone else will do. It can be read as the
+resting point of a process in which people adjust their choices over time until
+nobody wants to adjust further. And it can be read as a self-enforcing
+agreement: a deal that stays in place without a court because each party prefers
+to keep it if the others do. Each reading carries a different assumption, and
+part of the debate about the concept concerns which one is plausible in a
+particular setting.
+
+It is important to see what the concept does not say. A Nash equilibrium is not
+necessarily a good outcome. In the prisoner's dilemma, both players choosing to
+defect is a Nash equilibrium although both would be better off if both
+cooperated. It is also not necessarily unique. Some games have several
+equilibria, and the concept alone does not say which will occur or how players
+coordinate on one. In a game in which two friends want to meet but disagree
+about where, each meeting place is an equilibrium, and nothing in the definition
+says which one they will choose (see [II.13]).
+
+Equilibria may also require randomisation. In a game like matching pennies,
+where each player wants to outguess the other, no pure choice is stable:
+whatever you choose, the other player's best reply gets you to want to switch.
+The equilibrium is in mixed strategies, in which each player chooses among
+actions with fixed probabilities (see [II.4]). The central theorem is that every
+game with finitely many players and finitely many pure strategies has at least
+one Nash equilibrium, possibly in mixed strategies.
+
+Because Nash equilibrium requires every player's strategy to be best for them
+given the others', it asks a lot of players' beliefs: each must correctly
+anticipate what the others will do. This is reasonable if the game has been
+played many times or if there is a clearly agreed way to play. For a game played
+once among strangers, it is a strong assumption, and weaker ideas such as
+rationalizability ([II.2]) ask for less. Equilibrium is therefore best
+understood as a condition that any stable prediction must satisfy, rather than a
+guarantee that real people will reach it.
+
+The assumption or caution that matters most is that Nash equilibrium describes
+consistency, not wisdom. It is a necessary condition for a stable,
+self-enforcing outcome, and it says nothing about fairness, efficiency or how
+the players got there.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Before 1950 the established solution was von Neumann's for two-player zero-sum
+games ([II.5]), in which one player's gain is the other's loss. According to a
+perspective article in PNAS by Charles Holt and Alvin Roth, von Neumann and
+Morgenstern's notion of equilibrium for non-cooperative games was largely
+confined to two-person zero-sum games. Most economic and social interactions are
+not like this: payoffs need not sum to zero, and there may be many players. Nash
+proposed a notion of equilibrium that applied to a much wider class of games,
+without restrictions on the payoff structure or the number of players, and
+proved that such an equilibrium always exists in finite games.
+
+4. HISTORY
+John F. Nash Jr., then a graduate student in mathematics at Princeton, published
+a one-page note, 'Equilibrium Points in N-Person Games', in the Proceedings of
+the National Academy of Sciences of the USA, volume 36, issue 1, January 1950,
+pages 48-49 (doi:10.1073/pnas.36.1.48). The note was communicated by S.
+Lefschetz on 16 November 1949. It defines an equilibrium point as an n-tuple of
+strategies that counters itself, announces the existence theorem and gives a
+proof using Kakutani's fixed-point theorem. A footnote credits David Gale with
+suggesting the use of Kakutani's theorem.
+
+The fuller treatment, 'Non-Cooperative Games', appeared in the Annals of
+Mathematics, second series, volume 54, number 2, September 1951, pages 286-295
+(received 11 October 1950). It restates the definition, proves the existence
+theorem for every finite game using Brouwer's fixed-point theorem, a proof the
+paper describes as a considerable improvement on the earlier one, studies
+symmetries of games, and includes a solution of a simplified three-person poker
+game. Biographical profiles say Nash finished his dissertation, Non-Cooperative
+Games, in 1950 under the supervision of Albert W. Tucker, while Holt and Roth
+cite it as a 1951 thesis, so sources differ on the date.
+
+According to Holt and Roth, John von Neumann's reaction to Nash's approach was
+polite but not enthusiastic. Nash shared the 1994 Nobel Memorial Prize in
+Economic Sciences with John Harsanyi, cited for extending equilibrium to games
+of incomplete information, and Reinhard Selten, cited for work on equilibrium
+refinements. Those refinements form most of the rest of this chapter ([II.9] to
+[II.12]). Aumann's correlated equilibrium ([II.7]) generalises it to jointly
+randomised strategies. Holt and Roth also trace the prisoner's dilemma to an
+experiment at RAND in January 1950 that was designed to show that the Nash
+equilibrium need not predict behaviour well.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Setting. A game has players i = 1, ..., n. Player i has a strategy set S_i and a
+payoff function u_i defined on profiles s = (s_1, ..., s_n). Write (t_i, s_-i)
+for the profile in which player i plays t_i and the others play s_-i.
+
+Best reply: BR_i(s_-i) = the set of strategies t_i in S_i that maximise u_i(t_i,
+s_-i).
+
+Nash equilibrium: a profile s* such that for every player i and every strategy
+t_i in S_i,
+
+    u_i(s*_i, s*_-i) >= u_i(t_i, s*_-i).
+
+Equivalently, s*_i belongs to BR_i(s*_-i) for every i. In words: given what the
+others do in s*, no player has a better strategy available. For a finite game,
+S_i can be taken to be the set of mixed strategies (probability distributions
+over pure strategies), and u_i is then the expected payoff. In the 1951 paper
+Nash writes the condition as: for every i, the payoff p_i(s) equals the maximum
+over all of player i's own strategies r_i of p_i(s; r_i).
+
+Existence theorem (Nash 1950, 1951). Every finite game, with a finite number of
+players and a finite number of pure strategies each, has at least one
+equilibrium point in mixed strategies. Proof sketch, as in the 1951 paper: the
+set of profiles of mixed strategies is a compact convex set. Construct a
+continuous map T on this set that moves each player's mixed strategy in the
+direction of strategies that do better against the others' current strategies.
+The fixed points of T are exactly the equilibrium points, and Brouwer's
+fixed-point theorem guarantees that a continuous map of such a set into itself
+has a fixed point. The 1950 note reached the same conclusion with Kakutani's
+more general fixed-point theorem applied to the best-reply correspondence.
+
+Two further facts from Nash's papers. In a two-player zero-sum game the
+equilibrium strategies are exactly the pairs of opposing optimal (minimax)
+strategies, and the minimax theorem and the existence of an equilibrium point
+are equivalent ([II.5]). In the zero-sum case any two equilibria give the
+players the same expected payoffs, but this need not hold in general.
+
+Worked example: Cournot duopoly with linear demand. Two firms simultaneously
+choose quantities q_1 and q_2 of an identical good. The price is P = 100 - (q_1
++ q_2), and each unit costs 10 to produce. Firm i earns u_i = (100 - q_1 - q_2 -
+10) q_i = (90 - q_1 - q_2) q_i. (This is the standard Cournot model treated, for
+example, in Yale ECON 159 Lecture 6; the numbers here are chosen for the
+illustration.)
+
+Best replies. Firm 1 maximises (90 - q_1 - q_2) q_1. Setting the derivative with
+respect to q_1 to zero gives 90 - 2 q_1 - q_2 = 0, so BR_1(q_2) = (90 - q_2) /
+2. By symmetry BR_2(q_1) = (90 - q_1) / 2. For example BR_1(0) = 45, BR_1(30) =
+30 and BR_1(60) = 15.
+
+Equilibrium. A profile is a Nash equilibrium when both best-reply equations
+hold: q_1 = (90 - q_2) / 2 and q_2 = (90 - q_1) / 2. By symmetry q_1 = q_2 = q,
+so q = (90 - q) / 2, which gives 3q = 90 and q = 30. Each firm produces 30.
+Total output is 60, the price is 100 - 60 = 40, and each firm earns (40 - 10) x
+30 = 900.
+
+Check by unilateral deviation. If firm 1 deviates to 25 while firm 2 stays at
+30, its profit is (90 - 25 - 30) x 25 = 875. If it deviates to 35 its profit is
+(90 - 35 - 30) x 35 = 875. Both are lower than 900, as the theory requires.
+
+Comparison. A single monopolist would choose total output (100 - 10) / 2 = 45
+and earn (100 - 45 - 10) x 45 = 2025. If the two firms shared that output
+equally, producing 22.5 each, each would earn (100 - 45 - 10) x 22.5 = 1012.5,
+more than 900. But 22.5 is not a best reply to 22.5, because BR_1(22.5) = (90 -
+22.5) / 2 = 33.75. So the efficient-looking profit-maximising split is not an
+equilibrium, and each firm is tempted to produce more. This is a prisoner's
+dilemma structure inside a quantity game.
+
+Mixed-strategy example. In the invented dating game of Example 1 below (payoffs
+(2, 1), (0, 0), (0, 0), (1, 2)), let p be the probability that Player 1 chooses
+Cinema and q the probability that Player 2 chooses Cinema. Player 2 is
+indifferent when p x 1 = (1 - p) x 2, so p = 2/3. Player 1 is indifferent when q
+x 2 = (1 - q) x 1, so q = 1/3. In this mixed equilibrium each player's expected
+payoff is 2/3, lower than either player's payoff in either pure equilibrium.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario of the kind taught
+in Yale ECON 159 Lecture 6, which is titled 'Nash Equilibrium: Dating and
+Cournot' (https://oyc.yale.edu/node?page=95 lists the lecture). Two friends, Ana
+and Ben, each decide independently whether to go to the Cinema or to a Concert,
+and each prefers to be together. Ana prefers the cinema and Ben prefers the
+concert. Payoffs are (Ana, Ben): both at the cinema (2, 1), both at the concert
+(1, 2), apart (0, 0). A computer check of every cell confirms that exactly two
+pure profiles are equilibria: (Cinema, Cinema) and (Concert, Concert). In each,
+neither can gain by going elsewhere alone. There is also the mixed equilibrium
+of the worked example in which Ana goes to the cinema with probability 2/3 and
+Ben with probability 1/3. The theory explains why they can end up together at
+either place and why a text message that settles the matter is valuable, because
+equilibrium alone does not choose between the two outcomes.
+
+Example 2 (business or policy). DOCUMENTED. Holt and Roth describe the National
+Resident Matching Program in the United States, in which graduates of American
+medical schools submit rank-order lists to a clearinghouse. They report that a
+clearinghouse works well only if participating in it, in the way that produces a
+stable matching of workers to jobs, is a Nash equilibrium for applicants and
+employers, and that the current algorithm, designed by Alvin Roth and Elliott
+Peranson (American Economic Review 89, 1999, 748-780), is built so that
+applicants can be advised that putting down their true preferences is in their
+interest. The theory explains why markets in which offers drifted ever earlier,
+as Holt and Roth describe for the market for appellate court clerks, were an
+equilibrium of a dilemma-like game that nobody liked, and why changing the rules
+so that a different profile is the equilibrium is the aim of the design. Source:
+Holt and Roth, PNAS 101(12), 2004,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC384684/.
+
+Example 3 (history or technology). DOCUMENTED. In January 1950 at the RAND
+Corporation, Melvin Dresher and Merrill Flood ran an experiment with a
+two-player game whose payoffs were such that each player's best reply to either
+choice of the other was to defect, although both would earn more by both
+cooperating. Holt and Roth report that this was designed to show that the Nash
+equilibrium need not be a good predictor of behaviour, and that in this and
+later experiments players often succeeded in cooperating at least to some
+degree. The theory explains the structure: (defect, defect) is the only profile
+in which neither player wants to deviate, while the observed cooperation shows
+that the players' real incentives differed from the payoff numbers. Source: Holt
+and Roth, PNAS 101(12), 2004, https://pmc.ncbi.nlm.nih.gov/articles/PMC384684/.
+
+7. RELATIONSHIPS
+Nash equilibrium generalises dominant strategy equilibrium ([II.1]): every such
+profile is an equilibrium, but not conversely. It generalises the minimax
+solution of zero-sum games ([II.5], [I.5]). In mixed strategies ([II.4]) it
+always exists in finite games. It is contained in the set of rationalizable
+profiles, and the set that survives iterated elimination of dominated strategies
+([II.2]) always includes every Nash equilibrium. It is generalised by correlated
+equilibrium ([II.7]), which allows a shared random signal. It is refined by
+subgame perfect, trembling-hand perfect, sequential and perfect Bayesian
+equilibrium ([II.9] to [II.12]), which discard equilibria that rely on empty
+threats or fragile beliefs, and extended by Harsanyi's Bayesian Nash equilibrium
+for incomplete information ([V.1]). Focal points ([II.13]) address how players
+choose among several equilibria. The prisoner's dilemma ([III.1]) shows that an
+equilibrium can be Pareto dominated ([II.6]), and the price of anarchy ([II.14])
+measures how bad the worst equilibrium can be.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+Existence does not mean uniqueness, and many games have several equilibria, so
+equilibrium alone may not predict the outcome. Existence may require mixed
+strategies, which are sometimes hard to interpret in one-off choices, although
+Holt and Roth note that they can be read as the proportions in a population
+making each choice. Equilibrium assumes that every player correctly predicts the
+others' strategies, which may be unreasonable in a game played once among
+strangers. Laboratory experiments report that behaviour often differs from
+equilibrium when people first meet a game, and the literature has responded with
+learning models and noisy-response models such as quantal response equilibrium,
+as Holt and Roth describe. A common misunderstanding is that a Nash equilibrium
+is an outcome in which everyone gets the best possible payoff. It is only an
+outcome in which nobody can do better by a lone deviation, and it can be Pareto
+dominated. Another is that the equilibrium concept requires players to be
+selfish; payoffs may include any concerns the players have, provided they are
+modelled in the payoff numbers.
+
+9. SOURCES
+1. Nash, J. F. Equilibrium Points in N-Person Games. Proceedings of the National
+Academy of Sciences 36(1), 1950, 48-49. doi:10.1073/pnas.36.1.48.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC1063129 [PRIMARY]
+
+2. Nash, J. Non-Cooperative Games. Annals of Mathematics, second series, 54(2),
+September 1951, 286-295. https://www.jstor.org/stable/1969529 [PRIMARY]
+
+3. Holt, C. A. and Roth, A. E. The Nash equilibrium: a perspective. Proceedings
+of the National Academy of Sciences 101(12), 2004, 3999-4002.
+doi:10.1073/pnas.0308738101. https://pmc.ncbi.nlm.nih.gov/articles/PMC384684/
+[SECONDARY]
+
+4. INFORMS. Biographical profile of John F. Nash Jr.
+https://www.informs.org/Explore/History-of-O.R.-Excellence/Biographical-Profiles/Nash-Jr.-John-F
+[SECONDARY]
+
+5. Polak, B. ECON 159 Game Theory, Lecture 7: Nash Equilibrium: Shopping,
+Standing and Voting on a Line, and related Lectures 4 to 6 (course index). Open
+Yale Courses, recorded 2007. https://oyc.yale.edu/node?page=95 [PRIMARY]
+
+================================================================================
+End of Chapter II.
+================================================================================

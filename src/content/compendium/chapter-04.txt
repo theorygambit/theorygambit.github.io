@@ -1,0 +1,2365 @@
+THEORY GAMBIT COMPENDIUM
+Chapter IV - Time, Repetition and Evolution (9 of 9 entries written)
+================================================================================
+
+Contents of this chapter
+  [IV.1] Repeated Games
+  [IV.2] Folk Theorem
+  [IV.3] Axelrod's Tournaments and Tit for Tat
+  [IV.4] Dynamic Games
+  [IV.5] Markov (Stochastic) Games
+  [IV.6] Potential Games
+  [IV.7] Evolutionary Game Theory
+  [IV.8] Evolutionarily Stable Strategy
+  [IV.9] Replicator Dynamics
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+CHAPTER IV - TIME, REPETITION AND EVOLUTION (9 entries)
+--------------------------------------------------------------------------------
+Chapter introduction
+
+The first three chapters treated a game as something played once, at one moment.
+Chapter IV adds time. Time enters in three ways. The first is repetition: the
+same game is played again, so today's choice can be rewarded or punished
+tomorrow. Repeated Games, the Folk Theorem and Axelrod's Tournaments and Tit for
+Tat belong to this group, and they explain how cooperation can last among
+players who each care only about their own payoff. The second is a changing
+situation: Dynamic Games and Markov (Stochastic) Games let the setting itself
+evolve, so that choices today shape the options available tomorrow. Potential
+Games sit at the border, because they describe settings in which repeated
+selfish improvement is guaranteed to come to rest. The third is evolution:
+Evolutionary Game Theory, the Evolutionarily Stable Strategy and Replicator
+Dynamics drop the assumption that players reason at all, and ask which
+strategies spread in a population when better-performing behaviour is copied
+more often.
+
+The three groups share one move. Each replaces the question "what should a
+rational player do now?" with "what pattern of play can persist over time?" They
+also share a caution: models of time depend heavily on what is assumed about the
+future, such as whether the end is known, how much players value tomorrow, and
+how quickly strategies are copied. Each entry states those assumptions. The
+entries follow the order used in the Theory Gambit game.
+
+================================================================================
+[IV.1] REPEATED GAMES (supergames; iterated games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A repeated game is a game in which the same stage game is played again and
+again, so that each player's choice today can be answered with rewards or
+punishments tomorrow.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Many real relationships are not one-off meetings. A shop and its regular
+customer, two neighbouring firms and two governments all deal with each other
+repeatedly. Game theory handles this by taking a single game, called the stage
+game, and having the players face it again and again. The stage game can be any
+game; the Prisoner's Dilemma is the usual choice because it shows the problem
+most sharply.
+
+Recall the Prisoner's Dilemma (Chapter III). Each player may cooperate (C) or
+defect (D). Whatever the other does, defecting pays more in a single round, yet
+mutual cooperation beats mutual defection. Played once, both defect. The
+interesting question is what changes when the game repeats.
+
+The answer depends on whether the players know when it ends. Suppose it is
+played a fixed number of times, say three, and everyone knows this. In the
+last round there is no tomorrow, so both defect. Knowing that, the second-to-
+last round is also effectively the last one that matters, so both defect there
+too, and so on back to the first round. This chain of reasoning, called
+backward induction, makes cooperation unravel. Mathematically, if the stage
+game has a single equilibrium, the finitely repeated game has a single
+subgame perfect equilibrium, which simply repeats it in every round.
+
+Now suppose there is no known last round. Either the game goes on for ever, or
+after each round there is a chance that it continues. Then threats about the
+future become believable. A player can adopt a strategy, which is a complete
+plan saying what to do after every possible history of play. One simple plan is
+the grim trigger: cooperate as long as the other player has always cooperated,
+and defect for ever after the first defection. If both follow it, they
+cooperate in every round. A player who defects once gains a one-time bonus but
+then faces defection from the other side for ever.
+
+Whether the grim trigger works depends on patience. Players value future
+payoffs less than present ones, and this is captured by a discount factor, a
+number between 0 and 1 by which each later round's payoff is multiplied.
+A discount factor near 1 means the future matters almost as much as the present;
+near 0 means only today counts. The one-time bonus from cheating is worth it
+only if the future losses, weighted by the discount factor, are small. So
+cooperation holds when players are patient enough.
+
+Two features make this idea powerful. First, cooperation needs no contract and
+no outside enforcer: the threat of future punishment is enough. Second, it
+shows that the same stage game can have very different outcomes depending on
+the length and structure of the relationship. This is why repeated games are the
+standard model of long-term relationships, from business partnerships to
+international rivalry.
+
+There are also limits. A threat of "defect for ever" must itself be worth
+carrying out; a plan whose punishments hurt the punisher may not be credible
+after a deviation. Theorists therefore require subgame perfection, meaning the
+plan must be an equilibrium after every possible history, not only along the
+path of cooperation. In the Prisoner's Dilemma the grim trigger passes this test,
+because mutual defection forever is itself an equilibrium of the stage game.
+
+Finally, real people often do not follow the textbook. In classroom plays of
+the repeated Prisoner's Dilemma, cooperation often breaks down near the end,
+and this "end game" effect is the topic of the next entry in this chapter's
+sequence, the Folk Theorem, which asks which outcomes can be sustained at all.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Single-shot analysis predicts mutual defection in the Prisoner's Dilemma, yet
+people and firms often cooperate in long relationships. Repeated games were
+developed to explain how self-interested players can sustain outcomes that are
+not equilibria of the stage game. A second motive appears in the history below:
+the need for techniques to model continuing rivalry between nations, where the
+same confrontation recurs over many years.
+
+4. HISTORY
+- Early experiment: according to lecture notes at the University of Georgia, in
+  1950 Merrill Flood and Melvin Dresher at RAND devised an experiment to test
+  Nash's theory about defection in a two-person Prisoner's Dilemma, an early
+  use of repetition in the laboratory (source 6, SECONDARY).
+- Friedman: James W. Friedman's 1971 paper "A Non-cooperative Equilibrium for
+  Supergames" is cited as a paper that uses the grim trigger strategy for
+  infinitely repeated games (source 7, SECONDARY; citation lists give different
+  journal names for it, so the journal is not stated here).
+- Aumann and Shapley: Robert Aumann and Lloyd Shapley wrote "Long-term
+  competition: a game-theoretic analysis", whose abstract describes interest in
+  techniques for modelling national behaviour in long-term international
+  rivalry. It was first circulated as a working paper and published in 1994 in
+  Essays in Game Theory (ed. N. Megiddo, Springer, pp. 1-15) (sources 1, 2).
+- Rubinstein: Ariel Rubinstein, "Equilibrium in supergames with the overtaking
+  criterion", Journal of Economic Theory 21 (1979) 1-9, studied equilibria when
+  players compare infinite payoff streams by the overtaking criterion rather than
+  by discounting; his thesis work dated from 1975-76, and a later note states
+  that the main theorem was discovered simultaneously by Aumann and Shapley
+  (sources 3, 4).
+- Textbook treatment: modern textbooks present the repeated Prisoner's Dilemma
+  with discounting, including grim trigger and tit-for-tat, for example Osborne,
+  An Introduction to Game Theory, chapter 14 (sources 8, 9).
+- Disputed origin: the repeated-games idea has no single founder in the
+  sources consulted. The Aumann-Shapley and Rubinstein results are described as
+  independent, and Friedman's paper is a standard reference for trigger
+  strategies. The originator of the formal theory is therefore best given as
+  Aumann and Shapley with Rubinstein and Friedman; the popularizer for general
+  readers is the work discussed in [IV.3].
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a stage game G = (N, {A_i}, {u_i}) played in periods t = 1, 2, 3, ...
+Symbols:
+   N        the set of players
+   A_i      player i's actions in the stage game
+   a^t      the action profile chosen in period t
+   h^t      the history (a^1, ..., a^(t-1)) before period t
+   s_i      player i's strategy: a function from every history to an action
+   delta    the common discount factor, 0 < delta < 1
+   U_i      player i's total payoff
+Discounted payoff for the infinitely repeated game (as in Osborne's chapter 14
+notes, source 8):
+   U_i = sum over t = 1, 2, ... of delta^(t-1) * u_i(a^t)
+In words: the payoff of each round, multiplied by delta for every round of delay,
+added up. A strategy profile is a subgame perfect equilibrium if, after every
+possible history, no player can gain by changing strategy.
+
+Theorem 1 (finite repetition, MIT 14.12 lecture notes, source 10): if the stage
+game is finite and has a unique subgame perfect equilibrium, then the
+T-fold repeated game has a unique subgame perfect equilibrium, namely the stage
+equilibrium in every period after every history.
+Proof sketch: in the last period the play is the stage equilibrium whatever
+happened before. Since the last period's outcome therefore does not depend on
+earlier choices, the second-to-last period is again an independent copy of the
+stage game, so it too is played at its equilibrium. Repeat backward.
+
+Theorem 2 (grim trigger in the Prisoner's Dilemma): let the stage payoffs be T
+(temptation), R (reward for mutual cooperation), P (punishment for mutual
+defection) with T > R > P. Both players using the grim trigger is a subgame
+perfect equilibrium of the infinitely repeated game if and only if
+   delta >= (T - R) / (T - P).
+Derivation: cooperating for ever yields R/(1 - delta). Defecting once and being
+punished for ever yields T + delta*P/(1 - delta). Cooperation is optimal when
+R/(1 - delta) >= T + delta*P/(1 - delta), which rearranges to the stated
+condition. After any defection, both defect for ever, which is a stage-game
+equilibrium, so punishment is credible. A Debraj Ray lecture note states the
+same threshold of 1/2 for payoffs (2,2), (0,3), (3,0), (1,1), where the formula
+gives (3 - 2)/(3 - 1) = 1/2 (source 11).
+Assumptions: complete information, perfectly observed past actions, a common
+discount factor, and unlimited time.
+
+Fully worked numerical example (the payoffs are those used in University of
+Georgia lecture notes, source 12; the arithmetic is shown and checked).
+Stage game, payoffs (row, column): (C,C) = (3,3); (C,D) = (0,5); (D,C) = (5,0);
+(D,D) = (1,1). So T = 5, R = 3, P = 1, and the threshold is (5 - 3)/(5 - 1) = 0.5.
+Both play the grim trigger. Compare, for the row player, cooperating for ever with
+deviating in the first round:
+   cooperate for ever: 3 + 3*delta + 3*delta^2 + ... = 3/(1 - delta)
+   deviate now: 5 + delta*1 + delta^2*1 + ... = 5 + delta/(1 - delta)
+Take delta = 0.6: cooperating gives 3/0.4 = 7.5; deviating gives 5 + 0.6/0.4 = 6.5.
+Cooperation wins. Take delta = 0.4: cooperating gives 3/0.6 = 5.0; deviating gives
+5 + 0.4/0.6 = 5.67. Deviation wins. At delta = 0.5 both equal 6.0, which is the
+threshold.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life (classroom). DOCUMENTED teaching case.
+ Where taught: Yale University, ECON 159 Game Theory (Ben Polak), Lecture 21,
+ "Repeated Games: Cooperation vs. the End Game", Open Yale Courses
+ (https://oyc.yale.edu/node/1013) (source 5). The course page says that in class
+ the Prisoner's Dilemma is played twice and three times, and that this fails to
+ sustain cooperation; the lecture chapters include "The Breakdown of
+ Cooperation and the Lame Duck Effect".
+ Situation, players, choices: two students repeatedly choose to cooperate or
+ defect for a known number of rounds. Incentives: the payoffs of the stage game.
+ How the theory explains it: with a known final round, backward induction
+ pushes defection back to the first round (Theorem 1), so cooperation breaks
+ down near the end. The page does not give the exact scoring or class results,
+ so none are stated here.
+
+Example 2 - Business. ILLUSTRATIVE scenario on a DOCUMENTED course topic.
+ Course topic: Yale ECON 159 Lecture 22, "Repeated Games: Cheating, Punishment,
+ and Outsourcing", whose chapters include the grim trigger strategy with
+ real-world examples and repeated moral hazard (https://oyc.yale.edu/node/1014)
+ (source 5). The scenario below is invented; the lecture's own examples are not
+ reproduced here.
+ Situation: a manufacturer and a supplier trade every month. Each month the
+ supplier can deliver honest quality or cut corners. Players: the two firms.
+ Choices: honest or cheat for the supplier, keep buying or switch for the
+ buyer. Incentives: use the payoffs of the worked example: both firms earn 3 a
+ month from honest trade, cheating earns the supplier a one-off 5 while the buyer
+ gets 0, and a broken relationship pays each 1.
+ How the theory explains it: if the buyer's rule is "stop trusting this supplier
+ for ever after one defect", honest trade lasts when the supplier's discount
+ factor is at least 0.5. A supplier who expects the business to end soon has a
+ low effective discount factor and is more likely to cheat.
+
+Example 3 - History and international relations. DOCUMENTED research context,
+ ILLUSTRATIVE application.
+ Where published: Aumann and Shapley, "Long-term competition: a game-theoretic
+ analysis", whose abstract describes the need for techniques for modelling
+ national behaviour in a long-term context of continuing international
+ rivalry (source 1).
+ Situation: two states face the same arms decision every year: keep to an
+ agreement (cooperate) or build secretly (defect). Players: two states.
+ Choices: comply or cheat each year. Incentives: a one-off advantage from
+ cheating against a lasting loss if the agreement collapses.
+ How the theory explains it: if each state treats cheating as ending the
+ agreement for good, compliance is an equilibrium when both value the future
+ enough, in the same way as in the worked example. The specific states and
+ numbers are invented; the source supports only the research aim.
+
+7. RELATIONSHIPS
+Generalises: the one-shot Prisoner's Dilemma and any stage game ([III]), by
+adding time and strategies that depend on history.
+Generalised by: the Folk Theorem ([IV.2]), which characterises all payoffs that
+can be sustained; dynamic games ([IV.4]) and Markov games ([IV.5]), where the
+stage game itself changes; reputation and incomplete-information models
+(Chapter V).
+Differs from nearby theories: Axelrod's tournaments ([IV.3]) study which
+repeated strategies perform well in practice, whereas this entry studies which
+strategies are equilibria; evolutionary game theory ([IV.7]) replaces rational
+choice with copying of successful behaviour.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- A known last round destroys cooperation in the Prisoner's Dilemma under full
+  rationality (Theorem 1), although real groups cooperate for several rounds.
+- The "infinite" horizon can be read as a probability of continuation: a Yale
+  lecture describes a game that ends each period with probability 1 - delta
+  (source 5). It does not require that the game truly lasts for ever.
+- Cooperation is possible but not guaranteed: always defecting is also an
+  equilibrium.
+- Equilibrium strategies must be checked after deviations. A strategy that is
+  optimal along the path may rely on a punishment that is not credible.
+- The threshold delta >= (T - R)/(T - P) depends on the payoffs and on perfect
+  observation of past play.
+
+9. SOURCES
+ 1. Aumann, R. J. and Shapley, L. S. Long-term competition: a game-theoretic
+    analysis. In N. Megiddo (ed.), Essays in Game Theory, Springer, 1994, pp.
+    1-15. Abstract: https://ideas.repec.org/h/spr/sprchp/978-1-4612-2648-2_1.html
+    [PRIMARY]
+ 2. Record of the working-paper version, UCLA Economics Working Paper 676 (1992).
+    https://ideas.repec.org/p/cla/uclawp/676.html [PRIMARY]
+ 3. Rubinstein, A. Equilibrium in supergames with the overtaking criterion.
+    Journal of Economic Theory 21 (1979) 1-9.
+    https://arielrubinstein.tau.ac.il/papers/03.pdf [PRIMARY]
+ 4. Rubinstein, A. Equilibrium in supergames. In N. Megiddo (ed.), Essays in
+    Game Theory, Springer, 1994 (chapter note on the 1975-76 thesis).
+    https://doi.org/10.1007/978-1-4612-2648-2_2 [PRIMARY]
+ 5. Open Yale Courses, ECON 159 Game Theory, Lectures 21 and 22.
+    https://oyc.yale.edu/node/1013 and https://oyc.yale.edu/node/1014
+    [PRIMARY course material]
+ 6. University of Georgia lecture notes, International relations: repeated
+    games (early experiments).
+    https://spia.uga.edu/faculty_pages/dougherk/irc_repeated_games.pdf
+    [SECONDARY]
+ 7. Wikipedia, Grim trigger (guide only; cites Friedman 1971).
+    https://en.wikipedia.org/wiki/Grim_trigger [SECONDARY]
+ 8. Osborne, M. J. An Introduction to Game Theory, chapter 14 (Northwestern
+    handout of the chapter).
+    https://sites.math.northwestern.edu/~clark/364/handouts/osborne14.pdf
+    [PRIMARY textbook material]
+ 9. University of Waterloo ECON 212 syllabus using Osborne, chapter 14.
+    https://uwaterloo.ca/economics/sites/default/files/uploads/files/econ212_001_w20.pdf
+    [PRIMARY course material]
+10. MIT 14.12 Economic Applications of Game Theory, chapter 12, Repeated games.
+    https://www.ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2012/54f153ef7ed7800f367ce2b4021a18db_MIT14_12F12_chapter12.pdf
+    [PRIMARY course material]
+11. Ray, D. Repeated games lecture notes (NYU, 2006).
+    https://pages.nyu.edu/debraj/Courses/GameTheory2006/Notes/Lect04.pdf
+    [PRIMARY course material]
+12. University of Georgia lecture notes, repeated games and the Prisoner's
+    Dilemma payoffs 3, 0, 5, 1.
+    https://spia.uga.edu/faculty_pages/dougherk/tpc_repeated_games.pdf
+    [SECONDARY]
+
+================================================================================
+[IV.2] FOLK THEOREM (folk theorems; perfect folk theorem)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+The Folk Theorem says that, in an endlessly repeated game with patient players,
+every payoff outcome that is possible and gives each player more than the least
+they can be forced down to can be sustained as an equilibrium.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The previous entry showed that repetition can make cooperation an equilibrium.
+The Folk Theorem asks a bigger question: not "can cooperation be sustained?"
+but "which outcomes can be sustained?" Its answer is surprising: almost any
+reasonable outcome.
+
+Start with two ideas. The first is the set of feasible payoffs. In a stage game
+each combination of actions gives each player a payoff, written as a pair of
+numbers in a two-player game. Players who repeat the game can alternate between
+combinations, so the average payoffs they can reach include every blend of the
+stage payoffs. Mathematically this set of blends is the convex hull of the
+payoff pairs: draw the pairs as points on a page and stretch a rubber band around
+them; every point inside the band is feasible.
+
+The second idea is the minmax value of a player. Imagine all the other players
+ganging up to hurt one player as much as possible, while that player responds
+as cleverly as possible. What the player still gets is the minmax value. It is
+the worst punishment the others can inflict, and it is also what the player can
+guarantee. A payoff is called individually rational if it gives a player at
+least this much, because no player would accept less than they can secure by
+themselves.
+
+The Folk Theorem then says: pick any feasible payoff outcome that gives every
+player strictly more than their minmax value. If players are patient enough, that
+outcome is the average payoff of some equilibrium of the repeated game.
+
+Why does this work? Use the same trigger logic as before. Agree on a pattern of
+play that produces the target payoffs. If anyone deviates, everyone switches to
+punishing that player down to the minmax value for ever. The deviator gains
+something once, then receives the minmax payoff, which is by assumption less than
+the target payoff. If the future matters enough, the one-time gain is not worth
+the permanent loss.
+
+The theorem is called "folk" because it was a piece of common knowledge among
+game theorists in the 1950s before anyone published a proof. Later authors
+supplied careful versions. Early versions concerned Nash equilibrium, where
+punishments need not be credible. Stronger versions, called perfect folk
+theorems, require equilibrium after every history, so the punishments themselves
+must be worth carrying out. Fudenberg and Maskin showed in 1986 that this still
+works when there are two players, or when the set of feasible payoffs is rich
+enough in a technical sense called full dimensionality.
+
+The theorem is both good and bad news. The good news is that cooperative
+outcomes are possible without contracts. The bad news is that nearly everything
+is possible, so the theory loses predictive power: it can explain cooperation, but
+it cannot by itself say which outcome a group will reach. It also does not mean
+that people will cooperate; it says only that cooperation can be an equilibrium.
+Choosing among the many equilibria needs further ideas, such as focal points
+(Chapter II) or evolutionary arguments (the entries on evolution in this
+chapter).
+
+Finally, the usual statement assumes that every player observes everyone's past
+actions perfectly and remembers all of it. Variants exist for noisy or private
+observation, and some results show that the abundance of equilibria can shrink
+when monitoring is poor or when there are many players.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+By the 1950s it was clear that repetition made cooperation possible in the
+Prisoner's Dilemma. Theorists wanted to know the full set of outcomes that could
+arise at equilibrium in a repeated game and to link it to the cooperative theory
+of games (Chapter VI). Aumann's 1959 work connected equilibrium behaviour in the
+repeated game to cooperative outcomes of the one-shot game, and later work
+asked the same question for equilibria that survive after every history.
+
+4. HISTORY
+- Folklore: the result circulated informally among game theorists in the 1950s
+  before a published proof (source 9, SECONDARY). A survey of Aumann's work by
+  Sorin notes that ideas related to the folk theorem appear in several places
+  before Aumann's 1959 paper, for example in Luce and Raiffa's book Games and
+  Decisions (1957) (source 6).
+- Aumann (1959): Robert Aumann, "Acceptable Points in General Cooperative
+  n-Person Games", in Contributions to the Theory of Games IV, Annals of
+  Mathematics Studies 40, Princeton University Press, 1959, pp. 287-324. His
+  Nobel biography describes it as perhaps the first rigorous treatment of
+  repeated games with some generality: the strong equilibrium payoffs of a
+  repeated game coincide with the beta-core payoffs of the one-shot game
+  (sources 1, 7). Neyman's survey notes that applying the same method to Nash
+  equilibrium gives essentially the Folk Theorem for supergames: Nash equilibrium
+  payoffs of the supergame equal the feasible and individually rational payoffs
+  of the stage game (source 8).
+- Friedman (1971): James Friedman's theorem concerns certain subgame perfect
+  equilibria of the discounted infinitely repeated game and strengthens the Nash
+  version (source 9, SECONDARY).
+- Perfect folk theorem without discounting: Aumann and Shapley, with Rubinstein
+  independently (Rubinstein's report dates from 1976 at the Hebrew University of
+  Jerusalem), proved that the equilibrium payoffs and the perfect equilibrium
+  payoffs of the undiscounted supergame coincide (sources 8, 10).
+- Fudenberg and Maskin (1986): "The Folk Theorem in Repeated Games with
+  Discounting or with Incomplete Information", Econometrica 54(3), 533-554. Their
+  abstract states that when either there are only two players or a full
+  dimensionality condition holds, any individually rational payoff of a one-shot
+  game of complete information can arise in a perfect equilibrium of the
+  infinitely repeated game if the players are sufficiently patient; they also
+  allow mixed strategies in defining individually rational payoffs and give an
+  incomplete-information version (sources 2, 3).
+- Later work: folk theorems with imperfect public monitoring (Fudenberg, Levine
+  and Maskin, 1994) and anti-folk results for private monitoring and many
+  players (sources 11, 12).
+- Originator versus popularizer: the result has no single originator; Aumann
+  (1959) gave the first general rigorous treatment, and Friedman (1971), Aumann and
+  Shapley, Rubinstein, and Fudenberg and Maskin (1986) supplied the perfect and
+  discounted versions. Textbooks are the main popularizers.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single equation; the framework is the repeated game with discounting
+from [IV.1], plus two sets defined from the stage game G (definitions as in UCSD
+lecture notes by Ali, source 4).
+Symbols:
+   u(a)       the payoff vector (u_1(a), ..., u_n(a)) when action profile a is played
+   F          the set { u(a) : a in A } of stage payoff vectors
+   F-hat      the convex hull of F: all weighted averages of stage payoff vectors
+              (the feasible payoffs)
+   v-low_i    player i's minmax value, the smallest payoff the others can hold i to
+              when i responds optimally; in pure actions
+              v-low_i = min over a_-i of ( max over a_i of u_i(a_i, a_-i) )
+   F*         the feasible and strictly individually rational payoffs:
+              F* = { v in F-hat : v_i > v-low_i for every player i }
+   delta      the common discount factor
+   (1 - delta) * sum of delta^(t-1) u_i(a^t)   the average discounted payoff
+Folk Theorem (Fudenberg and Maskin, 1986, as stated in their abstract, source 2):
+assume either two players or full dimensionality (the feasible set F-hat has
+dimension equal to the number of players). Then for every payoff vector v in F*
+there is a discount factor delta-bar < 1 such that for every delta >= delta-bar the
+repeated game has a subgame perfect equilibrium whose average discounted payoff
+is v. (Fudenberg and Maskin's paper proves a close version that allows mixed
+minmax punishments and requires approximating v; the statement above is the
+standard form given in the textbook literature.)
+Proof sketch for the Nash-equilibrium version (a standard argument): fix a path
+of action profiles whose time-average payoff is v. Prescribe that if any player i
+deviates, all others minmax i for ever. A deviation gives at most a one-period
+gain, followed by a payoff of v-low_i per period. Because v_i > v-low_i, the loss
+exceeds the gain once delta is close enough to 1. The perfect version replaces
+the permanent minmax by finite punishments followed by rewards to the punishers,
+so that carrying out the punishment is itself optimal; this is where full
+dimensionality is used.
+Assumptions: perfect monitoring of all past actions, unbounded recall, complete
+information, a common discount factor close to 1, and (for the perfect version)
+two players or full dimensionality.
+
+Fully worked numerical example (invented target; the stage game is the one in
+[IV.1], with a computed check).
+Stage payoffs (row, column): (C,C) = (3,3); (C,D) = (0,5); (D,C) = (5,0);
+(D,D) = (1,1). Minmax values: when the others play D, a player's best reply is D
+and earns 1, so v-low_row = v-low_column = 1.
+Target payoff v = (4, 1.5). It is feasible: alternate (D,C) with (C,C). The row
+player gets 5 and 3, average 4; the column player gets 0 and 3, average 1.5. Both
+averages exceed 1, so v is in F*.
+Punishment: if anyone deviates, both play (D,D) for ever. This is a stage-game
+equilibrium, so it is credible.
+Check each player's incentive, with the path starting in an odd period with
+(D,C):
+ - Column player in an odd period (payoff 0 on the path): staying gives
+   3*delta/(1 - delta^2); deviating to D gives 1 now and 1 for ever, 1/(1 - delta).
+   Staying is at least as good when delta >= 1/2.
+ - Column player in an even period (payoff 3 on the path): staying gives
+   3/(1 - delta^2); deviating to D gives 5 now, then 1 for ever, 5 + delta/(1 - delta).
+   Staying is at least as good when 4*delta^2 - delta - 2 >= 0, that is
+   delta >= (1 + sqrt(33))/8, about 0.843.
+ - Row player in an even period (payoff 3 on the path): staying gives
+   (3 + 5*delta)/(1 - delta^2); deviating gives 5 + delta/(1 - delta). Staying is at
+   least as good when 2*delta^2 + 2*delta - 1 >= 0, that is delta >= (sqrt(3) - 1)/2,
+   about 0.366. In an odd period the row player already earns the maximum, 5.
+The binding condition is 0.843. Numerical check: at delta = 0.84 the column
+player's values in an even period are 10.19 (stay) and 10.25 (deviate), so the
+pattern fails; at delta = 0.85 they are 10.81 and 10.67, so it holds. Hence the
+target (4, 1.5) is an equilibrium average payoff once delta >= 0.843, which is
+more patience than the 0.5 needed for plain cooperation.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life (partners). DOCUMENTED teaching example.
+ Where taught: MIT 14.126 Game Theory (Spring 2024), lectures 5-6 on repeated
+ games, which open with a partnership game: two players each choose Effort or
+ Shirk, with payoffs (E,E) = (2,2), (E,S) = (-1,3), (S,E) = (3,-1), (S,S) = (0,0)
+ (source 5).
+ Situation: two partners in a small project each decide every period whether to
+ work hard or slack. Players: the two partners. Choices: Effort or Shirk.
+ Incentives: the payoffs above.
+ How the theory explains it: each partner's minmax value is 0, since the other
+ can respond to effort with shirking. Every feasible payoff pair above (0,0), such
+ as (2,2) or a rota in which one partner earns more, can be sustained if they are
+ patient. The course notes say a folk theorem holds when such feasible and
+ individually rational payoffs can be approximated as the discount factor tends to
+ 1.
+
+Example 2 - Business. ILLUSTRATIVE scenario on a DOCUMENTED application.
+ Documented application: the same MIT 14.126 lectures list the study of collusion
+ among firms in industrial organisation as a main use of repeated games
+ (source 5). The scenario below is invented.
+ Situation: two rival firms sell the same product in a town and set prices every
+ week. If either undercuts, the other responds by cutting prices for good, which
+ yields the price-war profit. Players: the two firms. Choices: hold the high price
+ or undercut. Incentives: high-price profits exceed price-war profits, and
+ undercutting earns a one-week gain.
+ How the theory explains it: the price-war profit is the minmax value. Any split
+ of profits that gives each firm more than the price-war profit can be sustained if
+ the firms are patient. The theorem therefore explains why tacit cooperation is
+ possible, and also why it cannot say which split the firms will pick.
+
+Example 3 - Technology. DOCUMENTED research setting.
+ Where published: the arXiv paper "The Bounds of Algorithmic Collusion:
+ Q-learning, Gradient Learning, and the Folk Theorem" (arXiv:2411.12725), which
+ studies learning algorithms and the Folk Theorem (source 13). The passage read
+ recalls the Folk Theorem's two key assumptions, perfect monitoring and unbounded
+ recall, and the set of feasible and strictly individually rational payoffs; the
+ paper's own findings are not stated here.
+ Situation: pricing algorithms that learn from repeated play with competitors.
+ Players: the firms' algorithms. Choices: prices. Incentives: profit.
+ How the theory explains it: the Folk Theorem gives the set of payoff outcomes
+ that could be sustained by equilibrium behaviour in a repeated market, which is
+ the benchmark against which learning algorithms' outcomes are judged.
+
+7. RELATIONSHIPS
+Generalises: Repeated Games ([IV.1]) by characterising all sustainable payoffs.
+Generalised by: folk theorems with imperfect public monitoring, incomplete
+information and finite horizons with several stage equilibria.
+Differs from nearby theories: Tit for Tat ([IV.3]) is one specific strategy, while
+the Folk Theorem describes the whole set of equilibrium payoffs; Focal Points
+(Chapter II) are a way to select among the many equilibria it allows; the Core and
+other cooperative solutions (Chapter VI) are linked to it by Aumann's 1959
+result on strong equilibrium.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- It describes what is possible at equilibrium, not what will happen: with so many
+  equilibria, predictions are weak (source 12).
+- It needs patient players, perfect monitoring and good memory; with imperfect or
+  private monitoring and many players the set of equilibria can shrink (source 12).
+- Computing such equilibria can be hard: a computer-science paper shows that
+  finding Nash equilibria of (k + 1)-player infinitely repeated games is as hard as
+  finding them in k-player one-shot games, which is hard in a technical sense
+  (source 14).
+- "Folk" refers to its origin as unpublished common knowledge, not to its being informal.
+- The Nash version allows non-credible threats; only the perfect versions require
+  punishments to be carried out in every subgame.
+
+9. SOURCES
+ 1. Aumann, R. J. Acceptable points in general cooperative n-person games. In
+    Contributions to the Theory of Games IV (Annals of Mathematics Studies 40),
+    Princeton University Press, 1959, pp. 287-324. Cited in
+    https://scholars.huji.ac.il/sites/default/files/abrahamn/files/aumann.pdf
+    [PRIMARY]
+ 2. Fudenberg, D. and Maskin, E. The Folk Theorem in Repeated Games with
+    Discounting or with Incomplete Information. Econometrica 54(3), 1986,
+    533-554. https://jmvidal.cse.sc.edu/library/fudenberg86a.pdf [PRIMARY]
+ 3. Econometric Society record of the same paper.
+    https://www.econometricsociety.org/publications/econometrica/1986/05/01/folk-theorem-repeated-games-discounting-or-incomplete
+    [PRIMARY bibliographic record]
+ 4. Ali, S. N. Notes for Economics 200c (UCSD), repeated games with perfect
+    monitoring. https://econweb.ucsd.edu/~jsobel/200C12/Ali_Notes.pdf
+    [PRIMARY course material]
+ 5. Wolitzky, A. MIT 14.126 Game Theory, Spring 2024, lectures 5-6, repeated games
+    with public monitoring.
+    https://www.ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_lecture_5-6_repeated_games.pdf
+    [PRIMARY course material]
+ 6. Sorin, S. Repeated games (essay on Aumann's contributions).
+    https://perso.imj-prg.fr/sylvain-sorin/wp-content/uploads/sites/11/2024/01/23.Aumann.REco_.pdf
+    [SECONDARY]
+ 7. Aumann, R. J. Nobel Prize biographical note.
+    https://nobelprize.org/prizes/economic-sciences/2005/aumann/biographical/
+    [PRIMARY]
+ 8. Neyman, A. Robert J. Aumann, DMV-Mitteilungen 14 (2006) 13.
+    https://www.degruyterbrill.com/document/doi/10.1515/dmvm-2006-0009/pdf
+    [SECONDARY]
+ 9. Wikipedia, Folk theorem (game theory) (guide only).
+    https://en.wikipedia.org/wiki/Folk_theorem_(game_theory) [SECONDARY]
+10. Rubinstein, A. Equilibrium in supergames, Research Memorandum RM-26, Hebrew
+    University of Jerusalem, 1976 (cited in source 8); published version in
+    N. Megiddo (ed.), Essays in Game Theory, Springer, 1994.
+    https://doi.org/10.1007/978-1-4612-2648-2_2 [PRIMARY]
+11. Fudenberg, D. On the dispensability of public randomization in discounted
+    repeated games. Journal of Economic Theory 53 (1991) 428-438.
+    https://maskin.scholars.harvard.edu/resource/pdf-54 [PRIMARY]
+12. "An Anti-Folk Theorem for Large Repeated Games with Imperfect Monitoring"
+    (arXiv:1402.2801). https://arxiv.org/pdf/1402.2801 [SECONDARY]
+13. "The Bounds of Algorithmic Collusion; Q-learning, Gradient Learning, and the
+    Folk Theorem" (arXiv:2411.12725). https://arxiv.org/pdf/2411.12725
+    [SECONDARY]
+14. "The Myth of the Folk Theorem", Association for Computing Machinery.
+    https://www.microsoft.com/en-us/research/?p=317225 [SECONDARY]
+
+================================================================================
+[IV.3] AXELROD'S TOURNAMENTS AND TIT FOR TAT (reciprocity; iterated Prisoner's Dilemma tournaments)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Tit for Tat is the strategy of cooperating on the first move and then copying the
+other player's previous move, and it won both of Robert Axelrod's computer
+tournaments for the repeated Prisoner's Dilemma.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The two previous entries asked which outcomes can be sustained in a repeated game.
+Axelrod asked a more practical question: what is a good way to play? In the late
+1970s he invited experts to submit computer programs for the repeated Prisoner's
+Dilemma and ran them against each other in a round-robin tournament, in which every
+program plays every other program. Each program had to decide, round after round,
+whether to cooperate or defect, using only the history of the game so far.
+
+The first tournament had 14 entries plus one more program that chose at
+random. Many were clever and complicated. The winner was the simplest of them all,
+Tit for Tat, submitted by the psychologist Anatol Rapoport. Axelrod then published
+the results, invited new entries, and received 62 entries from six countries. Many
+tried to beat Tit for Tat, and Rapoport submitted it again. It won again.
+
+Tit for Tat is easy to state. On the first move it cooperates. On every later move
+it does whatever the other player did on the previous move. If the other player
+cooperated, it cooperates; if the other defected, it defects once in return and
+then goes back to copying. Axelrod summarised its success by four properties: it
+is nice, because it is never the first to defect; retaliatory, because it answers
+a defection immediately; forgiving, because it returns to cooperation as soon as
+the other does; and clear, because its pattern is easy for the other player to
+recognise and respond to.
+
+Why does a strategy that never beats any single opponent win a tournament? Because
+a tournament adds up scores across all opponents. Tit for Tat gets the high
+cooperative payoff with every opponent who is willing to cooperate, and it loses
+very little against those who are not, since it is never taken advantage of for
+more than one round at a time. More aggressive programs often did well against
+weak opponents but did badly against each other and against programs that
+retaliated.
+
+Axelrod then showed, in later work and in his 1984 book The Evolution of
+Cooperation, that these lessons extend beyond computers. Cooperation based on
+reciprocity can emerge among self-interested players without a central authority
+and without friendship, provided they expect to meet again. He illustrated this
+with the "live and let live" system in the trenches of the First World War, and
+with biological examples.
+
+The result must be read with care. Tit for Tat's victory depends on the other
+programs in the field and on how success is measured. Later researchers found that
+if the tournament is designed differently, other strategies can win. It also copes
+badly with mistakes: if one move is accidentally misread, two Tit for Tat players
+can fall into an endless cycle of mutual retaliation. A later strategy called
+Pavlov, or win-stay, lose-shift, repeats its previous move after a good payoff and
+switches after a bad one, and it can repair such errors. And Tit for Tat is not
+evolutionarily stable in the technical sense explained in the evolution entries
+of this chapter.
+
+The lasting message is not that Tit for Tat is the best strategy but that simple,
+reciprocal, readable behaviour can sustain cooperation, and that this can be tested
+by experiment and computer simulation rather than only argued in theory.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The theory of repeated games ([IV.1], [IV.2]) shows that many equilibria exist but
+does not say which strategies work well against the many strategies real players
+use. Axelrod wanted an empirical answer: how should one play the iterated Prisoner's
+Dilemma, a partly competitive and partly cooperative setting? His 1980 article
+describes itself as a primer on how to play the game effectively.
+
+4. HISTORY
+- Antecedents: Tit for Tat had been studied before the tournaments by Anatol
+  Rapoport and Albert Chammah in their book on the Prisoner's Dilemma, and by
+  Stuart Oskamp and others, as noted in a critical re-analysis of the tournaments
+  (source 4, SECONDARY).
+- First tournament: in 1979 Axelrod invited scientists from several disciplines to
+  enter a round-robin tournament. The 14 entries and a random strategy were paired
+  with each other. Tit for Tat, submitted by Rapoport, had the highest average score
+  (sources 3, 4, 5). One secondary source reports that each match lasted 200 moves
+  (source 7, SECONDARY).
+- Publications: Robert Axelrod, "Effective Choice in the Prisoner's Dilemma",
+  Journal of Conflict Resolution 24(1), 1980, 3-25, DOI 10.1177/002200278002400101
+  (source 1); and "More Effective Choice in the Prisoner's Dilemma", Journal of
+  Conflict Resolution 24(3), 1980, 379-403, DOI 10.1177/002200278002400301, which
+  reports the second round with 62 entrants who could draw on the first round's
+  lessons (source 2). A 2025 reproduction by Vincent Knight lists 63 strategies in
+  the second tournament, so counts differ slightly between sources (source 8).
+- Book: Robert Axelrod, The Evolution of Cooperation, Basic Books, 1984. Its
+  chapters include "The Success of TIT FOR TAT in Computer Tournaments", "The
+  Chronology of Cooperation" and "The Live-and-Let-Live System in Trench Warfare in
+  World War I" (source 5). The theoretical results on initial viability,
+  robustness and stability appeared in the American Political Science Review in
+  1981, and a joint paper with the biologist William Hamilton in Science in 1981
+  (source 5).
+- Later developments: Martin Nowak and Karl Sigmund, "A strategy of win-stay,
+  lose-shift that outperforms tit-for-tat in the Prisoner's Dilemma game", Nature
+  364 (1 July 1993) 56-58, DOI 10.1038/364056a0, report in evolutionary simulations
+  that Pavlov can correct occasional mistakes and exploit unconditional cooperators
+  (source 9). Imhof, Fudenberg and Nowak analyse four strategies in finite
+  populations and find that win-stay, lose-shift, not Tit for Tat, is selected when
+  cooperation is valuable enough (source 10). Wedekind and Milinski ran experiments
+  with humans in 1996 and found that about 30 per cent adopted a Generous
+  Tit-for-Tat-like strategy and about 70 per cent a Pavlovian one (source 11).
+- Disputed points: the name of the winner is not disputed, but whether Tit for Tat is
+  a general-purpose best strategy is. A re-analysis argues that its efficacy depends
+  on the design of the tournament, the success criterion and the field (source 4).
+  Axelrod's reading of the trench warfare case as a Prisoner's Dilemma is disputed
+  by Joanne Gowa and Andrew Gelman (source 12, SECONDARY).
+- Originator versus popularizer: Rapoport originated the Tit for Tat strategy as an
+  entry; Axelrod ran the tournaments, named and analysed the strategy and popularised
+  it through his book.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: the infinitely or finitely repeated Prisoner's Dilemma of [IV.1], with
+stage payoffs T (temptation), R (reward), P (punishment), S (sucker's payoff),
+T > R > P > S and R > (T + S)/2 (the last condition, stated in source 10, ensures
+that taking turns exploiting each other is worse than steady cooperation).
+Tit for Tat (TFT): a_1 = C, and a_t = o_(t-1) for t >= 2, where a_t is the player's
+action in round t and o_t is the opponent's action in round t.
+Win-stay, lose-shift (Pavlov): repeat the last move if the last payoff was R or T;
+switch if it was P or S (rule as given in source 10).
+Condition for TFT as an equilibrium against TFT (derived here; Osborne's chapter 14
+states the threshold 1/2 for its own payoffs, source 13):
+   Deviating once to D and returning to C gives T + delta*S + delta^2*R + ...,
+   against R + delta*R + delta^2*R + ... for cooperating. TFT is a best reply only
+   if delta >= (T - R)/(R - S).
+   Deviating to defect for ever gives T + delta*P/(1 - delta), against R/(1 - delta),
+   which needs delta >= (T - R)/(T - P).
+   Both conditions must hold: delta >= max{ (T - R)/(R - S), (T - R)/(T - P) }.
+Axelrod's tournament results, in words: in the first tournament the highest average
+score was attained by Tit for Tat; in the second round it won again (source 3,
+Axelrod's own account).
+Noise: in the presence of noise in an infinitely repeated game, the expected payoff
+per round for TFT against TFT is only (R + S + T + P)/4 (source 10).
+Assumptions: repeated play with a known payoff matrix, memory of one round, and no
+noise unless stated.
+
+Fully worked numerical example (a small tournament invented for illustration; every
+score is computed by simulation and by hand).
+Payoffs: T = 5, R = 3, P = 1, S = 0. Each pair plays 200 rounds; each program also
+plays a copy of itself, counted once. The field has five programs: TFT; Grim
+(cooperate until the other defects, then defect for ever); Always Cooperate;
+Always Defect; and Suspicious Tit for Tat (defects first, then copies).
+Head-to-head scores over 200 rounds for TFT: against another TFT, 600 each (200
+rounds of 3); against Always Defect, 199 for TFT and 204 for Always Defect (TFT is
+exploited in round 1 only: 0 then 199 rounds of 1, while the defector gets 5 then 199);
+against Always Cooperate, 600 each; against Grim, 600 each; against Suspicious Tit
+for Tat, 500 each (the two lock into alternating defection after the first round).
+Totals over the whole round-robin: TFT 2499, Always Cooperate 2397, Grim 2202,
+Always Defect 1808, Suspicious Tit for Tat 1705. Tit for Tat wins even though it
+never scores more than its opponent in any single pairing.
+Change the field and the winner changes. With only three programs (TFT, Always
+Cooperate, Always Defect) the totals are Always Defect 1404, TFT 1399, Always
+Cooperate 1200: the exploitable Always Cooperate player feeds Always Defect. This
+shows why Tit for Tat's victory depends on the field.
+Equilibrium check for the same payoffs: the thresholds are (5 - 3)/(3 - 0) = 2/3 and
+(5 - 3)/(5 - 1) = 1/2, so TFT is an equilibrium against itself if delta >= 2/3. A
+dynamic-programming check of the best reply to TFT confirms it: at delta = 0.66 the
+best reply to TFT is worth 8.859 against 8.824 for steady cooperation, so it
+deviates; at delta = 0.67 both equal 9.091.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life (family). DOCUMENTED popular source, ILLUSTRATIVE scenario.
+ Where published: Scientific American, "Game Theory for Parents"
+ (https://www.scientificamerican.com/article/game-theory-for-parents/) (source 14).
+ The article describes the repeated Prisoner's Dilemma, retells Axelrod's tournaments
+ including the 14 first entries and the 62 second entries, and applies Tit for Tat to
+ children's everyday dilemmas such as tidying up toys.
+ Situation: two siblings share a playroom and each decides each day whether to put
+ away both sets of toys. Players: the two children. Choices: tidy or not. Incentives:
+ each prefers the other to do the work, but both prefer a tidy room to a messy one.
+ How the theory explains it: because they meet again every day, a rule such as "I
+ tidy if you tidied yesterday" can sustain cooperation; the scenario is invented, the
+ article supports the use of the idea.
+
+Example 2 - History (First World War trenches). DOCUMENTED, with a published dispute.
+ Where published: Axelrod, The Evolution of Cooperation, chapter 4 (excerpt at
+ https://ee.stanford.edu/~hellman/Breakthrough/book/chapters/axelrod.html and
+ https://www.gwern.net/docs/economics/1984-axelrod-theevolutionofcooperation-ch4-theliveandletlivesysteminwwi.html)
+ (sources 5, 15), based on the sociologist Tony Ashworth's study of diaries, letters
+ and reminiscences of soldiers (source 15).
+ Situation: on the Western Front the same small units faced each other for long
+ periods. Players: opposing front-line units. Choices: shoot to kill or show restraint.
+ Incentives: at the national level the war was close to zero-sum, but locally mutual
+ restraint was preferred to mutual punishment.
+ How the theory explains it: Axelrod argues that the stable, repeated contact between
+ the same small units supported reciprocal restraint, which he links to Tit for Tat,
+ and that this shows friendship is not needed for cooperation. Gowa and Gelman
+ dispute that the Prisoner's Dilemma assumptions hold in this case (source 12).
+
+Example 3 - Technology (computer tournaments and their revival). DOCUMENTED.
+ Where published: Axelrod's two tournaments (sources 1, 2) and Vincent Knight's 2025
+ paper "Reviving, reproducing, and revisiting Axelrod's second tournament"
+ (arXiv:2510.15438), which reproduces the second tournament from the historical
+ implementations and preserves them in the Axelrod-Python library (source 8).
+ Situation: programs submitted by researchers play each other repeatedly. Players:
+ the programs. Choices: cooperate or defect each round. Incentives: the average score.
+ How the theory explains it: Tit for Tat's combination of niceness, retaliation,
+ forgiveness and clarity earned it the top place in both original rounds. The 2025
+ paper offers a contemporary reassessment; its findings are not
+ stated here.
+
+7. RELATIONSHIPS
+Generalises: nothing; it is a specific strategy and an experimental method.
+Generalised by: win-stay, lose-shift and Generous Tit for Tat, which cope with noise;
+evolutionary models of strategies ([IV.7]-[IV.9]), where Tit for Tat is tested in
+populations.
+Differs from nearby theories: Repeated Games ([IV.1]) and the Folk Theorem ([IV.2])
+say which strategy profiles are equilibria; this entry reports how particular
+strategies performed. The Prisoner's Dilemma (Chapter III) is the stage game;
+Evolutionarily Stable Strategy ([IV.8]) is the stability concept that Tit for Tat
+fails in its basic form.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Winning a tournament does not mean beating every opponent: Tit for Tat never
+  outscores any opponent in a pairing.
+- Its success depends on the field of opponents and the scoring criterion (source 4).
+- It does poorly with errors: under noise two TFT players average only
+  (R + S + T + P)/4 per round (source 10).
+- It is not evolutionarily stable (source 7; Boyd and Lorberbaum showed that no pure
+  strategy is evolutionarily stable in the repeated Prisoner's Dilemma, a paper listed
+  in source 16).
+- The trench warfare reading is contested (source 12).
+- "Nice" in Axelrod's sense means never defecting first; it does not mean unconditional
+  kindness.
+
+9. SOURCES
+ 1. Axelrod, R. Effective Choice in the Prisoner's Dilemma. Journal of Conflict
+    Resolution 24(1) (1980) 3-25. https://econpapers.repec.org/RePEc:sae:jocore:v:24:y:1980:i:1:p:3-25
+    [PRIMARY]
+ 2. Axelrod, R. More Effective Choice in the Prisoner's Dilemma. Journal of Conflict
+    Resolution 24(3) (1980) 379-403. https://doi.org/10.1177/002200278002400301
+    [PRIMARY]
+ 3. Axelrod, R. The Evolution of Strategies in the Iterated Prisoner's Dilemma
+    (chapter adapted from his work).
+    https://public.websites.umich.edu/~axe/research/Evolving.pdf [PRIMARY]
+ 4. Re-analysis of the first tournament (open-access article).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC4520619 [SECONDARY]
+ 5. Axelrod, R. The Evolution of Cooperation. Basic Books, 1984 (front matter and
+    contents). https://edisciplinas.usp.br/mod/resource/view.php?id=5226351
+    [PRIMARY]
+ 6. Axelrod, R. The Evolution of Cooperation (excerpt, Stanford).
+    https://ee.stanford.edu/~hellman/Breakthrough/book/chapters/axelrod.html
+    [PRIMARY]
+ 7. Polytechnic University of Turin working paper on the iterated Prisoner's Dilemma.
+    https://iris.polito.it/bitstream/11583/2464583/1/open.pdf [SECONDARY]
+ 8. Knight, V. Reviving, reproducing, and revisiting Axelrod's second tournament
+    (arXiv:2510.15438). https://arxiv.org/html/2510.15438v1 [SECONDARY]
+ 9. Nowak, M. and Sigmund, K. A strategy of win-stay, lose-shift that outperforms
+    tit-for-tat in the Prisoner's Dilemma game. Nature 364 (1993) 56-58.
+    https://pubmed.ncbi.nlm.nih.gov/8316296/ [PRIMARY]
+10. Imhof, L. A., Fudenberg, D. and Nowak, M. A. Tit-for-tat or win-stay, lose-shift?
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568 [PRIMARY]
+11. Wedekind, C. and Milinski, M. Human cooperation in the simultaneous and the
+    alternating Prisoner's Dilemma: Pavlov versus Generous Tit-for-Tat. PNAS 93(7)
+    (1996) 2686-2689. https://pmc.ncbi.nlm.nih.gov/articles/PMC39691 [PRIMARY]
+12. Wikipedia, Live and let live (World War I) (guide only; reports the Gowa and
+    Gelman objections). https://en.wikipedia.org/wiki/Live_and_let_live_(World_War_I)
+    [SECONDARY]
+13. Osborne, M. J. An Introduction to Game Theory, chapter 14 (handout).
+    https://sites.math.northwestern.edu/~clark/364/handouts/osborne14.pdf
+    [PRIMARY textbook material]
+14. Scientific American, Game Theory for Parents.
+    https://www.scientificamerican.com/article/game-theory-for-parents/ [SECONDARY]
+15. Axelrod, R. The Live-and-Let-Live System in Trench Warfare in World War I
+    (chapter excerpt).
+    https://www.gwern.net/docs/economics/1984-axelrod-theevolutionofcooperation-ch4-theliveandletlivesysteminwwi.html
+    [PRIMARY]
+16. Sage article reference list including Boyd and Lorberbaum (1987), Nature 327,
+    58-59. https://journals.sagepub.com/doi/full/10.1177/0022002795039003003
+    [SECONDARY]
+
+================================================================================
+[IV.4] DYNAMIC GAMES (differential games; stock-flow games; games with a state)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A dynamic game is a game in which there is a changing situation, called the state,
+that is shaped by the players' choices, so that what you do today alters the
+options and payoffs available tomorrow.
+
+2. PLAIN-LANGUAGE EXPLANATION
+In a repeated game the stage game stays the same every period; only the
+history changes. Many real situations are different, because the situation itself
+changes with what the players do. A fishing ground has a stock of fish. If two
+fleets catch a lot this season, there are fewer fish next season and the catch
+will be smaller. A country that emits a lot of pollution into a lake changes the
+state of the lake. A company that invests today has more capacity tomorrow. In
+each case there is a state variable, a number or set of numbers that summarises
+the situation, and a rule saying how the next state follows from the current state
+and the players' actions.
+
+A dynamic game therefore has four ingredients. First, the state, such as the fish
+stock. Second, the actions each player can take in each period, such as how
+much to catch. Third, a transition rule that gives next period's state from this
+period's state and the actions. Fourth, a payoff, such as the profit from the
+catch, added up over time with a discount factor that makes the future count a
+little less than the present.
+
+The important question in a dynamic game is what information a strategy may use.
+There are two main answers. An open-loop strategy depends only on time: each
+player commits at the start to a whole schedule of actions, perhaps because the
+state is hard to observe or because an agreement fixes the plan. A feedback or
+Markov strategy depends on the current state: each player looks at the fish stock
+now and decides how much to catch. When the players can observe the state, the
+feedback version is more natural, because each player then takes into account that
+the others will also react to the state. An equilibrium made of feedback
+strategies that is also an equilibrium after every possible history is called a
+Markov perfect equilibrium; a standard definition is a subgame perfect equilibrium
+in which all players use Markov strategies, meaning that the past matters only
+through the current state.
+
+How are such games solved? Think backward, as in the entry on subgame perfection.
+Each player's problem, given the others' rules, is a planning problem. The tool for
+planning problems with a state is dynamic programming: define the value of being
+in a state as the best total payoff from then on, and require that today's choice
+maximises today's payoff plus the discounted value of the state it leads to. For a
+game, each player's value function must satisfy this relation when the others play
+their equilibrium rules. In continuous time the same idea gives the games that Rufus
+Isaacs called differential games.
+
+The key lesson is that dynamic games often produce overuse of shared resources.
+Each player ignores that its catch lowers the stock for the others, and the rivals'
+reactions can make each player take more today. This is the tragedy of the commons
+in a dynamic setting. The worked example below computes this effect.
+
+Differential games began with military problems. Isaacs studied pursuit and evasion:
+a pursuer tries to catch an evader, who tries to escape, and the state is their
+positions. Later, economists applied the same tools to fisheries, pollution,
+investment and oligopoly. The vocabulary of these fields differs, but the core
+structure is the same: a state, actions, a transition rule and a discounted payoff.
+
+Two cautions apply. First, results depend on the information assumed: open-loop and
+feedback equilibria can differ, and some games have many equilibria. Second, dynamic
+games are harder to solve than repeated games, so models are often chosen because
+they can be solved in closed form, as in the fishery example.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Static games cannot represent conflicts in which the situation changes with play.
+Military pursuit and evasion was the first case: Isaacs, working at the RAND
+Corporation from 1948 until winter 1954-55, developed the theory of dynamic games for
+two-player zero-sum pursuit-evasion problems, and his ideas already included early
+forms of the maximum principle, dynamic programming and backward analysis (source 1,
+SECONDARY abstract of a history article). Economists later needed models of
+resources and investment in which today's choices change tomorrow's state.
+
+4. HISTORY
+- Rufus Isaacs: at RAND from 1948 to winter 1954-55, he investigated two-player
+  zero-sum dynamic games of the pursuit-evasion type. His work was classified and
+  was published only in internal RAND papers and memoranda until his book (sources 1,
+  2). The book is Differential Games: A Mathematical Theory with Applications to
+  Warfare and Pursuit, Control and Optimization, John Wiley and Sons, 1965
+  (sources 2, 3). One of the first games analysed was the "homicidal chauffeur"
+  game, and he also studied the lion-and-man problem (sources 3, 4).
+- Earlier use: a 1925 article by Charles F. Roos used differential games to study
+  competition, according to Wikipedia (source 3, SECONDARY).
+- Textbook: Tamer Basar and Geert Jan Olsder, Dynamic Noncooperative Game Theory
+  (first edition 1982; second edition SIAM 1998), became a widely used textbook;
+  initially the economics profession had little interest in differential games and
+  repeated games dominated the discussion on dynamic games (source 5).
+- Economics: David Levhari and Leonard Mirman, "The Great Fish War: An Example Using
+  a Dynamic Cournot-Nash Solution", Bell Journal of Economics 11(1), 1980, 322-334,
+  is described as the first explicit dynamic game formulation of the tragedy of the
+  commons (sources 6, 7). Engelbert Dockner, Steffen Jorgensen, Ngo Van Long and
+  Gerhard Sorger, Differential Games in Economics and Management Science, Cambridge
+  University Press, 2001, is a standard reference (source 3).
+- Markov perfect equilibrium: the concept was developed as a refinement of subgame
+  perfection (source 8) and is associated with Maskin and Tirole (2001), as cited in
+  lecture notes on dynamic public goods (source 9).
+- Disputed origin: no dispute about Isaacs's priority appears in the sources
+  consulted. The originator of the formal theory is Isaacs; the popularizer for
+  economics is the textbook by Basar and Olsder and the economics literature of the
+  1980s.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical form; the framework is optimal control theory extended
+to several players. A discrete-time version (as in Shum's lecture notes, source 10):
+Symbols:
+   x_t         the state in period t
+   a_(i,t)     player i's action in period t
+   f           the transition rule: x_(t+1) = f(x_t, a_(1,t), ..., a_(n,t))
+   u_i         player i's payoff in a period: u_i(x_t, a_t)
+   delta       the discount factor, 0 < delta < 1
+   s_i         player i's strategy; Markov (feedback) strategy: a_(i,t) = s_i(x_t)
+   V_i(x)      player i's value function: best total discounted payoff from state x
+Equilibrium requirement: for each player i, given the others' Markov strategies,
+   V_i(x) = max over a_i of [ u_i(x, a) + delta * V_i( f(x, a) ) ],
+with the maximiser equal to s_i(x). In words: today's choice must maximise today's
+payoff plus the discounted value of the state it creates. In continuous time the
+transition is a differential equation dx/dt = f(x, a_1, ..., a_n, t) and the
+maximum principle (for open-loop equilibria) or the Hamilton-Jacobi-Bellman equation
+(for Markovian equilibria) replaces the relation above (sources 11, 12).
+Existence and multiplicity depend on the model; nonlinear equilibria can exist even in
+linear-quadratic games (source 5).
+Assumptions: the state is observable (for feedback strategies), the transition rule
+and payoffs are known, and players use stationary strategies in the Markov case.
+
+Fully worked numerical example: the Levhari-Mirman fishery with two fleets (the
+model is from the cited paper; the closed form and numbers are derived and checked
+here by hand and by a numerical dynamic-programming check).
+Model: stock x_t of fish. Each period each of n = 2 fleets catches c_i; the
+remaining stock x_t - c_1 - c_2 grows to x_(t+1) = (x_t - c_1 - c_2)^alpha. Each fleet
+has utility ln c_i and discount factor beta. Take alpha = 0.5 and beta = 0.9, so
+alpha*beta = 0.45. Levhari and Mirman use logarithmic utility and a Cobb-Douglas
+(power) growth function (source 7).
+Step 1. Guess V_i(x) = A + B ln x. Fleet i maximises ln c_i + beta*B*alpha*ln(x - c_i
+- c_j) over c_i, where c_j is the rival's catch. The first-order condition is
+1/c_i = beta*B*alpha / (x - c_i - c_j).
+Step 2. In a symmetric equilibrium c_i = c_j = c, so c = (x - 2c)/(beta*B*alpha), which
+gives c = x/(2 + beta*B*alpha). Matching the coefficient of ln x in the value function
+gives B = 1 + beta*B*alpha, so B = 1/(1 - alpha*beta) = 1/0.55.
+Step 3. Substituting, each fleet's catch is c = x(1 - alpha*beta)/(n - (n - 1)*alpha*beta)
+= x * 0.55/1.55 = 0.3548 x. Total catch is 0.7097 x.
+Step 4. Compare with a planner who maximises the sum of the two fleets' utilities
+with equal shares: total catch (1 - alpha*beta) x = 0.55 x, so 0.275 x each.
+Step 5. Steady state. If total catch is a fraction s of the stock, then
+x_(t+1) = ((1 - s) x_t)^alpha, whose steady state with alpha = 0.5 is x* = 1 - s.
+Competition (s = 0.7097): x* = 0.2903. Cooperation (s = 0.55): x* = 0.45. The steady
+total catch is 0.7097 x 0.2903 = 0.206 under competition and 0.55 x 0.45 = 0.2475
+under cooperation.
+Numerical check: with the rival using c_j = 0.3548 x, a grid-based value iteration
+finds that fleet i's best catch at x = 0.5 is 35.5 per cent of the stock, against the
+analytic 35.48 per cent, so the formula is a mutual best response.
+Result: in the Markov perfect equilibrium the fleets overfish. The steady stock is
+about 35 per cent smaller than under cooperation, and the long-run catch is lower too.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Business and resources (fisheries). DOCUMENTED publication and
+ teaching topic.
+ Where published and taught: Levhari and Mirman (1980) (source 7), whose abstract
+ describes each participant's reaction depending on the stock of fish and not on
+ previous behaviour; an MIT 14.770 recitation (Fall 2017) lists "Exploitation of
+ Common Resources" as its first example of a Markov perfect equilibrium (source 8).
+ Situation: two fleets share a fishery. Players: the fleets. Choices: catch each
+ season. Incentives: log-utility from the catch; the stock grows after harvesting.
+ How the theory explains it: see the worked example: each fleet ignores the
+ externality, so the Markov perfect equilibrium has a smaller steady stock than
+ cooperation.
+
+Example 2 - Policy (pollution of a shared lake). DOCUMENTED survey.
+ Where published: Aart de Zeeuw, "A Crash Course in Differential Games and
+ Applications", Environmental and Resource Economics (2024), DOI
+ 10.1007/s10640-024-00844-3 (source 5). The survey reports that in a game of
+ international pollution control the open-loop equilibrium has a steady state closer
+ to the cooperative outcome than the linear Markov perfect equilibrium, because each
+ country emits more when it knows the others will respond to the state; and that for
+ a shallow lake with a polluted and a clean steady state, countries can be trapped
+ in the polluted area under open-loop strategies.
+ Situation: several countries emit into the same lake or atmosphere. Players: the
+ countries. Choices: emissions each year. Incentives: the benefit of production
+ against the damage from accumulated pollution.
+ How the theory explains it: the stock of pollution is the state; information about
+ the state changes how each country reacts, so open-loop and feedback equilibria
+ differ.
+
+Example 3 - History and technology (pursuit and evasion). DOCUMENTED history.
+ Where published: Isaacs (1965) and surveys of pursuit-evasion differential games
+ (sources 1-4, 13).
+ Situation: a pursuer tries to close the distance to an evader, as in the lion-and-man
+ problem or the homicidal chauffeur game. Players: pursuer and evader. Choices:
+ steering directions at each instant. Incentives: capture time or escape; one side's
+ gain is the other's loss (zero-sum).
+ How the theory explains it: the positions are the state; the solution constructs a
+ barrier surface in the state space that separates positions where the pursuer can
+ force capture from positions where the evader can escape (source 4, an IEEE
+ summary). The surveys apply this to aerospace and robotic systems (source 13).
+
+7. RELATIONSHIPS
+Generalises: Repeated Games ([IV.1]), where the state is just the history and the
+stage game never changes.
+Generalised by: Markov (Stochastic) Games ([IV.5]), which add chance to the state
+transition; mean field games (Chapter XIII) for very many players.
+Differs from nearby theories: subgame perfection (Chapter II) is the equilibrium
+concept used; the Folk Theorem ([IV.2]) concerns history-dependent strategies in
+fixed stage games, whereas Markov perfect equilibrium restricts strategies to depend
+only on the state.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Open-loop and feedback equilibria can differ, so the information structure must be
+  stated (source 5).
+- Multiple equilibria can occur, including nonlinear ones in linear-quadratic games
+  (source 5).
+- Markov perfect equilibrium declares the past irrelevant except through the state, a
+  strong refinement (source 8).
+- Closed-form solutions exist only for special model families, such as logarithmic
+  utility with power growth.
+- Commitment matters: an announced strategy may not be credible if players can deviate
+  (source 14).
+
+9. SOURCES
+ 1. Breitner, M. H. The Genesis of Differential Games in Light of Isaacs'
+    Contributions. Journal of Optimization Theory and Applications 124(3) (2005).
+    Abstract: https://www.proquest.com/docview/196599176 [SECONDARY]
+ 2. St Andrews MacTutor, reviews of Isaacs' Differential Games.
+    https://mathshistory.st-andrews.ac.uk/Extras/Isaacs_Differential_Games/
+    [SECONDARY]
+ 3. Wikipedia, Differential game (guide only).
+    https://en.wikipedia.org/wiki/Differential_game [SECONDARY]
+ 4. IEEE TechNav, Differential Games (summary of Isaacs's framework).
+    https://technav.ieee.org/topic/differential-games/ [SECONDARY]
+ 5. de Zeeuw, A. A Crash Course in Differential Games and Applications.
+    Environmental and Resource Economics (2024).
+    https://link.springer.com/content/pdf/10.1007/s10640-024-00844-3.pdf
+    [SECONDARY, survey]
+ 6. Mitra, T. and Sorger, G. Paper on an analytically tractable discrete-time dynamic
+    game of renewable resource extraction, Economic Theory (2014).
+    https://pages.nyu.edu/debraj/TapanMitra/Papers/Mitra-Sorger ET-2014.pdf
+    [SECONDARY]
+ 7. Levhari, D. and Mirman, L. The Great Fish War: An Example Using a Dynamic
+    Cournot-Nash Solution. Bell Journal of Economics 11(1) (1980) 322-334.
+    https://econpapers.repec.org/RePEc:rje:bellje:v:11:y:1980:i:spring:p:322-334
+    [PRIMARY]
+ 8. MIT 14.770 recitation 6 (Fall 2017), Markov Perfect Equilibrium.
+    https://ocw.tau.edu.ng/courses/economics/14-770-introduction-to-political-economy-fall-2017/recitations/MIT14_770F17_rec6.pdf
+    [PRIMARY course material]
+ 9. Georgiadis, G. and Powell, M. Lecture notes on the dynamic provision of public
+    goods (Northwestern Kellogg, 2019).
+    https://www.kellogg.northwestern.edu/faculty/georgiadis/PublicGoods_LectureNotes.pdf
+    [PRIMARY course material]
+10. Shum, M. Lecture notes: Introduction to dynamic oligopoly models (Caltech).
+    https://www.its.caltech.edu/~mshum/gradio/dynolig.pdf
+    [PRIMARY course material]
+11. Bressan, A. Noncooperative differential games: a tutorial (lecture notes).
+    https://stem.elearning.unipd.it/mod/resource/view.php?id=318200
+    [PRIMARY course material]
+12. Buratto, A. Differential games (lecture slides, University of Padua).
+    https://stem.elearning.unipd.it/mod/resource/view.php?id=274897
+    [PRIMARY course material]
+13. Weintraub, I., Pachter, M. and Garcia, E. An Introduction to Pursuit-evasion
+    Differential Games. arXiv:2003.05013. https://arxiv.org/pdf/2003.05013
+    [SECONDARY]
+14. Springer reference-work chapter on dynamic games (open-loop and feedback
+    information structures, commitment).
+    https://link.springer.com/10.1007/978-3-319-27335-8_3-2 [SECONDARY]
+
+================================================================================
+[IV.5] MARKOV (STOCHASTIC) GAMES (stochastic games; Markov games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A Markov (stochastic) game is a dynamic game in which chance also acts: the next
+state is drawn at random according to probabilities that depend only on the current
+state and the actions taken.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The previous entry described games in which a state, such as a fish stock, changes
+in response to the players. In many real situations the change is not fully
+determined. A football match has a state, perhaps who has the ball and where
+everyone stands, and whether a pass succeeds is partly luck. A firm that invests in
+research does not know whether the investment will succeed. A Markov game, also
+called a stochastic game, adds this randomness.
+
+The ingredients are as follows. There is a set of states, each describing the
+situation completely for decision purposes. In each state every player chooses an
+action; all choices are made at the same moment, so each state is like a small
+simultaneous game. The actions produce two things: a payoff to each player in this
+period, and a probability distribution over the next state. Finally there is a
+discount factor between 0 and 1 that makes later payoffs count a little less.
+
+The word "Markov" refers to a simplifying assumption: the chance of moving to
+any next state depends only on where you are now and on the current actions, not on
+how you got here. This keeps the model manageable. The same word appears in Markov
+decision processes, the standard model of a single decision-maker facing a changing,
+random environment. A Markov game with only one player is exactly such a process.
+A Markov game with only one state is exactly a repeated game, because the situation
+never changes.
+
+Why is this useful? Because it lets us study long-run conflicts in a setting that
+changes, using a tool that is already familiar: dynamic programming. The trick is
+to define the value of each state, which is what a player can expect to get from
+there on if everyone plays well. For a game with two players whose interests are
+exactly opposed, the value of a state is the minimax value of a small matrix game.
+In that matrix, each cell shows the immediate payoff for a pair of actions plus the
+discounted expected value of the states the pair can lead to. Lloyd Shapley showed in
+1953 that if you start with any guess of the state values and repeatedly replace each
+guess by the value of this matrix game, the guesses converge to the true values. The
+reason is that the replacement step always shrinks differences between guesses by at
+least the discount factor, a property called contraction.
+
+A pleasant consequence is that the players need only look at the current state to
+play optimally: there is a stationary optimal strategy, a rule that uses the same
+probabilities every time the same state arises.
+
+Markov games became important in artificial intelligence. Michael Littman proposed in
+1994 that multi-agent reinforcement learning, in which several learning programs
+interact, should be modelled as Markov games rather than as single-agent problems,
+because the other programs make the environment non-stationary. He gave a learning
+method, minimax-Q, that replaces the usual maximisation in Q-learning by the minimax
+value of the state's matrix game, and tested it on a small grid-world soccer game.
+
+In economics the same structure appears in models of industries in which firms invest,
+enter and exit under uncertainty. There it is called Markov perfect industry dynamics.
+
+Two cautions. First, the neat results are for two-player zero-sum games; with
+general-sum games there can be many equilibria and finding one is harder. Second,
+the size of the state space grows very fast with the number of players, so exact
+solutions are rarely possible for realistic markets.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Shapley, in 1953, defined stochastic games as the first general model of a dynamic
+game, to model interactions in which the environment changes in response to the
+players' behaviour (source 4, SECONDARY, quoting the Significance statement of a PNAS
+paper). Littman's 1994 paper addressed a different gap: reinforcement learning was
+based on Markov decision processes, whose mathematics assumes a stationary
+environment with no other adaptive agent, which is wrong when several agents learn
+together (source 6).
+
+4. HISTORY
+- Lloyd S. Shapley, "Stochastic Games", Proceedings of the National Academy of
+  Sciences 39(10), October 1953, 1095-1100, DOI 10.1073/pnas.39.10.1095, Princeton
+  University (sources 1, 4). Shapley proved that the discounted game has a value and
+  that both players have optimal stationary strategies (source 2).
+- Undiscounted games: Bewley and Kohlberg (1976, Mathematics of Operations Research
+  1, 197-208) showed that the discounted values converge as the discount rate goes to
+  zero; Jean-Francois Mertens and Abraham Neyman, "Stochastic games have a value",
+  PNAS 79 (March 1982) 2145-2146, proved that undiscounted two-player zero-sum
+  stochastic games with finitely many states and actions have a value (sources 2, 3).
+- A tractable formula for the value of finite competitive stochastic games was given
+  by Luc Attia and Miquel Oliu-Barton, PNAS (2019), settling a problem open for nearly
+  40 years (source 5).
+- Littman (1994): Michael L. Littman, "Markov games as a framework for multi-agent
+  reinforcement learning", Proceedings of the 11th International Conference on Machine
+  Learning, Morgan Kaufmann, pp. 157-163 (sources 6, 7). He later wrote a retrospective
+  stating that the paper introduced Markov games to the AI community and gave minimax-Q
+  (source 8).
+- Economics: Richard Ericson and Ariel Pakes, "Markov-Perfect Industry Dynamics: A
+  Framework for Empirical Work", Review of Economic Studies 62(1), 1995, 53-82, model
+  entry, exit and investment under uncertainty (source 9).
+- Disputed points: none about priority; Shapley is the originator of the model and
+  Littman the popularizer in artificial intelligence. A technical dispute exists for
+  the Ericson-Pakes model: Doraszelski and Satterthwaite (2010) showed that existence of
+  an equilibrium requires mixed entry and exit strategies, contrary to the original
+  assertion (source 10).
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework (as in Littman's and Attia and Oliu-Barton's presentations): a Markov game is
+a tuple (S, A_1, ..., A_n, P, r_1, ..., r_n, gamma).
+Symbols:
+   S           the finite set of states
+   A_i         player i's action set (it may depend on the state)
+   P(s' | s, a)   the probability of moving to state s' when actions a = (a_1, ..., a_n)
+               are chosen in state s
+   r_i(s, a)   player i's payoff in state s under actions a
+   gamma       the discount factor, 0 < gamma < 1 (Shapley's discount rate is
+               lambda, with gamma = 1 - lambda)
+   V(s)        the value of state s for the row player in a two-player zero-sum game
+   val[M]      the minimax value of the matrix game M (Chapter I, [I.5])
+Zero-sum case with payoff r(s, a, b) to player 1, and player 2 getting its negative:
+   V(s) = val[ r(s, a, b) + gamma * sum over s' of P(s' | s, a, b) * V(s') ]
+where the matrix game M_s(V) has one row per action a of player 1 and one column per
+action b of player 2. In words: the value of a state is the value of the matrix game
+whose entries are the immediate payoff plus the discounted expected future value. Write
+(T V)(s) for the right-hand side; T is called the Shapley operator.
+Theorem (Shapley, 1953): the operator T is a contraction in the sup norm with constant
+at most gamma, so by Banach's fixed point theorem it has a unique fixed point, the
+vector of values; the optimal mixed strategies of the matrix games at the fixed point
+are stationary optimal strategies (sources 2, 11).
+Proof sketch: for any two matrices M and M' of the same size, |val[M] - val[M']| is at
+most the largest entry-wise difference. Applying this to the matrices built from value
+vectors V and V' gives max over s of |(TV)(s) - (TV')(s)| <= gamma * max over s of
+|V(s) - V'(s)|. Hence repeated application of T converges to a unique fixed point. A
+player who at each state plays an optimal mixed strategy of the fixed point's matrix
+game guarantees the fixed-point value, whatever the opponent does.
+Assumptions: finite states and actions, two players with strictly opposed interests
+(for this theorem), a discount factor below 1, and known transition probabilities.
+
+Fully worked numerical example (invented numbers; every value is computed and checked).
+Two states, A and B, discount gamma = 0.9, row player maximises, column player minimises.
+Immediate payoffs to the row player:
+   state A: [[3, -1], [-2, 2]]        state B: [[2, 0], [0, 2]]
+Probability of switching to the other state, by action pair (row action, column action):
+   in A: [[0.5, 0.1], [0.2, 0.6]]     in B: 0.4 for every action pair
+The value of a 2 x 2 matrix [[a, b], [c, d]] with no saddle point is (ad - bc)/(a + d
+- b - c), the formula from the Chapter I entry on zero-sum games, and it is the pure
+value when a saddle point exists.
+Start with V0 = (0, 0).
+Iteration 1: the matrices are the immediate payoffs. Value of A's matrix: (6 - 2)/8 = 0.5.
+Value of B's matrix: 4/4 = 1.0. So V1 = (0.5, 1.0).
+Iteration 2: the entry for (row 1, column 1) in A is 3 + 0.9 * (0.5 * 1.0 + 0.5 * 0.5) =
+3.675, and the other entries are computed in the same way, giving the matrix
+[[3.675, -0.505], [-1.46, 2.72]] with value (3.675 * 2.72 - (-0.505)(-1.46)) / (3.675
++ 2.72 + 0.505 + 1.46) = 9.2587/8.36 = 1.1075. State B's matrix is [[2.72, 0.72],
+[0.72, 2.72]] with value (2.72^2 - 0.72^2)/(2*2.72 - 2*0.72) = 1.72. So V2 = (1.1075, 1.72).
+Continuing the iteration (values V3 = (1.690, 2.328), V4 = (2.222, 2.865)) it converges
+to the fixed point V = (7.032, 7.677).
+Check: at V = (7.032, 7.677) the matrix for A is [[9.619, 5.387], [4.445, 8.677]] with no
+saddle point, value (9.619 * 8.677 - 5.387 * 4.445)/(9.619 + 8.677 - 5.387 - 4.445) =
+7.032, and the matrix for B is [[8.677, 6.677], [6.677, 8.677]] with value 7.677. Both
+reproduce V, so V is the fixed point. A linear-programming computation of the two
+matrix games gives the same values. A contraction check from two arbitrary vectors
+(0, 0) and (5, -3) shows the maximum difference shrinking from 5.0 to 2.28, which is
+at most 0.9 times 5.0.
+Interpretation: being in state B is worth about 0.65 more to the row player than being in
+state A, even though immediate payoffs are small, because of where play can go next.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life. ILLUSTRATIVE (invented scenario using the worked example).
+ Situation: two street vendors compete for the same customers. State A is a busy street
+ and state B a quiet one; each day each vendor picks one of two pitches or prices.
+ Players: the two vendors. Choices: the two actions. Incentives: the payoff matrices
+ above, so that one vendor's gain is the other's loss; the chance of the street turning
+ quiet or busy depends on the choices made.
+ How the theory explains it: the value of each state sums immediate gains and the
+ expected value of where today's choices lead, so a vendor may accept a small loss today
+ to steer play toward a state that is better for them.
+ No teaching source was found for this specific story; the method is the Shapley value
+ iteration in section 5.
+
+Example 2 - Technology (grid-world soccer). DOCUMENTED research and teaching case.
+ Where published and taught: Littman (1994), ICML, pp. 157-163 (sources 6, 7), listed as
+ a reading on a University of Waterloo course page (CS 886, Winter 2006) (source 6); and a
+ University of Wisconsin lecture on multi-agent reinforcement learning (CS 540, Spring
+ 2025) that presents Markov games and minimax-Q, with the soccer results (source 12).
+ Situation: two players on a small grid each try to carry the ball into the other's goal.
+ Players: two programs. Choices: move in a direction or stay. Incentives: scoring; the
+ game is zero-sum.
+ How the theory explains it: the state is the positions of the players and who has the
+ ball; because simultaneous moves make the best play probabilistic, minimax-Q learns the
+ matrix-game values at each state. The Wisconsin slides report, for a minimax-Q learner
+ and an independent Q learner, win percentages of 99.3 and 99.5 against a random
+ opponent, 53.7 and 76.3 against a hand-built opponent, and 37.5 and 0 against an optimal
+ opponent, illustrating that the learner that treats the opponent as adversarial holds up
+ against the optimal opponent (source 12). Littman's soccer domain used 10^6 learning
+ steps (source 13).
+
+Example 3 - Business (industry dynamics). DOCUMENTED publication.
+ Where published: Ericson and Pakes (1995), Review of Economic Studies 62(1), 53-82
+ (source 9); extensions by Doraszelski and Satterthwaite (2010) (source 10) and Weintraub,
+ Benkard and Van Roy (2008) (source 14).
+ Situation: firms in an industry invest in research, with uncertain results, and decide
+ whether to enter or exit. Players: the firms. Choices: investment, entry, exit.
+ Incentives: profit. State: the quality or capacity of every firm.
+ How the theory explains it: the equilibrium is a Markov perfect equilibrium of a
+ stochastic game; the model is too complex to solve analytically, so it is computed
+ numerically (source 10). Weintraub and coauthors observe that storing the policy
+ function for an industry with 20 firms and 40 firm states would need more than 20
+ million gigabytes, motivating an approximate concept called oblivious equilibrium
+ (source 14).
+
+7. RELATIONSHIPS
+Generalises: Dynamic Games ([IV.4]) by adding chance to the transition; Repeated Games
+([IV.1]) (a Markov game with one state); Markov decision processes (one player).
+Generalised by: stochastic games with imperfect information and mean field games
+(Chapter XIII).
+Differs from nearby theories: Multi-Agent Reinforcement Learning and Self-Play
+(Chapter IX) are the algorithms that learn strategies in Markov games; Potential Games
+([IV.6]) are a class in which a single score captures all incentives.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The clean value and stationary-strategy theorem is for two-player zero-sum games;
+  general-sum Markov games can have many equilibria (source 12, slides).
+- State spaces grow exponentially with the number of players, so exact solution fails in
+  large games (source 14).
+- Existence of equilibrium can need mixed strategies in applied models (source 10).
+- "Markov" does not mean that players ignore history by choice; it means the state
+  already contains everything relevant.
+- Minimax-Q is designed for zero-sum games; it can be too cautious in games with shared
+  interests.
+
+9. SOURCES
+ 1. Shapley, L. S. Stochastic Games. Proc. Natl. Acad. Sci. USA 39(10) (1953) 1095-1100.
+    DOI 10.1073/pnas.39.10.1095. https://pubmed.ncbi.nlm.nih.gov/16589380 [PRIMARY]
+ 2. Mertens, J.-F. and Neyman, A. Stochastic games have a value. Proc. Natl. Acad. Sci.
+    USA 79 (1982) 2145-2146. https://scholars.huji.ac.il/sites/default/files/abrahamn/files/stoch.pdf
+    [PRIMARY]
+ 3. Wikipedia, Stochastic game (guide only; summary of Bewley-Kohlberg and
+    Mertens-Neyman). https://en.wikipedia.org/wiki/Stochastic_game [SECONDARY]
+ 4. Attia, L. and Oliu-Barton, M. A formula for the value of a stochastic game. Proc.
+    Natl. Acad. Sci. USA (2019), DOI 10.1073/pnas.1908643116.
+    https://arxiv.org/pdf/1809.06102 [PRIMARY]
+ 5. Same paper, TSE seminar copy.
+    https://www.tse-fr.eu/sites/default/files/TSE/documents/sem2023/madstat/barton.pdf
+    [PRIMARY]
+ 6. Littman, M. L. Markov games as a framework for multi-agent reinforcement learning.
+    ICML 1994. https://cs.uwaterloo.ca/~klarson/teaching/W06-886/papers/Littman94.pdf
+    [PRIMARY]
+ 7. Bibliographic record of Littman (1994), pp. 157-163.
+    https://bibtex.github.io/ICML-1994-Littman.html [PRIMARY bibliographic record]
+ 8. Littman, M. L. A retrospective for "Markov games as a framework for multi-agent
+    reinforcement learning". https://ml-retrospectives.github.io/published_retrospectives/2019/markov-games
+    [PRIMARY]
+ 9. Ericson, R. and Pakes, A. Markov-Perfect Industry Dynamics: A Framework for Empirical
+    Work. Review of Economic Studies 62(1) (1995) 53-82.
+    https://econpapers.repec.org/RePEc:oup:restud:v:62:y:1995:i:1:p:53-82. [PRIMARY]
+10. Doraszelski, U. and Satterthwaite, M. Computable Markov-perfect industry dynamics.
+    RAND Journal of Economics 41(2) (2010) 215-243.
+    https://www.kellogg.northwestern.edu/faculty/satterthwaite/research/Computable Markov-perfect Industry Dynamics.pdf
+    [PRIMARY]
+11. "Ordered field property for zero-sum stochastic games" (arXiv:1712.05498), on the
+    Shapley operator as a contraction. https://arxiv.org/pdf/1712.05498 [SECONDARY]
+12. University of Wisconsin CS 540 (Spring 2025), lecture 24, multi-agent reinforcement
+    learning. https://pages.cs.wisc.edu/~yw/CS540S25L24.html [PRIMARY course material]
+13. "Value Function Approximation in Zero-Sum Markov Games" (arXiv:1301.0580).
+    https://arxiv.org/pdf/1301.0580 [SECONDARY]
+14. Weintraub, G. Y., Benkard, C. L. and Van Roy, B. Markov perfect industry dynamics with
+    many firms. Econometrica 76(6) (2008) 1375-1411.
+    https://web.stanford.edu/~lanierb/research/Markov_Perfect_Industry_EMA.pdf [PRIMARY]
+
+================================================================================
+[IV.6] POTENTIAL GAMES (congestion games; identical-interest games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A potential game is a game in which one shared score, the potential, rises or falls
+by exactly the same amount as the payoff of any player who changes their own
+choice, so that selfish improvement always leads to a stable outcome.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Imagine two kinds of game. In a pure conflict game, such as the zero-sum games of
+Chapter I, my gain is your loss and there may be no stable pure outcome. In a game
+where everyone has exactly the same goal, a team trying to reach one target, there
+is a simple way to find a stable outcome: pick the choice combination that is best
+for the team. No one can then gain by changing alone.
+
+Potential games lie between these extremes. They are games in which players have
+different payoffs, yet the incentives of all of them can be summarised by one shared
+score, called the potential function. The defining property is that when one player
+changes their own choice, the change in that player's payoff equals the change in the
+potential. If the player gains 3, the potential rises by 3. So a player who improves
+their own payoff automatically improves the shared score, even though the shared score
+is not anyone's payoff.
+
+This has a powerful consequence. Suppose players take turns, and each one in turn
+switches to a better option if there is one. Every switch raises the potential. In a
+game with finitely many outcomes, the potential cannot rise for ever, so the process
+must stop. It stops when nobody can improve by changing alone, which is a pure
+strategy Nash equilibrium. Two guarantees follow: a pure equilibrium exists, and a
+simple process of repeated selfish improvement finds one. This is called the finite
+improvement property.
+
+The most important family of potential games is congestion games. Here several
+players choose among resources, such as roads, servers or fishing grounds, and the
+cost to each player from a resource depends only on how many players use it. Drivers
+choosing roads are the standard picture: the more cars on a road, the slower it is.
+In 1973 Robert Rosenthal proved that every congestion game has a pure equilibrium, by
+writing down a potential function explicitly. The potential adds up, for each
+resource, the cost of the first user, plus the cost of the second user, and so on up
+to the number actually using it. In 1996 Dov Monderer and Lloyd Shapley showed the
+converse: every game with such an exact potential is, up to relabelling, a congestion
+game. They also defined weaker versions of the idea, in which only the direction, or
+only the sign, of payoff changes is tracked.
+
+Why is this valuable? In general games, finding an equilibrium can be hard, and pure
+equilibria may not exist at all. Potential games are a rare class in which they do,
+and they are reached by natural dynamics: drivers adjusting routes, networks choosing
+paths, firms choosing locations. This is why they are central in algorithmic game
+theory, which studies how well simple adaptive behaviour performs.
+
+Two cautions. First, the equilibrium reached need not be the best for society.
+Minimising the potential is not the same as minimising total cost, and the gap between
+the two is studied under the names price of anarchy and price of stability. Second, the
+guarantees depend on special structure: many natural games are not potential games, and
+for those, adaptive play can cycle for ever. Even in potential games, the number of
+steps needed to reach equilibrium can be very large.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Rosenthal's 1973 paper, titled "A class of games possessing pure-strategy Nash
+equilibria", answered the question of when pure equilibria are guaranteed. Nash's
+theorem guarantees equilibria only if mixed strategies are allowed. For many
+applications, such as traffic, a mixed equilibrium, in which each driver randomises, is
+unnatural, so a class guaranteeing pure equilibria was needed. Monderer and Shapley
+(1996) characterised all games with a potential and gave simple methods for detecting
+them and for computing their potential functions.
+
+4. HISTORY
+- Robert W. Rosenthal, "A class of games possessing pure-strategy Nash equilibria",
+  International Journal of Game Theory 2 (1973) 65-67, DOI 10.1007/BF01737559. He
+  defined congestion games and proved, by explicitly constructing a potential
+  function, that every such game has a pure equilibrium (sources 1, 2). Monderer and
+  Shapley state that Rosenthal was, to their knowledge, the first to use potential
+  functions for games in strategic form (source 1).
+- Dov Monderer and Lloyd S. Shapley, "Potential Games", Games and Economic Behavior
+  14 (1996) 124-143, DOI 10.1006/game.1996.0044. They define several kinds of
+  potential, prove that every exact potential game is equivalent to a congestion
+  game, and prove that every finite weighted potential game has the fictitious play
+  property (sources 1, 3). The finite improvement property was studied in earlier work
+  by the same authors (cited as Monderer and Shapley, 1991 in source 4).
+- Igal Milchtaich, "Congestion games with player-specific payoff functions", Games and
+  Economic Behavior 13 (1996) 111-124, extended the model to players with different
+  payoff functions and proved the finite improvement property for two-strategy
+  congestion games (source 4).
+- Algorithmic game theory: Tim Roughgarden's Twenty Lectures on Algorithmic Game
+  Theory (Cambridge University Press, 2016) devotes lecture 16 to best-response
+  dynamics, proving convergence in potential games (source 5), and lecture 19 to
+  PLS-completeness of finding pure equilibria (source 6).
+- Disputed origin: no priority dispute appears in the sources consulted. Originator of
+  the concept: Rosenthal for congestion games and Monderer and Shapley for the general
+  notion; popularizer: the algorithmic game theory literature and courses.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a finite strategic game G = (N, {S_i}, {u_i}) as in [I.1].
+Symbols:
+   s = (s_i, s_-i)    a strategy profile: s_i is player i's strategy and s_-i the
+                      strategies of the others
+   Phi(s)             a real-valued function on profiles, the potential
+Definition (exact potential, Monderer and Shapley 1996, source 1; stated in Cornell
+lecture notes in cost form, source 7): Phi is an exact potential if, for every player i,
+every profile s and every alternative strategy s_i',
+   u_i(s_i', s_-i) - u_i(s_i, s_-i) = Phi(s_i', s_-i) - Phi(s_i, s_-i).
+In words: the change in i's payoff from switching equals the change in the potential.
+Weaker versions: a weighted potential multiplies player i's change by a weight w_i; an
+ordinal potential only requires that the two changes have the same sign; a generalized
+ordinal potential requires only that the potential rises when the payoff rises (source 8).
+Congestion game (Rosenthal, 1973): resources R; each player i chooses a set of resources
+s_i; the cost of resource r is c_r(k), where k = n_r(s) is the number of players using
+r; player i's cost is the sum of c_r(n_r(s)) over r in s_i. The Rosenthal potential is
+   Phi(s) = sum over r in R of ( c_r(1) + c_r(2) + ... + c_r(n_r(s)) ).
+Theorem 1 (Rosenthal 1973): Phi is an exact potential in cost form, so every congestion
+game has a pure strategy Nash equilibrium (sources 9, 10).
+Proof sketch: suppose player i moves from a resource r to a resource r'. On r, the
+player's own cost term c_r(n_r) disappears from both the player's cost and the
+potential. On r', a new term c_r'(n_r' + 1) is added to both. Other players' costs
+change but their terms in the potential do not. So the player's cost change equals the
+potential change.
+Theorem 2 (Monderer and Shapley 1996): every finite potential game has a pure Nash
+equilibrium. Proof: take a profile that maximises the potential; no unilateral change
+can raise the potential, hence no player can raise their payoff (source 10).
+Theorem 3 (finite improvement property): every sequence of strict unilateral
+improvements in a finite potential game is finite, because the potential strictly
+increases at each step and takes finitely many values (source 10).
+Theorem 4 (Monderer and Shapley 1996): every exact potential game is isomorphic to a
+congestion game (sources 1, 9).
+Assumptions: finite strategy sets; payoffs that depend on strategies only through the
+potential structure.
+
+Fully worked numerical example (invented numbers; checked by hand and by exhaustive
+computation over all eight profiles).
+Three drivers each choose road A or road B. Delay on road A with k drivers is k; delay
+on road B with k drivers is k + 1. Each driver wants a small delay.
+Potential: Phi = (1 + ... + n_A) + (2 + ... + (n_B + 1)), where n_A and n_B are the
+numbers of drivers on each road.
+Values by the number of drivers on A:
+   n_A = 0: Phi = 2 + 3 + 4 = 9; each driver's delay 4; total delay 12.
+   n_A = 1: Phi = 1 + (2 + 3) = 6; delays 1, 3, 3; total 7.
+   n_A = 2: Phi = (1 + 2) + 2 = 5; delays 2, 2, 2; total 6.
+   n_A = 3: Phi = 1 + 2 + 3 = 6; delays 3, 3, 3; total 9.
+Improvement path from everyone on B (Phi = 9, delays 4, 4, 4): one driver switches to A,
+her delay falling from 4 to 1, a gain of 3, and Phi falls from 9 to 6, also by 3. The
+state has delays 1, 3, 3. Now a driver on B switches to A: her delay falls from 3 to 2, a
+gain of 1, and Phi falls from 6 to 5. The state has two drivers on A and one on B, all
+with delay 2.
+This state is a Nash equilibrium: a driver on A who moves to B would face delay 3 (two
+drivers on B), and the driver on B who moves to A would face delay 3 (three on A).
+The exhaustive check finds three pure equilibria, namely the three profiles with two
+drivers on A and one on B, all with Phi = 5, the minimum of the potential. The potential
+is an exact potential for every one of the 24 unilateral deviations. Here the equilibrium
+also minimises total delay (6), which is not true in general.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life (commuting). DOCUMENTED teaching topic, ILLUSTRATIVE numbers.
+ Where taught: Cornell University CS 6840 Algorithmic Game Theory, lecture 19 (9 October
+ 2024), "Congestion games and Potential games", which shows that atomic routing games
+ admit a potential function (source 7); Stanford CS 364A (Tim Roughgarden) lecture
+ on potential functions (sources 5, 11); and the University of British Columbia
+ course slides by Kevin Leyton-Brown, whose motivating example is selfish routing
+ (source 12).
+ Situation: commuters choose between roads whose delay grows with traffic. Players:
+ the drivers. Choices: road A or road B. Incentives: shorter journey. The worked example
+ above is an invented instance.
+ How the theory explains it: each driver switching to a faster road lowers the potential,
+ so repeated switching must end in an equilibrium; the Cornell notes give the potential
+ as the sum over edges of the costs of the first up to f(e)-th user.
+
+Example 2 - Technology (Internet routing and Braess's paradox). DOCUMENTED teaching topic.
+ Where taught: Stanford CS 364A lists Chapter 1 of Roughgarden's Selfish Routing and the
+ Price of Anarchy (MIT Press, 2005), on Braess's Paradox, as course reading, together
+ with physical demonstrations built by former students (source 11).
+ Situation: data or traffic flows choose paths through a network. Players: users or
+ routers. Choices: paths. Incentives: low delay.
+ How the theory explains it: routing games are potential games, so best-response
+ dynamics converge; the course then asks how good the equilibrium is, the price of
+ anarchy. The lecture notes cited do not give Braess's own numbers, so none are stated.
+
+Example 3 - Business and policy (network cost sharing). DOCUMENTED teaching topic.
+ Where taught: the Stanford CS 364A syllabus lists "Network cost-sharing games and the
+ price of stability" together with potential functions and best-response dynamics
+ (source 11); the MIT 6.207/14.15 Networks course (Spring 2022) has a lecture titled
+ "Network Traffic, Congestion, and Potential Games" by Alexander Wolitzky (source 13).
+ Situation: several parties build or buy network links and share the cost of the links
+ they use. Players: the parties. Choices: which links to use. Incentives: a lower share
+ of the cost.
+ How the theory explains it: cost-sharing games are potential games, so equilibria exist
+ and are reached by improvement dynamics; the price of stability measures how much worse
+ the best equilibrium can be than the social optimum. No lecture details are given
+ here, so no numbers are stated.
+
+7. RELATIONSHIPS
+Generalises: identical-interest games (where all players have the same payoff) and
+congestion games (as a special case up to isomorphism).
+Generalised by: games with player-specific payoffs (Milchtaich 1996), weighted and ordinal
+potential games, and weakly acyclic games.
+Differs from nearby theories: Nash Equilibrium (Chapter II) always exists in mixed
+strategies; potential games guarantee it in pure strategies; Fictitious Play (Chapter IX)
+converges in potential games; Price of Anarchy (Chapter IX) measures the cost of selfish
+behaviour in such games; Zero-Sum Games ([I.5]) are in a sense the opposite, since there
+payoffs sum to zero, not to a shared score.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Not every game has a potential; rock-paper-scissors style cyclic games do not, and in
+  such games best-response dynamics can cycle.
+- The potential is a bookkeeping device, not a measure of welfare; minimising it need not
+  minimise total cost.
+- Convergence is guaranteed but can be slow; finding pure equilibria in congestion games
+  is PLS-complete, a class of problems believed to be hard (source 6).
+- The equilibrium reached depends on the order of moves and the starting point; there may
+  be several (three in the worked example).
+- Cost functions must depend only on the number of users of a resource for a congestion
+  game (source 7).
+
+9. SOURCES
+ 1. Monderer, D. and Shapley, L. S. Potential Games. Games and Economic Behavior 14
+    (1996) 124-143. https://www.math.cmu.edu/~af1p/Teaching/INFONET/Papers/EconomicModels/PotGam.pdf
+    [PRIMARY]
+ 2. Rosenthal, R. W. A class of games possessing pure-strategy Nash equilibria.
+    International Journal of Game Theory 2 (1973) 65-67. DOI 10.1007/BF01737559
+    (cited in source 3). [PRIMARY]
+ 3. Wikipedia, Potential game (guide only; bibliographic details).
+    https://en.wikipedia.org/wiki/Potential_game [SECONDARY]
+ 4. Milchtaich, I. Congestion games with player-specific payoff functions. Games and
+    Economic Behavior 13 (1996) 111-124. https://ratio.huji.ac.il/files/dp15.pdf
+    [PRIMARY]
+ 5. Roughgarden, T. Twenty Lectures on Algorithmic Game Theory, Cambridge University
+    Press, 2016, lecture 16, Best-response dynamics. DOI 10.1017/CBO9781316779309.017.
+    https://www.cambridge.org/core/books/abs/twenty-lectures-on-algorithmic-game-theory/bestresponse-dynamics/A299C4AB0D5E182D43C682631F9BBE1D
+    [PRIMARY]
+ 6. Same book, lecture 19, Pure Nash equilibria and PLS-completeness (table of contents).
+    https://cambridge.org/core/product/identifier/CBO9781316779309A098/type/BOOK_PART
+    [PRIMARY]
+ 7. Tardos, E. CS 6840 Algorithmic Game Theory, Fall 2024, lecture 19: Congestion games
+    and potential games (Cornell). https://www.cs.cornell.edu/courses/cs6840/2024fa/lectures/October09
+    [PRIMARY course material]
+ 8. Wikipedia, Potential game (definitions of exact, weighted, ordinal, generalized
+    ordinal and best-response potentials). https://en.wikipedia.org/wiki/Potential_game
+    [SECONDARY]
+ 9. Hoefer, M. Algorithmic Game Theory, pure Nash equilibria (RWTH Aachen).
+    https://algo.rwth-aachen.de/lehre/agt/sommer26/folien/pureNash.pdf
+    [PRIMARY course material]
+10. Endriss, U. Game Theory 2024, lecture 3 slides on congestion games (University of
+    Amsterdam). https://staff.science.uva.nl/~ulle/teaching/game-theory/slides/gt3.pdf
+    [PRIMARY course material]
+11. Roughgarden, T. CS 364A Algorithmic Game Theory course pages (Stanford).
+    https://timroughgarden.org/f13/f13.html and https://timroughgarden.org/f10/f10.html
+    [PRIMARY course material]
+12. Leyton-Brown, K. Congestion games (CS 532L slides, University of British Columbia).
+    https://www.cs.ubc.ca/~kevinlb/teaching/cs532l/lectures/1-Congestion Games.pdf
+    [PRIMARY course material]
+13. Wolitzky, A. Lecture 14: Network traffic, congestion, and potential games (MIT
+    6.207/14.15 Networks, Spring 2022).
+    https://www.ocw.mit.edu/courses/14-15-networks-spring-2022/mit14_15s22_lec14.pdf
+    [PRIMARY course material]
+
+================================================================================
+[IV.7] EVOLUTIONARY GAME THEORY (EGT; evolutionary games; population games)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Evolutionary game theory studies how strategies spread or die out in a population
+when strategies that pay more than average are copied or inherited more often,
+without requiring anyone to reason or choose rationally.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Classical game theory asks what rational players should do. Evolutionary game theory
+asks a different question: which behaviours will be found in a population after
+many rounds of success and failure? The players need not think at all. A bird
+does not calculate; it is born with a way of behaving, and the way of behaving
+either helps it leave offspring or does not.
+
+Start with the biology. Animals compete for food, territory and mates, but contests
+are often ritualised: stags roar and walk side by side instead of fighting to the
+death. Why are animals so restrained? In the early 1970s the biologist John Maynard
+Smith, following a suggestion by George Price, realised that this can be understood
+with game theory, provided the theory is adapted. In place of a rational choice, each
+individual simply has a strategy, a fixed pattern of behaviour that it plays whenever
+it meets another individual. In place of a payoff in money, the payoff is fitness,
+which measures how many offspring survive.
+
+What makes the setting a game is that the success of a strategy depends on what
+the others in the population are doing. A bold strategy may do well when most
+others are timid, but badly when most others are bold, because bold individuals then
+fight each other and get hurt. Success depends on the mix, which is called frequency
+dependence.
+
+The central argument is then dynamic. Strategies with above-average fitness leave more
+offspring, so their share of the population grows; strategies with below-average
+fitness shrink. If the population settles at a mix that does not change, the mix is a
+stable state. The important question is whether it is stable against newcomers. A
+mutation, a small group playing a different strategy, appears. If the mutants do
+worse than the residents, they die out and the state is called evolutionarily stable.
+The next entry defines this precisely. The dynamics of how shares change are described by
+the replicator equation, treated in the entry after that.
+
+Evolutionary game theory has two main approaches. The first is static and uses the
+stability test just described. The second is dynamic: it builds an explicit model of how
+the shares of strategies change and studies where the process goes. Both are in this
+chapter.
+
+Importantly, evolution here need not be biological. The word can also mean cultural
+evolution: changes in beliefs, habits and norms as people copy those who seem to be
+doing well. Maynard Smith himself noted in the preface to his 1982 book that game
+theory turned out to be more readily applied to biology than to the field of economic
+behaviour for which it was originally designed.
+
+The framework explains several things classical theory finds awkward. It explains how
+cooperation can arise without foresight, as in Axelrod's work on reciprocity ([IV.3]),
+where Tit for Tat was tested in a changing population. It explains why populations are
+sometimes mixed, with different individuals playing different strategies at stable
+proportions. And it gives a way to choose among the many equilibria of repeated games
+([IV.2]): equilibria that survive invasion by mutants are the ones likely to be seen.
+
+Cautions: the models assume that payoffs translate into reproduction or copying, and that
+mutations are rare and small. Results can depend on whether the population is large or
+small, whether pairing is random or local, and on how fast strategies change. Evolutionary
+stability is not the same as being best for the group: a stable strategy can be bad for
+everyone, as the Prisoner's Dilemma shows.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Evolutionary game theory started from the question of why animals are so restrained in
+contests for resources. Ordinary evolutionary reasoning, which looks for the trait that
+is best for the individual or the species, fails when the payoff of a trait depends on
+which traits others have. Maynard Smith and Price needed a precise criterion for a
+strategy that could not be displaced once common.
+
+4. HISTORY
+- Richard Lewontin: according to the Stanford Encyclopedia of Philosophy, Lewontin made
+  the first explicit application of game theory to evolutionary biology, in a paper
+  titled "Evolution and the Theory of Games" (1961), which should not be confused with
+  Maynard Smith's book of the same name (source 1).
+- John Maynard Smith: he defined the evolutionarily stable strategy in a 1972 article,
+  "Game Theory and the Evolution of Fighting", in the book On Evolution (source 1). The
+  paper that brought the concept into wide circulation is John Maynard Smith and George
+  R. Price, "The Logic of Animal Conflict", Nature 246 (1973) 15-18, DOI
+  10.1038/246015a0 (sources 1, 2). Maynard Smith recalls in a Citation Classic note that
+  he and Price argued that game theory, conceived by von Neumann and Morgenstern for
+  human conflicts, could usefully be applied to animals (source 3, PRIMARY).
+- George Price's verbal argument underlies the concept, according to Wikipedia
+  (source 2, SECONDARY). Maynard Smith's book Evolution and the Theory of Games was
+  published by Cambridge University Press in 1982 (sources 1, 2). Maynard Smith shared the
+  1999 Crafoord Prize for developing the ESS concept and applying game theory to the
+  evolution of behaviour (source 4, SECONDARY).
+- Dynamics: Peter D. Taylor and Leo B. Jonker, "Evolutionarily stable strategies and game
+  dynamics", Mathematical Biosciences 40 (1978) 145-156, DOI 10.1016/0025-5564(78)90077-9,
+  modelled the dynamics; Zeeman (1979) gave related equations, and the equations are known
+  as replicator dynamics (sources 1, 5).
+- Textbooks: Maynard Smith (1982); Josef Hofbauer and Karl Sigmund, Evolutionary Games and
+  Population Dynamics, Cambridge University Press, 1998 (source 6); and William Sandholm's
+  Population Games and Evolutionary Dynamics (source 1, notes).
+- Social sciences: Axelrod's The Evolution of Cooperation (1984) followed within a few
+  years and brought the approach to political science and economics (source 1).
+- Disputed points: the first application is credited to Lewontin by the Stanford
+  Encyclopedia, while the concept of the evolutionarily stable strategy is credited to
+  Maynard Smith, with the 1972 essay sometimes cited instead of the 1973 paper (sources 1,
+  2). Originator: Maynard Smith and Price; popularizers: Maynard Smith's 1982 book and
+  Axelrod's 1984 book.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation; the framework is a symmetric game played by
+members of a large population, with strategy frequencies as the state.
+Symbols:
+   i = 1..m     the pure strategies
+   x_i          the share (frequency) of strategy i in the population; sum of x_i = 1
+   A            the m x m payoff (fitness) matrix; A_ij is the payoff to a strategy-i
+                individual meeting a strategy-j individual
+   f_i(x)       the average payoff to strategy i: f_i(x) = sum over j of A_ij x_j
+   f-bar(x)     the population average payoff: sum over i of x_i f_i(x)
+Selection principle (in words): a strategy whose average payoff exceeds the population
+average has a growing share. In continuous time, the Taylor-Jonker growth rule is
+   dx_i/dt = x_i ( f_i(x) - f-bar(x) ),
+the replicator equation of [IV.9] (sources 5, 7).
+In discrete generations with base fitness F0 (a standard version): x_i' = x_i (F0 + f_i) /
+(F0 + f-bar).
+Stable states: a state that does not change under the dynamics is a rest point; the
+evolutionary question is which rest points survive small perturbations, treated in [IV.8].
+Folk Theorem of evolutionary game theory (stated for the replicator equation in a PNAS
+article, source 7): a stable rest point is a Nash equilibrium; and an evolutionarily
+stable strategy is a locally asymptotically stable rest point; an interior ESS is globally
+asymptotically stable.
+Assumptions: a large population; random pairwise matching; strategies inherited or copied
+unchanged; fitness equals the average payoff; mutations are rare.
+
+Fully worked numerical example (invented numbers; the payoffs follow the standard
+Hawk-Dove game, with computation checked).
+Hawk-Dove game: a resource of value V = 4 is contested; the cost of an injury is C = 6.
+Two Hawks fight and each gets on average (V - C)/2 = -1. A Hawk meeting a Dove takes the
+whole resource: 4; the Dove gets 0. Two Doves share: 2 each.
+Payoff matrix (row strategy against column strategy):
+              vs Hawk    vs Dove
+   Hawk         -1          4
+   Dove          0          2
+Let x be the share of Hawks. Average payoff of Hawk: -x + 4(1 - x) = 4 - 5x. Of Dove:
+0 + 2(1 - x) = 2 - 2x. The two are equal when 4 - 5x = 2 - 2x, so x = 2/3, which equals
+V/C, the standard result for C > V (source 8). At this mix both strategies earn
+2 - 2(2/3) = 2/3.
+Dynamics with base fitness F0 = 5 and discrete generations, starting with 10 per cent Hawks:
+   generation 0: x = 0.100; Hawk fitness 8.50, Dove 6.80, average 6.97
+   generation 1: x = 0.122; generation 2: 0.147; generation 3: 0.175; generation 4: 0.206
+   generation 12: x = 0.462.
+After 60 generations the share of Hawks is 0.666, from starting shares of 0.05, 0.10 or
+0.95 alike, so the mix 2/3 Hawks attracts the population from both sides. Hawks spread
+while rare because they do better than Doves (8.50 against 6.80) and stop spreading when
+fights become too frequent.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Biology (animal contests). DOCUMENTED publication.
+ Where published: Maynard Smith and Price, "The Logic of Animal Conflict", Nature 246
+ (1973) (sources 1, 2), analysing the Hawk-Dove game; the Stanford Encyclopedia of
+ Philosophy reproduces the game with Hawk and Dove strategies (source 1).
+ Situation: two animals compete for a resource. Players: individuals in a population.
+ Choices (as inherited strategies): Hawk escalates until injured or the rival backs down;
+ Dove retreats if the rival escalates. Incentives: fitness. In the encyclopedia's version,
+ if the value of the resource exceeds the cost of injury Hawk is evolutionarily stable; if
+ the cost exceeds the value there is no pure-strategy ESS but there is a mixed one.
+ How the theory explains it: the worked example above, with the mixed state at V/C.
+
+Example 2 - Everyday life and policy (social conventions). DOCUMENTED teaching.
+ Where taught: Yale ECON 159 (Ben Polak), Lecture 11, "Evolutionary Stability:
+ Cooperation, Mutation, and Equilibrium", and Lecture 12, "Evolutionary Stability: Social
+ Convention, Aggression, and Cycles" (sources 9, 10). Lecture 12 applies evolutionary
+ stability to the evolution of a social convention, including which side of the road to
+ drive on: in the lecture's version, a society could settle at everyone driving on the
+ right even though everyone driving on the left would be better.
+ Situation: drivers meeting on a road. Players: drivers in a society. Choices: drive on the
+ left or the right. Incentives: avoiding collisions, with payoffs set in the lecture.
+ How the theory explains it: each convention, once nearly universal, resists newcomers who
+ behave differently; which one a society ends up with depends on history, so the
+ outcome can be worse than the alternative. The lecture's exact payoff numbers are not
+ reproduced here.
+
+Example 3 - Business, society and technology (cooperation in populations). DOCUMENTED research.
+ Where published: Imhof, Fudenberg and Nowak, "Tit-for-tat or win-stay, lose-shift?", an
+ evolutionary analysis of four strategies in finite populations: always defect, always
+ cooperate, Tit for Tat and win-stay, lose-shift (source 11).
+ Situation: a finite population repeatedly plays the Prisoner's Dilemma, and strategies
+ change by mutation and selection. Players: individuals. Choices: the four strategies.
+ Incentives: reproductive or imitation success, with cost and benefit of cooperation.
+ How the theory explains it: according to the abstract, if the benefit of cooperation is
+ below a critical value always-defect is selected; above it win-stay, lose-shift is selected;
+ Tit for Tat is never selected but lowers the selection threshold for win-stay, lose-shift.
+
+7. RELATIONSHIPS
+Generalises: nothing in classical theory; it is a separate framework with a different
+notion of agency.
+Generalised by: population games and evolutionary dynamics with many strategies (Chapter
+XIII); evolutionary models on networks and finite populations.
+Differs from nearby theories: the Evolutionarily Stable Strategy ([IV.8]) is its static
+stability criterion; Replicator Dynamics ([IV.9]) is its main dynamic model; Nash
+Equilibrium (Chapter II) assumes rational choice, whereas here strategies are inherited or
+copied; Repeated Games ([IV.1]) explain cooperation by foresight and Axelrod's tournaments
+([IV.3]) by performance.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- It is not a claim that evolution produces the best outcome for the group.
+- Stability against invasion does not imply that a state is reached from any start or is
+  unique; some games have no stable state.
+- Biological applications require evidence that the payoffs are fitness and that behaviour
+  is inherited; cultural applications require that people copy successful behaviour.
+- Results can depend on population size, matching pattern and the speed of mutation
+  (source 11).
+- "Evolutionary" does not mean "biological": the framework also models the evolution of
+  norms (source 12).
+
+9. SOURCES
+ 1. Stanford Encyclopedia of Philosophy, Evolutionary Game Theory.
+    https://plato.stanford.edu/archives/win2010/entries/game-evolutionary/ and
+    https://plato.stanford.edu/archives/fall2013/entries/game-evolutionary/ and
+    https://plato.stanford.edu/ENTRiES/game-evolutionary/notes.html [SECONDARY]
+ 2. Wikipedia, Evolutionary game theory and Evolutionarily stable strategy (guide only).
+    https://en.wikipedia.org/wiki/Evolutionarily_stable_strategy [SECONDARY]
+ 3. Maynard Smith, J. This Week's Citation Classic, Current Contents, 6 November 1989.
+    https://garfield.library.upenn.edu/classics1989/A1989AW67100001.pdf [PRIMARY]
+ 4. Wikipedia, John Maynard Smith (Crafoord Prize and bibliography; guide only).
+    https://en.wikipedia.org/wiki/John_Maynard_Smith [SECONDARY]
+ 5. Taylor, P. D. and Jonker, L. B. Evolutionarily stable strategies and game dynamics.
+    Mathematical Biosciences 40 (1978) 145-156.
+    https://www.energia.mta.hu/~szabo/EGT20/library/taylor_mbs78.pdf [PRIMARY]
+ 6. Hofbauer, J. and Sigmund, K. Evolutionary Games and Population Dynamics, Cambridge
+    University Press, 1998 (contents).
+    https://cambridge.org/core/product/identifier/CBO9781139173179A181/type/BOOK_PART
+    [PRIMARY]
+ 7. Cressman, R. and Tao, Y. The replicator equation and other game dynamics. Proceedings
+    of the National Academy of Sciences (2014).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC4113915 [PRIMARY]
+ 8. Wikipedia, Evolutionary game theory (Hawk-Dove payoffs and the V/C result; guide only).
+    https://www.Wikipedia.com/wiki/Evolutionary_game_theory [SECONDARY]
+ 9. Open Yale Courses, ECON 159 Lecture 11.
+    https://oyc.yale.edu/economics/econ-159/lecture-11 [PRIMARY course material]
+10. Open Yale Courses, ECON 159 Lecture 12. https://oyc.yale.edu/node/1003
+    [PRIMARY course material]
+11. Imhof, L. A., Fudenberg, D. and Nowak, M. A. Tit-for-tat or win-stay, lose-shift?
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC2460568 [PRIMARY]
+12. Stanford Encyclopedia of Philosophy, Evolutionary Game Theory (2007 edition; on
+    cultural evolution). https://plato.stanford.edu/archives/win2007/entries/game-evolutionary/
+    [SECONDARY]
+
+================================================================================
+[IV.8] EVOLUTIONARILY STABLE STRATEGY (ESS)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+An evolutionarily stable strategy is a strategy that, if almost everyone in a
+population plays it, cannot be successfully invaded by any small group of mutants
+playing a different strategy.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Suppose a large population in which nearly everyone follows one strategy, call it S.
+Now a small group, the mutants, start to play something different, S'. Think of
+newcomers to a market, a new habit in a village, or a genetic mutation. Will the
+newcomers thrive and spread, or die out? If, for every possible mutation, the
+newcomers do worse than the residents, then S is called evolutionarily stable. The
+population resists invasion.
+
+To make this precise, compare how each group does. A resident meets mostly other
+residents, with an occasional mutant. A mutant also meets mostly residents, with an
+occasional mutant. Because mutants are rare, what matters first is how each group does
+against the residents. If residents do better against residents than the mutants do
+against residents, mutants lose, and S is stable.
+
+Sometimes there is a tie in that first comparison: the mutants do exactly as well
+against the residents as the residents do against themselves. Then the second
+comparison decides, and it is the rare meetings with other mutants that count. The
+residents must do better against the mutants than the mutants do against themselves. If
+they do, the mutants still lose. Maynard Smith and Price's definition therefore has two
+conditions: S is an ESS if, for every mutant S', either (1) S does better against S than
+S' does against S, or (2) they do equally well against S and S does better against S'
+than S' does against S'.
+
+The condition links to Nash equilibrium, the central concept of classical game theory.
+Condition (1) or (2) implies that the resident strategy is a best reply to itself. So
+every ESS corresponds to a Nash equilibrium in which all players use the same strategy. The
+converse is false. A Nash equilibrium can be weak: a mutant may do equally well and then be
+able to spread. An ESS is therefore a refinement, a stricter version of equilibrium. If
+the Nash equilibrium is strict, meaning every deviation does strictly worse, it is
+automatically an ESS.
+
+Two points make the idea powerful. First, it needs no knowledge or reasoning on the part
+of the players; the test is purely about relative success. Second, it selects among the
+equilibria of a game. In a coordination game, for example, there are several equilibria,
+but only some pass the invasion test.
+
+An ESS may be a pure strategy, such as always playing Hawk, or a mixed one. A mixed ESS can
+be read in two ways: each individual randomises, or the population contains a fixed mix of
+individuals each playing a pure strategy. In the Hawk-Dove game, when injury is costly
+the stable state is a mix: a share of Hawks and a share of Doves equal to the value of the
+prize divided by the cost of injury.
+
+Cautions: an ESS may not exist; the rock-paper-scissors game has none. There may also be
+several. And the ESS tests invasion by a small group, not what happens when many mutations
+arrive at once or when a population starts far from the ESS. The dynamic question of how
+a population moves is taken up in the next entry.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+In the early 1970s biologists needed a criterion for a strategy that, once common, could
+not be displaced. Maynard Smith's 1972 article "Game Theory and the Evolution of Fighting",
+and the 1973 paper with Price, gave this criterion for animal contests, where the payoff of a
+behaviour depends on what others do (sources 1, 2). The problem was to formalise
+"evolutionary stability" so that it could be tested in models of contests such as the
+Hawk-Dove game.
+
+4. HISTORY
+- John Maynard Smith defined the ESS in the 1972 article "Game Theory and the Evolution of
+  Fighting" (sources 1, 3). The paper that put it into wide circulation is John Maynard Smith
+  and George R. Price, "The Logic of Animal Conflict", Nature 246 (1973) 15-18, DOI
+  10.1038/246015a0 (source 4). Wikipedia notes that the time taken in peer review meant the
+  1972 essay in the book On Evolution preceded the Nature paper, and that a longer paper in
+  the Journal of Theoretical Biology followed in 1974 (source 3, SECONDARY). The Stanford
+  Encyclopedia states that an earlier, logically equivalent definition appears in the 1973
+  paper (source 1).
+- George R. Price: the concept is credited to Maynard Smith and Price jointly (source 3).
+- Book: Maynard Smith, Evolution and the Theory of Games, Cambridge University Press, 1982
+  (source 5). In 1999 he shared the Crafoord Prize for developing the ESS concept (source 3).
+- Dynamics: Taylor and Jonker (1978) related the ESS to a dynamic model; Hofbauer, Schuster
+  and Sigmund, "A note on evolutionary stable strategies and game dynamics", Journal of
+  Theoretical Biology 81 (1979) 609-612, and Zeeman (1980) proved that an ESS is an
+  asymptotically stable rest point of the replicator equation (sources 6, 12).
+- Extensions: the Stanford Encyclopedia mentions the evolutionarily stable set (Thomas 1984,
+  1985) and Selten's "limit ESS" (1983, 1988) (source 1).
+- Repeated games: Boyd and Lorberbaum, "No pure strategy is evolutionarily stable in the
+  repeated prisoner's dilemma game", Nature 327 (1987) 58-59 (source 8).
+- Disputed points: none about priority of the 1973 paper; the 1972 essay is sometimes cited
+  instead (source 3). Originator: Maynard Smith and Price; popularizer: Maynard Smith's 1982
+  book.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a symmetric two-player game with payoff F(a, b) to a player using a against an
+opponent using b; strategies may be mixed.
+Symbols:
+   sigma       the resident strategy
+   mu          a mutant strategy, mu different from sigma
+   F(a, b)     the expected payoff of a against b
+   epsilon     the small share of mutants in the population
+Population payoff: a resident's expected payoff is (1 - epsilon) F(sigma, sigma) +
+epsilon F(sigma, mu); a mutant's is (1 - epsilon) F(mu, sigma) + epsilon F(mu, mu).
+Definition (Maynard Smith and Price, as stated in the Stanford Encyclopedia, source 1):
+sigma is an ESS if, for every mutant mu different from sigma, for all sufficiently small
+epsilon the resident does strictly better than the mutant, which holds exactly when either
+   (1) F(sigma, sigma) > F(mu, sigma), or
+   (2) F(sigma, sigma) = F(mu, sigma) and F(sigma, mu) > F(mu, mu).
+Theorem 1: every ESS is a symmetric Nash equilibrium, and every strict symmetric Nash
+equilibrium is an ESS (Yale ECON 159 Lecture 12 connects evolutionary stability in pure
+strategies with Nash equilibrium, source 10; standard in textbooks).
+Proof: if sigma were not a best reply to itself, some mu would satisfy F(mu, sigma) >
+F(sigma, sigma), violating both conditions. If the equilibrium is strict, F(sigma, sigma) >
+F(mu, sigma) for every mu, so condition (1) holds.
+Theorem 2 (dynamic stability, stated in a PNAS article on the replicator equation, source
+7): an ESS is a locally asymptotically stable rest point of the replicator equation of
+[IV.9], and an ESS in the interior is globally asymptotically stable.
+Assumptions: an infinite or very large population, random matching, mutants rare, payoffs
+equal fitness.
+
+Fully worked numerical example (the Hawk-Dove game of [IV.7] with V = 4 and C = 6; every
+number is checked by computation).
+Payoffs: Hawk against Hawk -1, Hawk against Dove 4, Dove against Hawk 0, Dove against Dove 2.
+Step 1. Pure strategies. A population of Doves is invaded by a Hawk mutant, because the
+Hawk earns 4 against a Dove while a Dove earns 2 against a Dove. So Dove is not an ESS. A
+population of Hawks is invaded by a Dove mutant, because a Dove earns 0 against a Hawk
+while a Hawk earns -1 against a Hawk (cost exceeds value). So Hawk is not an ESS.
+Step 2. Mixed candidate. Let sigma play Hawk with probability p. The Hawk and Dove payoffs
+against sigma are 4 - 5p and 2 - 2p; they are equal at p* = 2/3. Against sigma = (2/3), every
+strategy earns 2/3, so F(sigma, sigma) = F(mu, sigma) for every mutant mu. Condition (1)
+holds with equality and condition (2) must be checked.
+Step 3. Condition (2). Let the mutant play Hawk with probability q. Then
+F(sigma, mu) - F(mu, mu) = (C/2)(p* - q)^2 = 3 (2/3 - q)^2, which is positive for every q
+different from 2/3. Examples: q = 0: 1.333; q = 0.25: 0.521; q = 0.5: 0.083; q = 0.9: 0.163;
+q = 1: 0.333.
+Result: the mix with two-thirds Hawks is an ESS, the only one in this game.
+Two more cases for contrast. (a) Coordination game with payoffs 2 for both choosing A, 1
+for both choosing B and 0 for a mismatch: both pure strategies are strict Nash equilibria and
+hence ESS; the mixed equilibrium (A with probability 1/3) is a Nash equilibrium but not an
+ESS, since for mutants playing A with probability 0, 0.2, 0.8 and 1 the quantity F(sigma,
+mu) - F(mu, mu) equals -0.333, -0.053, -0.653 and -1.333, all negative. (b) Rock-paper-
+scissors with +1 for a win, -1 for a loss and 0 for a draw: the uniform mix earns zero
+against everything, and F(sigma, mu) - F(mu, mu) = 0 for all mutants tested, so condition (2)
+fails and there is no ESS.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Biology (animal contests). DOCUMENTED.
+ Where published and taught: Maynard Smith and Price (1973) (source 4); the Stanford
+ Encyclopedia of Philosophy's treatment of the Hawk-Dove game (source 1); Yale ECON 159
+ Lecture 12, whose overview says it considers games with aggressive (Hawk) and passive
+ (Dove) strategies and finds that sometimes evolutionary populations are mixed
+ (source 10).
+ Situation: two animals contest a resource. Players: members of one species. Choices: Hawk
+ or Dove. Incentives: fitness.
+ How the theory explains it: the worked example shows that with cost above value neither
+ pure strategy is stable and a mixed state with share V/C of Hawks is the ESS.
+
+Example 2 - Everyday life and policy (conventions). DOCUMENTED teaching, ILLUSTRATIVE payoffs.
+ Where taught: Yale ECON 159 Lecture 12, whose overview states that it applies the idea of
+ evolutionary stability to the evolution of social conventions, and whose transcript
+ discusses driving on the right or on the left (source 10).
+ Situation: drivers in a country with no rule yet. Players: drivers. Choices: drive on the
+ left or on the right. Incentives: avoid crashes. The coordination payoffs above (2 for
+ both choosing one side, 1 for the other side, 0 for a mismatch) are invented.
+ How the theory explains it: each convention is a strict equilibrium and so an ESS; a
+ society can settle at either one, including the worse one. The lecture notes that a
+ society could settle on a convention that is worse than the alternative.
+
+Example 3 - History and technology of cooperation (the repeated Prisoner's Dilemma).
+ DOCUMENTED publication, derivation shown.
+ Where published: Boyd and Lorberbaum, Nature 327 (1987) 58-59, "No pure strategy is
+ evolutionarily stable in the repeated prisoner's dilemma game" (source 8); and the
+ statement in a later paper that Tit for Tat is not an evolutionarily stable strategy
+ (source 11).
+ Situation: a population repeatedly plays the Prisoner's Dilemma. Players: individuals.
+ Choices: strategies such as Tit for Tat and Always Cooperate. Incentives: total discounted payoff.
+ How the theory explains it: against a population of Tit for Tat players a mutant that always
+ cooperates earns exactly the same as a resident, since both cooperate every round; and the
+ resident against that mutant earns the same as the mutant against itself. So condition (1)
+ holds with equality and condition (2) fails, which means that Tit for Tat is neutrally
+ stable at best, not an ESS. This derivation is shown here; it does not claim to reproduce
+ the cited paper's proof.
+
+7. RELATIONSHIPS
+Generalises: nothing; it is a refinement of Nash equilibrium for symmetric games.
+Generalised by: evolutionarily stable sets and limit ESS (source 1), and stability notions
+for dynamics (Chapter XIII, population games).
+Differs from nearby theories: Nash Equilibrium (Chapter II) only requires a best reply;
+Trembling-Hand Perfection (Chapter II) is a different refinement based on small mistakes; the
+ESS is based on mutation and invasion. Evolutionary Game Theory ([IV.7]) is the framework;
+Replicator Dynamics ([IV.9]) shows motion towards or away from an ESS.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- An ESS may not exist (rock-paper-scissors), and there may be several (coordination
+  games), so the concept does not always make a unique prediction.
+- It is a static test against small invasions; it says nothing about the path of a
+  population or about large changes.
+- In dynamics other than the replicator equation, or with added features such as time
+  constraints, an ESS need not be dynamically stable (source 12).
+- It is defined for symmetric contests; extensions are needed for asymmetric ones.
+- "Stable" does not mean "best": an ESS can be bad for everyone, as defect is in the
+  Prisoner's Dilemma.
+
+9. SOURCES
+ 1. Stanford Encyclopedia of Philosophy, Evolutionary Game Theory.
+    https://plato.stanford.edu/archives/win2007/entries/game-evolutionary/ and
+    https://plato.stanford.edu/archives/fall2009/entries/game-evolutionary/ and
+    https://plato.stanford.edu/ENTRiES/game-evolutionary/notes.html [SECONDARY]
+ 2. Maynard Smith, J. This Week's Citation Classic, Current Contents, 6 November 1989.
+    https://garfield.library.upenn.edu/classics1989/A1989AW67100001.pdf [PRIMARY]
+ 3. Wikipedia, Evolutionarily stable strategy (guide only).
+    https://en.wikipedia.org/wiki/Evolutionarily_stable_strategy [SECONDARY]
+ 4. Maynard Smith, J. and Price, G. R. The logic of animal conflict. Nature 246 (1973)
+    15-18. DOI 10.1038/246015a0 (cited in sources 2 and 3). [PRIMARY]
+ 5. Maynard Smith, J. Evolution and the Theory of Games. Cambridge University Press,
+    1982 (cited in sources 2 and 3). [PRIMARY]
+ 6. Taylor, P. D. and Jonker, L. B. Evolutionarily stable strategies and game dynamics.
+    Mathematical Biosciences 40 (1978) 145-156.
+    https://www.energia.mta.hu/~szabo/EGT20/library/taylor_mbs78.pdf [PRIMARY]
+ 7. Cressman, R. and Tao, Y. The replicator equation and other game dynamics. PNAS (2014).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC4113915 [PRIMARY]
+ 8. Boyd, R. and Lorberbaum, J. P. No pure strategy is evolutionarily stable in the repeated
+    prisoner's dilemma game. Nature 327 (1987) 58-59 (cited in
+    https://journals.sagepub.com/doi/full/10.1177/0022002795039003003). [PRIMARY]
+ 9. Open Yale Courses, ECON 159 Lecture 11 (with handout on ESS in pure strategies).
+    https://oyc.yale.edu/economics/econ-159/lecture-11 and
+    https://hanson2010.github.io/econ159-game-theory/contents/sessions/lecture11.html
+    [PRIMARY course material]
+10. Open Yale Courses, ECON 159 Lecture 12. https://oyc.yale.edu/node/1003
+    [PRIMARY course material]
+11. Polytechnic University of Turin paper on the iterated Prisoner's Dilemma.
+    https://iris.polito.it/bitstream/11583/2464583/1/open.pdf [SECONDARY]
+12. Abstract on ESS and replicator dynamics under time constraints, 12th QTDE conference.
+    https://www.math.u-szeged.hu/12QTDE/abspdf.php?tid=112 [SECONDARY]
+
+================================================================================
+[IV.9] REPLICATOR DYNAMICS (replicator equation; Taylor-Jonker dynamics)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Replicator dynamics is a set of equations in which the share of each strategy in a
+population grows at a rate equal to how much its payoff exceeds the population
+average.
+
+2. PLAIN-LANGUAGE EXPLANATION
+The previous entry asked whether a given population state resists invasion. It did not
+say how a population moves when it starts somewhere else. Replicator dynamics answers
+that. It describes, step by step, how the shares of different strategies change over
+time.
+
+The idea is simple selection. Imagine a population divided into groups, each playing one
+strategy. Each group earns an average payoff, which depends on the mix of the whole
+population, because payoffs come from meeting others. Compare each group with the
+population average. A group that earns more than the average grows, because its members
+leave more offspring or are copied more. A group that earns less than the average shrinks.
+A group exactly at the average stays the same. The rate of growth is proportional to the
+gap.
+
+The word "replicator" refers to the units that copy themselves: genes, animals, habits or
+firms' business practices. The equation was introduced by Peter Taylor and Leo Jonker in
+1978, and named by Schuster and Sigmund. It was the first game dynamics studied in
+connection with evolutionary game theory.
+
+Because shares must add up to one, the equation has a built-in balance: whatever one group
+gains, others lose. That is why growth is measured relative to the average: if everyone
+earned more, nobody would gain share.
+
+What do the dynamics show? Four patterns are common. First, convergence to a mix: in the
+Hawk-Dove game, whatever the starting shares, the population approaches a fixed mix of
+Hawks and Doves. Second, takeover: in the Prisoner's Dilemma the Defectors take over.
+Third, a choice of destinations: in a coordination game, the population ends at one of two
+conventions depending on where it starts. Fourth, cycles: in rock-paper-scissors, shares
+rotate without settling down, because each strategy is beaten by another that then
+spreads.
+
+The dynamics also link back to the static ideas. A state where the shares no longer change is a
+rest point. Two connections hold in general. A stable rest point is a Nash equilibrium of
+the underlying game. And an evolutionarily stable strategy is a stable rest point, so
+evolutionary stability implies dynamic stability for this equation. The converse need
+not hold, since a stable rest point need not be an ESS. This relationship is sometimes called
+the Folk Theorem of evolutionary game theory, not to be confused with the Folk Theorem of
+repeated games.
+
+The model has a clear message: whether a population ends at a good or bad outcome depends
+on payoffs and on where it starts, not on any individual's intention.
+
+There are limits. The equation describes a very large population with random matching and
+no mutation, and it assumes that growth rates depend on payoff differences in this
+particular way. Other copying rules, such as imitating the best performer, give other dynamics.
+Discrete generations can behave differently from the smooth equation because of overshoot.
+The cycles in rock-paper-scissors can be exactly neutral in one version and spiral in or out
+in another.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Maynard Smith and Price defined an ESS as a stable state but did not model the process by
+which a population moves. Taylor and Jonker wrote that they attempt to model the dynamics
+of the game both in the continuous case, with a system of non-linear first-order
+differential equations, and in the discrete case, so that the strategy mix would evolve
+to a stable state (source 1). A further motive was to see whether the static concept of ESS
+corresponds to dynamic stability.
+
+4. HISTORY
+- Peter D. Taylor and Leo B. Jonker, "Evolutionarily stable strategies and game dynamics",
+  Mathematical Biosciences 40 (1978) 145-156, DOI 10.1016/0025-5564(78)90077-9, of Queen's
+  University, Kingston, Ontario, received June 1977 and revised February 1978 (source 1). Their
+  abstract states that they model the dynamics both in the continuous case and in the discrete
+  case, showing that the discrete case can behave differently because of an overshoot
+  phenomenon, and give an example of a dynamically stable equilibrium point that is not an ESS.
+- Zeeman (1979/1980): Christopher Zeeman, "Population dynamics from game theory", in Global
+  theory of dynamical systems, Lecture Notes in Mathematics 819, Springer, 1980, gave related
+  equations (sources 2, 3). The Stanford Encyclopedia attributes the equations to Taylor and
+  Jonker (1978) and Zeeman (1979) (source 2).
+- Naming: the replicator equation was defined for a single species by Taylor and Jonker and
+  named by Schuster and Sigmund (source 4).
+- Hofbauer, Schuster and Sigmund, "A note on evolutionary stable strategies and game
+  dynamics", Journal of Theoretical Biology 81 (1979) 609-612, cited for the theorem that an
+  ESS is an asymptotically stable rest point (source 5).
+- Josef Hofbauer and Karl Sigmund, Evolutionary Games and Population Dynamics, Cambridge
+  University Press, 1998, whose parts cover Lotka-Volterra equations, game dynamics and
+  replicator equations, permanence and stability, and population genetics (source 6).
+- Applications: Sinervo and Lively's 1996 study of lizards (example below), and the dynamics
+  of memory-one strategies in the iterated Prisoner's Dilemma following Hofbauer and Sigmund
+  (source 7).
+- Disputed points: none about priority were found in the sources consulted. Originator:
+  Taylor and Jonker, with Zeeman; popularizers: Hofbauer and Sigmund's book.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a symmetric matrix game with m pure strategies; the state is the vector of shares
+x = (x_1, ..., x_m) with the shares adding to 1.
+Symbols:
+   A          the m x m payoff matrix; A_ij is the payoff to strategy i against strategy j
+   (Ax)_i     the average payoff of strategy i in the population x: sum over j of A_ij x_j
+   x^T A x    the population average payoff: sum over i of x_i (Ax)_i
+   dx_i/dt    the rate of change of the share of strategy i
+Replicator equation (Taylor and Jonker, as in sources 1, 7, 8):
+   dx_i/dt = x_i ( (Ax)_i - x^T A x ).
+In words: the share of strategy i grows at a rate equal to its share times the amount by
+which its payoff exceeds the average. For two strategies, with x the share of the first:
+   dx/dt = x (1 - x) ( f_1(x) - f_2(x) ),
+where f_1 and f_2 are the two average payoffs.
+Basic properties: the set of states with shares adding to 1 is forward invariant, and so
+is each of its faces (source 4): a strategy absent from the population stays absent.
+Theorem (Folk Theorem of Evolutionary Game Theory, replicator version; stated in source 4):
+(a) a stable rest point is a Nash equilibrium; (b) an ESS is a locally asymptotically
+stable rest point; (c) an ESS in the interior of the simplex is globally asymptotically stable.
+Proof sketch of the conserved quantity in a balanced cyclic game: for rock-paper-scissors with
+payoffs +1, -1 and 0 (A with rows (0, -1, 1), (1, 0, -1), (-1, 1, 0)), the column sums of A
+are zero, so the payoffs (Ax)_i add up to zero, and x^T A x = 0 since A is antisymmetric. Then
+d/dt of ln(x_1 x_2 x_3) = sum over i of ( (Ax)_i - x^T A x ) = 0, so the product x_1 x_2 x_3
+stays constant and orbits are closed curves around the centre (1/3, 1/3, 1/3), not
+converging to it. This derivation is shown here.
+Assumptions: infinitely large population; random matching; fitness equals payoff; no mutation;
+selection proportional to the payoff gap.
+
+Fully worked numerical example (invented payoffs; the equation solved numerically and checked).
+Hawk-Dove with V = 4 and C = 6 from [IV.7]: average payoff of Hawk 4 - 5x, of Dove 2 - 2x,
+where x is the share of Hawks. The replicator equation is
+   dx/dt = x (1 - x) ( (4 - 5x) - (2 - 2x) ) = x (1 - x) (2 - 3x).
+Rest points: x = 0, x = 1 and x = 2/3. The slope of the right-hand side g(x) = x(1 - x)(2 - 3x)
+is g'(0) = 2 and g'(1) = 1, both positive, so the pure populations are unstable; at x = 2/3 the
+slope is -2/3, negative, so that point is stable, and it is the ESS of [IV.8].
+Path from 10 per cent Hawks (numerical solution): x = 0.100 at time 0; 0.493 at time 2; 0.626
+at time 4; 0.656 at time 6; 0.664 at time 8; 0.666 at time 10. From 95 per cent Hawks: 0.950;
+0.829 at time 2; 0.723 at time 4; 0.683 at time 6; 0.671 at time 8; 0.668 at time 10. Both
+approach 2/3 with a time constant of about 1/(2/3) = 1.5 time units, as the slope -2/3 predicts.
+Second computation (rock-paper-scissors): start at shares (0.5, 0.3, 0.2); the product x_1 x_2 x_3
+is 0.5 x 0.3 x 0.2 = 0.03. Numerical integration to time 40 gives shares such as (0.177, 0.406,
+0.417) at time 5, (0.505, 0.205, 0.290) at time 10 and (0.190, 0.327, 0.483) at time 40, and the
+product equals 0.030 to three decimal places at every printed time: the orbit cycles and does not
+settle.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Biology (lizards). DOCUMENTED research and teaching.
+ Where published and taught: B. Sinervo and C. M. Lively, "The rock-paper-scissors game and
+ the evolution of alternative male strategies", Nature 380 (21 March 1996) 240-243, DOI
+ 10.1038/380240a0 (sources 9, 10). Christian Hilbe's March 2025 seminar slides at the
+ International Centre for Theoretical Sciences use it as the first example, on mating
+ behaviour among male lizards (source 10).
+ Situation: male side-blotched lizards (Uta stansburiana) in the inner Coast Range of
+ California come in three morphs distinguished by throat colour: yellow, blue and orange.
+ Players: males of the three morphs. Choices (inherited): the morph's mating strategy.
+ Incentives: mating success. The authors studied territory use and sexual selection from
+ 1990 to 1995.
+ How the theory explains it: each morph does well against one other morph and badly against
+ another, as in rock-paper-scissors. The paper's model predicted oscillations in morph
+ frequency, and the frequencies of the three male morphs were found to oscillate over a
+ six-year period, as the replicator equation predicts for a cyclic game.
+
+Example 2 - Business and society (imitation). ILLUSTRATIVE scenario built on a DOCUMENTED
+ interpretation.
+ Documented interpretation: the Stanford Encyclopedia of Philosophy notes that the
+ evolution in evolutionary game theory need not be biological and can be cultural, meaning
+ changes in beliefs and norms over time (source 2).
+ Situation: in a town, two business practices compete: an aggressive one that grabs customers
+ and a conciliatory one. Owners copy practices that seem to pay more. Players: the owners.
+ Choices: the two practices. Incentives: profit. Payoffs: the Hawk-Dove numbers above.
+ How the theory explains it: the share of aggressive owners grows when rare, stops growing at
+ two-thirds, and settles there, for any starting share, as in the worked example. The scenario
+ is invented.
+
+Example 3 - Technology and theory (strategies in the repeated Prisoner's Dilemma). DOCUMENTED research.
+ Where published: Hofbauer and Sigmund's book (chapter 9) and an arXiv paper on good strategies
+ for the iterated Prisoner's Dilemma and their dynamics, which considers evolutionary dynamics
+ among memory-one strategies and writes the dynamical system as the Taylor-Jonker game dynamics
+ equations, d pi_i / dt = pi_i (A_i pi - A_pi pi) (source 7).
+ Situation: a population of players who remember only the last round plays the iterated
+ Prisoner's Dilemma. Players: individuals or programs. Choices: memory-one strategies.
+ Incentives: average payoff.
+ How the theory explains it: the replicator equation moves the shares of strategies according
+ to their payoff relative to the average. No specific result of the paper
+ is claimed here.
+
+7. RELATIONSHIPS
+Generalises: Evolutionary Game Theory ([IV.7]) in its dynamic form; the Lotka-Volterra
+equations are related to it (source 6, contents).
+Generalised by: other game dynamics, such as best-response and imitation dynamics (Chapter
+XIII population games), and replicator-mutator equations.
+Differs from nearby theories: the Evolutionarily Stable Strategy ([IV.8]) is a static test,
+while this entry describes motion; Fictitious Play and Multiplicative Weights (Chapter IX) are
+learning algorithms with a different interpretation.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- It models only selection, not mutation; strategies absent from the population cannot appear.
+- Results can change under other dynamics or time delays: an ESS can be unstable once time
+  constraints are added (source 11).
+- Discrete-generation versions can overshoot and behave differently from the continuous
+  equation (source 1).
+- Cycles in rock-paper-scissors are neutral in the simplest version, so predictions about
+  their amplitude depend on the starting point.
+- Stable rest points are Nash equilibria but not every Nash equilibrium is stable.
+
+9. SOURCES
+ 1. Taylor, P. D. and Jonker, L. B. Evolutionarily stable strategies and game dynamics.
+    Mathematical Biosciences 40 (1978) 145-156. DOI 10.1016/0025-5564(78)90077-9.
+    https://www.energia.mta.hu/~szabo/EGT20/library/taylor_mbs78.pdf [PRIMARY]
+    Record: https://portal.mardi4nfdi.de/wiki/Publication:1253195 [SECONDARY]
+ 2. Stanford Encyclopedia of Philosophy, Evolutionary Game Theory.
+    https://plato.stanford.edu/archives/fall2006/entries/game-evolutionary/
+    [SECONDARY]
+ 3. Zeeman, E. C. Population dynamics from game theory, in Global theory of dynamical
+    systems, Lecture Notes in Mathematics 819, Springer, 1980 (cited in source 11).
+    [PRIMARY]
+ 4. Cressman, R. and Tao, Y. The replicator equation and other game dynamics. PNAS (2014).
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC4113915 [PRIMARY]
+ 5. Hofbauer, J., Schuster, P. and Sigmund, K. A note on evolutionary stable strategies and
+    game dynamics. Journal of Theoretical Biology 81 (1979) 609-612 (cited in source 11).
+    [PRIMARY]
+ 6. Hofbauer, J. and Sigmund, K. Evolutionary Games and Population Dynamics. Cambridge
+    University Press, 1998 (contents).
+    https://cambridge.org/core/product/identifier/CBO9781139173179A181/type/BOOK_PART
+    [PRIMARY]
+ 7. "The Iterated Prisoner's Dilemma: Good Strategies and Their Dynamics" (arXiv:1211.0969).
+    https://arxiv.org/pdf/1211.0969 [SECONDARY]
+ 8. Open Yale Courses, ECON 159 Lecture 12, Evolutionary stability: social convention,
+    aggression, and cycles. https://oyc.yale.edu/node/1003 [PRIMARY course material]
+ 9. Sinervo, B. and Lively, C. M. The rock-paper-scissors game and the evolution of
+    alternative male strategies. Nature 380 (1996) 240-243. DOI 10.1038/380240a0.
+    https://www.nature.com/articles/380240a0.pdf [PRIMARY]
+10. Hilbe, C. Seminar slides, International Centre for Theoretical Sciences, 11 March 2025.
+    https://www.icts.res.in/sites/default/files/seminar%20doc%20files/Christian%20Hilbe-11.03.2025.pdf
+    [PRIMARY course material]
+11. Abstract on ESS and replicator dynamics under time constraints, 12th QTDE conference.
+    https://www.math.u-szeged.hu/12QTDE/abspdf.php?tid=112 [SECONDARY]
+
+================================================================================
+End of Chapter IV.
+================================================================================

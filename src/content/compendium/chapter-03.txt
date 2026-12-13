@@ -1,0 +1,1082 @@
+THEORY GAMBIT COMPENDIUM
+Chapter III - The Classic Games (5 of 21 entries written)
+================================================================================
+
+Contents of this chapter
+  [III.1] Prisoner's Dilemma
+  [III.2] Stag Hunt
+  [III.3] Chicken and Hawk-Dove
+  [III.4] Battle of the Sexes
+  [III.5] Matching Pennies and Rock-Paper-Scissors
+
+How to read an entry
+  Each entry has nine parts: definition, plain-language explanation, the problem
+  it solved, history, formal mathematics with a worked example, three examples,
+  relationships, limitations, and sources. Examples are labelled DOCUMENTED (a
+  real case with a cited source) or ILLUSTRATIVE (an invented teaching
+  scenario). Sources are labelled PRIMARY (original papers, books, course
+  materials) or SECONDARY (surveys, encyclopedias, commentary). Formulas are
+  written in plain text: x_i means x with subscript i, and ^ marks a power or a
+  transpose.
+
+================================================================================
+
+CHAPTER III - THE CLASSIC GAMES (21 entries)
+--------------------------------------------------------------------------------
+Chapter introduction
+
+Chapters I and II supplied the vocabulary and the solution concepts. Chapter III
+puts them to work on the small, named games that every course and textbook
+returns to. Each classic game is a miniature of a recurring tension. The
+Prisoner's Dilemma, the Stag Hunt, Chicken and the Battle of the Sexes are the
+four well-known two-by-two games in which players have two options each: they
+differ in whether the danger is betrayal, distrust, collision or disagreement.
+Matching Pennies and Rock-Paper-Scissors show what happens when interests are
+perfectly opposed. Later entries of the chapter move to laboratory games about
+fairness and trust (Ultimatum, Dictator, Trust), to collective-action problems
+(Public Goods, Tragedy of the Commons, Volunteer's Dilemma), to games that test
+backward reasoning and beliefs about others (Centipede, Traveler's Dilemma,
+Keynesian Beauty Contest), to contests (Dollar Auction, War of Attrition,
+Colonel Blotto) and to the three oldest models of market competition (Cournot,
+Bertrand, Stackelberg) and of location (Hotelling).
+
+Two cautions apply throughout. First, a named game is a template, and a real
+situation fits it only if its payoff ordering really matches; the entries state
+the ordering that defines each game. Second, the stories attached to the games
+(prisoners, hunters, drivers, couples) are teaching devices. Several have
+disputed or later-added origins, and each entry records what the sources say.
+
+================================================================================
+[III.1] PRISONER'S DILEMMA (prisoners' dilemma; PD; social dilemma in its
+  two-person form)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+The Prisoner's Dilemma is a two-player game in which each player has a
+dominant choice to "defect", yet both players would be better off if both chose
+"cooperate" instead.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Imagine two people who have jointly done something wrong and are questioned in
+separate rooms. Each can stay silent, which helps the partner, or confess, which
+helps oneself at the partner's expense. Game theorists call staying silent
+"cooperating" and confessing "defecting", though the labels have nothing to do
+with morality; they only name the two options.
+
+The payoffs have a special order. If the other person stays silent, confessing
+earns you something better than silence does (you go free instead of receiving a
+token sentence). If the other person confesses, confessing again is still better
+(a medium sentence instead of the worst one). So whatever the partner does,
+confessing is your better reply. A choice that is best against every possible
+choice of the other player is called a dominant strategy. Both players reason in
+the same way, both confess, and both receive a medium sentence.
+
+The puzzle is that the medium sentence is worse for both than the token
+sentence they would have got by both staying silent. Each person acted sensibly,
+yet together they ended up worse off. In the usual vocabulary, the outcome
+reached by dominance is not Pareto efficient, which means that some other
+outcome would make everybody better off and nobody worse off.
+
+To see how general this is, replace the prisoners by two shops on one street.
+Each would like to cut prices to steal customers, but if both cut, both earn
+less than if both had kept prices high. Replace them by two students on a joint
+project, each tempted to do less work, or by many fishing boats sharing one
+stock of fish. The same ordering of payoffs appears: the private temptation to
+defect always beats cooperating, but joint defection is worse than joint
+cooperation.
+
+The four payoffs are named. T is the "temptation" (you defect, the other
+cooperates), R is the "reward" for mutual cooperation, P is the "punishment" for
+mutual defection, and S is the "sucker's payoff" (you cooperate, the other
+defects). The dilemma requires T > R > P > S. Many authors add the condition
+that 2R > T + S, so that taking turns at exploiting each other is not better
+than steady cooperation.
+
+Several things can change the outcome. Binding contracts change the payoffs by
+adding penalties for defecting. Repetition changes the game, because defecting
+today can be punished tomorrow; this is the subject of later entries on
+repeated games. Reputation, norms and trust do something similar. Talking alone
+does not help if nothing makes a promise binding, since each player can still
+gain by breaking it.
+
+Real people do not always defect. In classroom and laboratory versions, a
+sizeable minority cooperate. This does not refute the theory: the theory says
+what a player who cares only about the listed payoffs should do. If players also
+care about fairness or the partner's welfare, the true payoffs are different and
+the game may no longer be a dilemma at all.
+
+The assumption that matters most is that the listed payoffs capture everything
+the players care about. If they do not, the label "Prisoner's Dilemma" has been
+applied to the wrong game.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The game came out of research on strategy at the RAND Corporation after the
+Second World War. According to the Stanford Encyclopedia of Philosophy, Merrill
+Flood and Melvin Dresher were interested in the game because it seemed to be a
+counterexample to the idea that the Nash equilibrium of a game is always its
+natural solution: the unique equilibrium here is bad for both players (source
+1).
+The game therefore tests whether individual rationality and collective benefit
+can pull apart.
+
+4. HISTORY
+- Merrill Flood and Melvin Dresher devised puzzles with this structure in 1950 at
+  the RAND Corporation, as part of RAND's investigations into game theory. In
+  early 1950 they ran an experiment in which two colleagues played the game one
+  hundred times in succession; the results were written up in a RAND report
+  (Flood 1952), according to source 1.
+- John Nash commented in writing on a draft of Flood's report, and his 1950 PhD
+  dissertation contains a game with the same structure (source 1).
+- Authorship of the name is disputed. Earlier versions of the Stanford
+  Encyclopedia entry credit Albert Tucker, who gave the prison-sentence story to
+  an audience of Stanford psychologists, with the title (source 1, archived
+  edition of 2013). The current edition notes that the earliest use of the label
+  in print is by Luce and Raiffa (1957), and that Tucker's handout carried the
+  title only when it was published decades later (source 1).
+- Duncan Luce and Howard Raiffa, Games and Decisions (Wiley, 1957), carried the
+  game and its name into the textbook literature (source 1).
+- Howard Raiffa became interested in the same game at about the same time as
+  Flood and Dresher, but does not claim to have discovered it (source 1).
+- Originator: Flood and Dresher. Popularizers of the story and the name: Tucker
+  and Luce and Raiffa, with the exact credit disputed as stated above.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a two-player game in strategic form with strategies C (cooperate)
+and D (defect).
+   Payoff matrix (row player's payoff first):
+                 C        D
+        C      R, R     S, T
+        D      T, S     P, P
+Symbols: T temptation, R reward, P punishment, S sucker's payoff.
+Condition PD1 (source 1): T > R > P > S.
+Optional condition: 2R > T + S, so that alternating C,D and D,C does not beat
+steady mutual cooperation in repeated play.
+Meaning: defection pays more whatever the opponent does, yet mutual cooperation
+pays more to both than mutual defection.
+
+Theorem (stated in source 1): under PD1, D strictly dominates C for each player,
+so (D, D) is the unique Nash equilibrium (in fact the only strong equilibrium),
+and (C, C) gives each player more than (D, D).
+Proof: if the column player cooperates, the row player gets R from C and T from
+D, and T > R. If the column player defects, the row player gets S from C and P
+from D, and P > S. So D is better in both cases. By symmetry the same holds for
+the column player. Since R > P, (C, C) beats (D, D) for both.
+Assumptions: each player knows its own payoffs (source 1 notes this suffices for
+the dominance argument), the game is played once, and the payoffs are the whole
+of what players care about.
+
+Repeated-game extension (standard result; source 1 describes the GRIM strategy
+as an equilibrium of the indefinitely repeated game): with discount factor d
+between 0 and 1, cooperating forever against a grim-trigger opponent is worth
+R/(1 - d) and defecting once and then being punished forever is worth
+T + d*P/(1 - d). Cooperation is sustainable when d >= (T - R)/(T - P).
+
+Worked example. Take T = 5, R = 3, P = 1, S = 0.
+   Condition check: 5 > 3 > 1 > 0 holds, and 2R = 6 > T + S = 5 holds.
+   Suppose the partner cooperates with probability q. Defecting gives
+   5q + 1(1 - q) = 4q + 1; cooperating gives 3q + 0(1 - q) = 3q. The difference
+   is q + 1, which is positive for every q between 0 and 1, so defecting is
+   always better.
+   Outcome: (D, D) gives (1, 1) while (C, C) gives (3, 3).
+   Repeated play: the threshold is d >= (5 - 3)/(5 - 1) = 2/4 = 0.5. At d = 0.5,
+   cooperating forever is worth 3/(1 - 0.5) = 6, and defecting once then facing
+   punishment is worth 5 + 0.5*1/(0.5) = 6, so a player with d = 0.5 is just
+   indifferent; above 0.5 cooperation is strictly better.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life: a joint homework project (ILLUSTRATIVE; invented
+scenario).
+ Where taught: Ben Polak's Yale course ECON 159 mentions joint homework and
+  video projects as settings in which each individual may have an incentive to
+  shirk (Lecture 2, https://oyc.yale.edu/node/993, source 2). The numbers below
+  are invented.
+ Situation: two students share one grade for a joint assignment. Players: the
+  two students. Choices: work hard (cooperate) or coast (defect). Incentives:
+  each hour of effort is costly, and the grade depends on the sum of both
+  efforts. With T = 5 (partner works, you coast), R = 3 (both work), P = 1 (both
+  coast), S = 0 (you work, partner coasts), coasting is dominant.
+ How the theory explains the outcome: both coast, producing a weak assignment
+  that both would have preferred to avoid. A plan that makes effort visible, or
+  a series of assignments with the same partner, changes the incentives.
+
+Example 2 - Business: a price war (ILLUSTRATIVE; invented scenario).
+ Where taught: Polak's Lecture 2 lists price competition between two firms as a
+  setting with a prisoners' dilemma aspect (source 2); Lecture 1 does the same
+  (https://oyc.yale.edu/node/992, source 3). The figures below are invented.
+ Situation: two petrol stations on opposite corners each choose a high or a low
+  price. Players: the two owners. High prices from both give each a profit of
+  3 (in thousands per week); both low gives 1; a lone cutter earns 5 and the
+  undercut station earns 0.
+ How the theory explains the outcome: whatever the rival does, cutting earns
+  more, so both cut and each earns 1 instead of 3. The pattern is the same
+  ordering T > R > P > S. Escape routes named in the lecture material are
+  repeated interaction and enforceable agreements; the latter are illegal
+  between competitors in many countries.
+
+Example 3 - History and technology: the first experiment (DOCUMENTED).
+ Where published: the Stanford Encyclopedia of Philosophy entry "Prisoner's
+  Dilemma" describes the early-1950 RAND experiment (source 1,
+  https://plato.stanford.edu/ENTRIES/prisoner-dilemma/).
+ Situation: Flood and Dresher asked two professional colleagues to play a game
+  with the dilemma's payoff structure one hundred times in succession. Players:
+  the two colleagues. Choices: the two moves of the game each round. Incentive:
+  the experimental payoffs.
+ How the theory explains the result: the one-shot analysis predicts defection in
+  every round, so the experiment tested whether repetition changes that. Later
+  theory (Chapter IV) explains why repetition can matter: with a continuing
+  future, a defection today can be punished tomorrow. The moves actually
+  recorded are in the RAND report cited by the encyclopedia.
+
+7. RELATIONSHIPS
+- Generalises: nothing directly; it is a base case. Its multi-player version is
+  the public goods game ([III.9]) and the Tragedy of the Commons ([III.10]).
+- Is generalised by: repeated games ([IV.1]), the Folk Theorem ([IV.2]) and
+  Axelrod's tournaments ([IV.3]), which ask when cooperation survives.
+- Differs from the Stag Hunt ([III.2]): there defection is not dominant and
+  mutual cooperation is itself an equilibrium. Differs from Chicken ([III.3]):
+  there mutual defection is the worst outcome, not a stable one. Source 1
+  discusses the Stag Hunt and the Dilemma side by side.
+- Uses dominant strategies and Nash equilibrium (Chapter II) as the solution
+  concepts that deliver the bad outcome.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The game says nothing about morality. Defect and cooperate are labels for
+  payoff-ordered choices.
+- A real situation is a Prisoner's Dilemma only if the payoff ordering holds
+  for the actual players. Many real "dilemmas" are Stag Hunts or Chicken.
+- Cooperation by real people in experiments does not refute the model; it
+  suggests the true payoffs include other motives (source 3 notes that only
+  about 15% of the class chose the dominated option in its classroom version
+  and about 30% in larger experiments).
+- Repetition helps only under conditions (an uncertain or long horizon and
+  enough patience); with a known last round, source 4 shows that cooperation
+  failed to hold up in the classroom games played twice and three times.
+- The story of the prisoners is not about real criminal procedure.
+
+9. SOURCES
+ 1. Stanford Encyclopedia of Philosophy, "Prisoner's Dilemma" (first published
+    1997; substantive revision 2025). https://plato.stanford.edu/ENTRIES/prisoner-dilemma/
+    [SECONDARY]. Archived 2013 edition: https://plato.stanford.edu/archives/sum2013/entries/prisoner-dilemma/
+ 2. Polak, B. Open Yale Courses, ECON 159 Game Theory, Lecture 2, "Putting
+    Yourselves into Other People's Shoes". https://oyc.yale.edu/node/993 [PRIMARY]
+ 3. Polak, B. Open Yale Courses, ECON 159, Lecture 1, "Introduction: Five First
+    Lessons", and the "Summary & Lessons of the First Class".
+    https://oyc.yale.edu/node/992 ;
+    https://oyc.yale.edu/sites/default/files/summary%20of%20first%20class.pdf [PRIMARY]
+ 4. Polak, B. Open Yale Courses, ECON 159, Lecture 21, "Repeated Games:
+    Cooperation vs. the End Game". https://oyc.yale.edu/node/1013 [PRIMARY]
+ 5. Luce, R. D. and Raiffa, H. (1957). Games and Decisions: Introduction and
+    Critical Survey. New York: Wiley. [PRIMARY]
+
+================================================================================
+[III.2] STAG HUNT (assurance game; Rousseau's hunt)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+The Stag Hunt is a two-player coordination game in which hunting together gives
+each player the best outcome but is risky, while acting alone gives a smaller,
+safe outcome.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Picture two hunters in a forest. A stag is large and feeds both of them well,
+but it can only be caught if both stay at their posts. A hare is small, and
+either hunter can catch one alone. If you hunt the stag and your partner wanders
+off after a hare, you go hungry. If you hunt the hare, you eat a little whatever
+your partner does.
+
+Write the payoffs as numbers. Stag together gives 4 to each. Hare alone gives 3
+whatever the partner does. Stag while the partner hunts the hare gives 0. Nobody
+is betraying anyone here, and hunting the hare is not tempting for its own sake:
+it is a safe fallback. That is the key difference from the Prisoner's Dilemma
+([III.1]), where defecting is attractive even if the partner cooperates.
+
+The game has two stable outcomes, called Nash equilibria: both hunt the stag, and
+both hunt the hare. In a Nash equilibrium nobody can do better by changing
+their own choice alone. If you are sure the partner will hunt the stag, you
+should too. If you are sure the partner will go for the hare, you should do the
+same. So each choice is the right reply to a belief about the other, and both
+sets of beliefs are self-confirming.
+
+The first outcome is better for both: it is the payoff-dominant equilibrium. The
+second outcome is safer: the hare pays 3 for certain, while the stag pays 4 only
+if the partner cooperates. Which equilibrium people reach depends on trust. In
+this example the stag is worth hunting only if you believe the partner will join
+with probability above 3/4, because 4 times that probability must beat the safe
+3. That threshold is the heart of the game. The higher the cost of being let
+down, the more trust is needed.
+
+There is a third equilibrium in which each player randomises, hunting the stag
+with probability 3/4. It is unstable in a practical sense, because a small
+change in beliefs pushes players towards one of the pure outcomes.
+
+Talking helps in the Stag Hunt, unlike in the Prisoner's Dilemma. A player who
+says "I will hunt the stag" gives the other no reason to doubt, since both
+prefer to coordinate on the stag. That is why the game is sometimes called an
+assurance game: what people need is assurance, not enforcement. This also makes
+the game a useful model of social trust. Bank runs, technology standards that
+need many adopters, and work teams whose members each fear that the others will
+slack all have this shape.
+
+The Stag Hunt is not a prediction that groups will fail. It says that two kinds
+of society are both consistent with the same payoffs: one in which cooperation
+is expected and sustained, and one in which people retreat to safety. Which one
+appears depends on history, signals and the expectations people form, which the
+model leaves open.
+
+The assumption to watch is that the payoff ordering really is stag-together,
+then hare, then the failed stag. If failing at the stag costs little, the game
+turns into something easier; if the hare is worth more than the stag shared, the
+game turns into something harsher.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Rousseau's brief story of hunters raised a question about how people come to
+act together without formal promises, and the modern game was adopted to study
+it. Skyrms calls the game a prototype of the social contract (source 1), and the
+reviewer of his book reports his claim that it gives a better reformulation of
+the social-contract problem than the Prisoner's Dilemma does (source 2). The
+game isolates the case in which cooperation is rational if expected, and
+fragile if not.
+
+4. HISTORY
+- Origin of the story: Jean-Jacques Rousseau, A Discourse on Inequality (1755),
+  contains the passage about hunters who stay at their posts for a stag but would
+  chase a hare passing within reach (as quoted in source 1).
+- Earlier precursor: David Hume's example of two men who row a boat together
+  by convention, without any promise, is discussed in the same chapter of
+  Skyrms's book (source 1). In that picture the best outcome occurs if both
+  row, and the worst for you is to row alone.
+- Formalisation: the structure was worked out in game theory as an "assurance
+  game". Brian Skyrms, The Stag Hunt and the Evolution of Social Structure
+  (Cambridge University Press, 2004; imprint dates in catalogues run from
+  December
+  2003 to 2004) made the game the centre of a study of how social structure
+  emerges through location, signalling and association (sources 1 and 3).
+- Originator of the story: Rousseau; the game-theoretic version has no single
+  inventor in the sources found; the popularizer is Skyrms.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a symmetric two-player game with strategies S (stag) and H (hare).
+   Payoff matrix (row player first):
+                 S        H
+        S      a, a     c, b
+        H      b, c     d, d
+   with a > b >= d > c (stag together is best; the hare is safe; being the only
+   stag hunter is worst). In the common version b = d, so the hare pays the same
+   whatever the partner does.
+Symbols: a the payoff from joint stag hunting; b the hare payoff when the partner
+hunts stag; d the hare payoff when the partner hunts hare; c the payoff of
+hunting stag alone.
+Meaning: both (S, S) and (H, H) are equilibria; only the first is best for both.
+
+Results (standard):
+ - Pure equilibria: (S, S) and (H, H) when a > b and d > c.
+ - Mixed equilibrium: each player plays S with probability p* = (d - c)/((a - b)
+   +
+   (d - c)), found by setting a*p + c*(1 - p) equal to b*p + d*(1 - p).
+ - Equilibrium selection: Harsanyi and Selten's risk dominance picks the
+   equilibrium for which the product of the players' losses from deviating is
+   larger; the payoff-dominant equilibrium is the one best for all. The two
+   criteria can disagree in this game.
+Assumptions: complete information, simultaneous choices, one-shot play.
+
+Worked example. a = 4, b = d = 3, c = 0 (stag together 4 each; hare 3; lone stag
+0).
+   Best replies: if the partner plays S, then S gives 4 and H gives 3, so S is
+   better. If the partner plays H, then S gives 0 and H gives 3, so H is better.
+   Hence (S, S) and (H, H) are equilibria.
+   Mixed equilibrium: the partner plays S with probability p. Playing S gives
+   4p, playing H gives 3. Indifference: 4p = 3, so p = 3/4. In that equilibrium
+   each player earns 3, which is no better than the safe hare.
+   Belief threshold: S is the better reply whenever the believed probability that
+   the partner hunts the stag exceeds 3/4.
+   Risk dominance: at (S, S) a unilateral deviation costs 4 - 3 = 1, so the
+   product of deviation losses is 1 x 1 = 1. At (H, H) a deviation costs
+   3 - 0 = 3, giving 3 x 3 = 9. (H, H) is risk dominant; (S, S) is payoff
+   dominant.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life: carrying a sofa (ILLUSTRATIVE; invented scenario).
+ Where taught: the game is taught as the standard example of coordination
+  problems in which communication helps. Polak's Yale Lecture 5 states that in
+  coordination problems, unlike in prisoners' dilemmas, simply communicating may
+  be a remedy (https://oyc.yale.edu/node/996, source 4).
+ Situation: two neighbours agree to move a heavy sofa; each can show up on time
+  (stag) or leave to finish a smaller task (hare). Players: two neighbours.
+  Incentives: the sofa moves only if both lift; a lone lifter wastes the effort.
+ How the theory explains it: both showing up and both not showing up are
+  consistent outcomes. A confirming message ("see you at 10") works because
+  both prefer to turn up if sure of the other, which is the assurance logic.
+
+Example 2 - Business and policy: a technology standard needing many adopters
+(ILLUSTRATIVE; invented scenario).
+ Where taught: Polak's Lecture 5 lists bank runs and investment games as
+  coordination problems of this kind (source 4, title of lecture).
+ Situation: two firms can each invest in a new shared charging standard
+  (stag) or keep their own proprietary one (hare). Payoffs: the shared standard
+  is worth 4 to each only if both invest; keeping the proprietary version is
+  worth 3; investing alone is worth 0.
+ How the theory explains it: both outcomes are stable. A regulator's
+  announcement or an industry body that lets firms commit to the standard
+  shifts beliefs above the 3/4 threshold; without it the industry may remain
+  in the safe, fragmented equilibrium.
+
+Example 3 - History and philosophy: Rousseau's and Hume's cases (DOCUMENTED).
+ Where published: Skyrms, The Stag Hunt and the Evolution of Social Structure
+  (Cambridge University Press), opening chapter "The Stag Hunt"
+  (https://www.cambridge.org/core/product/identifier/CBO9781139165228A007/type/BOOK_PART,
+  source 1).
+ Situation: Rousseau's hunters and Hume's rowers. Players: the members of a
+  small group. Choices: keep to the joint task or take an immediate private
+  gain. Incentives: the best outcome needs everyone; a lone effort is wasted.
+ How the theory explains it: Skyrms treats the stag hunt as a prototype of the
+  social contract (source 1) and builds on it a study of how social structure
+  emerges (source 3). In the game's terms, joint action holds when each
+  member expects the others to keep to it, and fails when that expectation
+  fails.
+
+7. RELATIONSHIPS
+- Contrasts with the Prisoner's Dilemma ([III.1]): there defection is dominant;
+  here the cooperative outcome is an equilibrium.
+- Related to focal points and equilibrium selection ([II.13]) and to Chicken
+  ([III.3]), whose equilibria involve miscoordination
+  as the worst outcome rather than the safe one.
+- Related to the Battle of the Sexes ([III.4]): both are coordination games,
+  but there players disagree over which equilibrium is best, and here they
+  agree but fear to try.
+- Is the model behind evolutionary accounts of trust and social structure
+  (Chapter IV) developed in source 3.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Real stag hunts require the payoff ordering; if the stag is worth less than
+  the hare, the dilemma disappears.
+- The game does not say which equilibrium occurs. Equilibrium selection needs
+  extra assumptions such as risk dominance, payoff dominance or learning.
+- Imprint dates for Skyrms's book differ between catalogues (December 2003 versus
+  2004), so citations use "2004" with this note.
+- Rousseau's passage is brief; the payoffs are modern additions.
+
+9. SOURCES
+ 1. Skyrms, B. (2004). The Stag Hunt and the Evolution of Social Structure.
+    Cambridge: Cambridge University Press. Opening chapter:
+    https://www.cambridge.org/core/product/identifier/CBO9781139165228A007/type/BOOK_PART
+    Front matter: https://bilder.buecher.de/zusatz/22/22362/22362426_lese_1.pdf [PRIMARY]
+ 2. Review of Skyrms (2004), Economics and Philosophy 22 (2006), 441-468,
+    doi:10.1017/S026626710621112X. https://cambridge.org/core/journals/economics-and-philosophy/article/stag-hunt-and-the-evolution-of-social-structure-brian-skyrms-cambridge-university-press-2004-149-pages/0960CF93AD9F4F6A3290941A553B80D4 [SECONDARY]
+ 3. Cambridge University Press book page, The Stag Hunt and the Evolution of
+    Social Structure. https://www.cambridge.org/9780521533928 [SECONDARY]
+ 4. Polak, B. Open Yale Courses, ECON 159, Lecture 5, "Nash Equilibrium: Bad
+    Fashion and Bank Runs". https://oyc.yale.edu/node/996 [PRIMARY]
+
+================================================================================
+[III.3] CHICKEN AND HAWK-DOVE (game of chicken; snowdrift game; brinkmanship
+  game; hawk-dove game)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Chicken is a two-player game in which each player prefers to hold firm while the
+other gives way, but mutual holding firm is the worst outcome for both; its
+biological twin is the Hawk-Dove game.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Two drivers speed towards each other along a single-lane road. Each can swerve
+or drive straight. If one swerves and the other does not, the one who held firm
+wins and the one who swerved is called a "chicken", a coward. If both swerve,
+nobody wins or loses much. If neither swerves, they crash, which is the worst
+outcome for both. The game is named after this teenage dare.
+
+The payoff order tells the story. Best for you is to go straight while the other
+swerves. Second best is for both to swerve. Third is to swerve while the other
+goes straight. Worst is a crash. Writing the four payoffs as T (temptation), R
+(reward), S (sucker) and P (punishment), the order of Chicken is T > R > S > P
+(source 3). Compare the Prisoner's Dilemma ([III.1]), where the order is T > R >
+P > S. The only change is that the two lowest payoffs swap places, and that one
+swap changes everything. In Chicken there is no dominant strategy: if the other
+driver swerves you want to go straight, but if the other goes straight you want
+to swerve.
+
+The game has two pure Nash equilibria, both involving miscoordination in the
+sense that the players do different things: one swerves and the other drives
+straight. Each equilibrium is stable (neither driver can gain by changing alone)
+but unfair, because one driver is happy and the other is not. Games of this
+kind are called anti-coordination games: the players gain by doing opposite
+things.
+
+There is also a mixed equilibrium, in which each driver randomises. In it, there
+is a positive chance of a crash, because both can happen to choose to go
+straight. Randomisation is stable here only because it makes each player
+indifferent, but it is risky: the more the players fear a crash, the more they
+swerve.
+
+What matters strategically in Chicken is commitment. If you could visibly throw
+your steering wheel out of the window, the other driver, seeing that you cannot
+swerve, would swerve, and you would win. That is why Chicken is a standard model
+for threats, brinkmanship and reputation. Whoever credibly binds themselves
+gains, provided the other side notices.
+
+Biologists use the same structure for animal contests. Two animals compete for a
+resource worth V. A "hawk" fights until injured or until the other retreats; a
+"dove" displays and retreats if attacked. If injury costs C, and C is larger than
+V, the game is Chicken-shaped: two hawks meeting do worse than a hawk meeting a
+dove. In a large population, neither pure type takes over; a stable mix of hawks
+and doves appears, in which the share of hawks equals V/C.
+
+The important caution is that Chicken is a one-shot sketch. In real
+confrontations
+the stakes rise gradually, players can talk, and there is a chance of an
+accident. A model that fixes four payoffs cannot say whether a particular crisis
+will end in a swerve or a crash.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Two separate problems produced the same mathematics. In the 1950s and 1960s,
+writers on nuclear strategy used the teenage dare to explain brinkmanship: how
+two sides can each push, hoping the other backs down. In biology, John Maynard
+Smith and George Price asked why many animal contests end with ritual display
+rather than lethal fighting, and what mix of behaviours could persist in a
+population (sources 1 and 4).
+
+4. HISTORY
+- Bertrand Russell compared the arms race to the game in print in the later
+  1950s. Sources differ on the date: one survey cites Russell's 1959 book Common
+  Sense and Nuclear Warfare for the description (source 2), while Barry
+  O'Neill's
+  survey of game theory in international relations says Russell used the
+  teenage dare as an analogy for the arms race in 1957 (source 1).
+- O'Neill adds that the mathematical 2x2 game of Chicken first appears in the
+  mid-1960s, with Anatol Rapoport defining it in 1965, and that its sources
+  were peace activists rather than nuclear planners (source 1).
+- John Maynard Smith and George Price, "The logic of animal conflict", Nature
+  (1973), gave the earliest form of the Hawk-Dove game as cited in lecture
+  notes (source 4); Maynard Smith's book Evolution and the Theory of Games
+  (Cambridge University Press, 1982) presented the standard version (source 4).
+- Originator of the dare analogy for strategy: Russell. Originator of the formal
+  matrix in political science: Rapoport. Originator of Hawk-Dove: Maynard Smith
+  and Price. The two formal versions are mathematically the same game (sources
+  2 and 3).
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a symmetric two-player game with strategies Swerve (C) and Straight
+(D).
+   Payoff matrix (row player first):
+                  Swerve     Straight
+     Swerve        R, R       S, T
+     Straight      T, S       P, P
+   with T > R > S > P (source 3).
+Meaning: each player gains by being the only one to hold firm; both holding
+firm is the worst result.
+
+Hawk-Dove form (source 4): V is the value of the resource, C the cost of a fight.
+                  Hawk                Dove
+     Hawk      (V-C)/2, (V-C)/2        V, 0
+     Dove           0, V             V/2, V/2
+   Chicken-shaped when C > V.
+
+Results:
+ - Pure Nash equilibria: (Swerve, Straight) and (Straight, Swerve).
+ - Mixed equilibrium of Chicken: let s be the probability of swerving. The
+   opponent is indifferent when s*R + (1 - s)*S = s*T + (1 - s)*P, giving
+   s = (S - P)/((T - R) + (S - P)).
+ - Hawk-Dove: if C > V, the fraction of hawks h* = V/C in the mixed
+   equilibrium (an evolutionarily stable mix; see [IV.8]). Proof: hawks earn
+   h*(V - C)/2 + (1 - h*)V; doves earn (1 - h*)V/2; setting them equal gives
+   h* = V/C.
+Assumptions: complete information, simultaneous choice, one shot.
+
+Worked example. Chicken with T = 4, R = 3, S = 1, P = 0.
+   Order check: 4 > 3 > 1 > 0 holds.
+   Mixed equilibrium: s = (1 - 0)/((4 - 3) + (1 - 0)) = 1/2.
+   Check: swerving yields 3(0.5) + 1(0.5) = 2; going straight yields
+   4(0.5) + 0(0.5) = 2, so the player is indifferent. Expected payoff is 2.
+   Pure equilibria give (4, 1) and (1, 4), so the mixed outcome gives each
+   player 2, which is better than the loser's 1 and worse than the winner's 4.
+   Crash probability: (1/2)(1/2) = 1/4.
+   Hawk-Dove with V = 4, C = 6: h* = 4/6 = 2/3. Hawks earn (2/3)(-1) + (1/3)(4)
+   = 2/3; doves earn (1/3)(2) = 2/3. Equal, as required.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life: one parking space (ILLUSTRATIVE; invented scenario).
+ Where taught: the teenage-driver version is the standard classroom story
+  (source 3 describes the structure for general readers).
+ Situation: two drivers see the last parking space from opposite ends of a
+  narrow street. Players: the two drivers. Choices: yield or push on.
+  Incentives:
+  the space is worth 4 to its taker, yielding costs little, and scraping
+  cars costs more than the space is worth.
+ How the theory explains it: neither wants to be the one who pushes into a
+  collision, yet each hopes the other yields. A visible commitment (inching
+  forward with the indicator on) pushes the other to yield, and a driver who
+  seems unable to yield wins the space.
+
+Example 2 - History and policy: nuclear brinkmanship (DOCUMENTED).
+ Where published: Barry O'Neill's survey of international-relations applications
+  of game theory (the document is titled "International Relations Applications
+  of Game Theory"; York University repository,
+  https://yorkspace.library.yorku.ca/bitstream/handle/10315/1425/YCI0083.pdf,
+  source 1).
+ Situation: Russell likened the competition between East and West to the
+  dare; the survey argues that the formal Chicken matrix came after, and not
+  before, the strategy of nuclear brinkmanship. Players: two nuclear
+  powers. Choices: back down or hold firm. Incentive: each wants the other to
+  yield; mutual holding firm risks catastrophe.
+ How the theory explains it: the analogy captures the pressure towards
+ escalation
+  and the value of credible commitment. The same survey cautions against
+  concluding that game theory guided nuclear policy in the 1950s.
+
+Example 3 - Biology: animal contests (DOCUMENTED).
+ Where published: Maynard Smith and Price, "The logic of animal conflict",
+  Nature (1973), and Maynard Smith, Evolution and the Theory of Games (1982), as
+  summarised in a Munich university lecture on game theory
+  (source 4).
+ Situation: animals of one species contest a resource of value V; hawks escalate
+  and doves retreat; injury costs C.
+ How the theory explains it: with C larger than V, neither pure type spreads
+  through the whole population; hawks and doves coexist with the fraction of
+  hawks equal to V/C.
+
+7. RELATIONSHIPS
+- Contrasts with the Prisoner's Dilemma ([III.1]): same four payoffs, but the
+  two lowest are swapped, and defection is no longer dominant.
+- Contrasts with the Stag Hunt ([III.2]), where the equilibria are matching
+  choices, and the Battle of the Sexes ([III.4]), where both prefer to
+  coordinate; in Chicken both gain by doing different things.
+- Generalised by: correlated equilibrium ([II.7]), in which a signal (a traffic
+  light)
+  tells one player to go and the other to wait, and by evolutionary stable
+  strategies in Chapter IV.
+- Related to commitment and credible threats ([VIII.7]), because the game rewards
+  whoever can bind themselves first.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- "Chicken" and "Hawk-Dove" are the same game mathematically but belong to
+  different literatures; exact payoffs vary between textbooks.
+- A real standoff is rarely one shot; stakes and information change as it unfolds.
+- The game does not show that nuclear strategy was run on game theory (source
+  1).
+- If the crash costs less than yielding, the game is no longer Chicken.
+
+9. SOURCES
+ 1. O'Neill, B. "International Relations Applications of Game Theory"
+    (survey; York University repository).
+    https://yorkspace.library.yorku.ca/bitstream/handle/10315/1425/YCI0083.pdf [SECONDARY]
+ 2. "Evolutionary games on graphs" (arXiv cond-mat/0607344), appendix A.2 on
+    the Chicken game, citing Russell (1959), Common Sense and Nuclear Warfare.
+    https://arxiv.org/pdf/cond-mat/0607344 [SECONDARY]
+ 3. Barash, D. P. (2011). "Who's a Chicken?" The Chronicle Review, 13 March.
+    https://www.chronicle.com/article/Whos-a-Chicken-/126658/ [SECONDARY]
+ 4. Lecture notes "Game Theory WS 20/21", Biophysics of Systems, University of
+    Munich, citing Maynard Smith and Price (1973) and Maynard Smith (1982).
+    https://www2.physik.uni-muenchen.de/lehre/vorlesungen/wise_23_24/Biophysics_of_Systems/Game_theory_WS_20_21.pdf [SECONDARY]
+
+================================================================================
+[III.4] BATTLE OF THE SEXES (BoS; Bach or Stravinsky)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+The Battle of the Sexes is a two-player coordination game in which both players
+want to end up together but each prefers a different place to meet.
+
+2. PLAIN-LANGUAGE EXPLANATION
+A couple plan to spend the evening together, but they have not agreed where.
+One would like to go to a prize fight; the other would like to go to the ballet.
+Neither can reach the other by phone. Each must choose where to go and hope the
+other chooses the same place. What both want most is to be together. What each
+wants second is to be at their own favourite event, but only if the partner is
+there too.
+
+In the version given by the authors who introduced the game, being together at
+your preferred event is worth 2 to you and 1 to your partner, while being together
+at the other event is worth 1 to you and 2 to your partner. Going to different
+events leaves both with -1. The numbers are only a way of writing down an
+ordering: together at your own favourite, together at the other one, apart.
+
+The game has two stable outcomes, called pure Nash equilibria. In a Nash
+equilibrium nobody can do better by changing their own choice alone. Both go to
+the fight is one such outcome, and both go to the ballet is the other. Each is
+stable, because once you are both at the same place, neither of you would leave.
+But the two outcomes favour different people, so the couple disagree about which
+to aim for.
+
+This is the difference from the Stag Hunt ([III.2]). There both players agree on
+which outcome is best and only fear that the other will not go along. Here the
+players agree that they want to coordinate and disagree about where. The game
+mixes common interest (do not miss each other) with conflict (whose favourite
+place?).
+
+There is also a third equilibrium in which each player randomises. With the
+numbers above, the man chooses the fight with probability 3/5 and the woman
+chooses the fight with probability 2/5. Each player is then indifferent between
+the two options, which is what makes randomising consistent. But the result is
+poor: with these probabilities the couple end up together only a little under
+half the time, and each person's expected payoff is just 1/5, less than the 1
+they would get from the worse of the two stable outcomes. So the randomised
+equilibrium is stable and still inefficient.
+
+How do real people resolve the game? They use things outside the payoffs:
+convention (we always go to her choice on Fridays), taking turns, a coin toss,
+or a sign that both can see. A coin toss that both trust turns the game into a
+fair split: with the same payoffs each gets 1.5 on average. Game theorists call a
+shared signal of this kind a correlated equilibrium ([II.7]); a convention that
+selects one outcome is related to the idea of a focal point ([II.13]).
+
+Teachers also use Bach or Stravinsky, replacing the two events by two concerts,
+to avoid gendered stories. The mathematics does not change.
+
+Two cautions matter. First, the story is a teaching device: one analysis of the
+original text notes that the payoffs written by the authors do not quite fit
+their own narrative about preferences (source 1). Second, the game does not
+predict which outcome occurs; it says that all three are consistent, and that
+agreement must come from something the model does not contain.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+The authors who introduced the game used it to show that the analysis of
+non-zero-sum games is far less tidy than that of zero-sum games, and that the
+idea of an equilibrium does not by itself tell players what to do when there
+are several (source 1). It isolates the problem of equilibrium selection when
+interests are partly aligned and partly opposed.
+
+4. HISTORY
+- R. Duncan Luce and Howard Raiffa, Games and Decisions: Introduction and
+  Critical Survey (Wiley, 1957) introduced the game, in a discussion on pages
+  90 to 94 of the book according to the sources consulted. A 2018 paper from the
+  University of Pisa says that, to the authors' knowledge, this is the first
+  appearance of the game, and that textbooks rarely mention the authorship
+  (source 1).
+- Luce and Raiffa told the story of a man who prefers the fight and a woman who
+  prefers the ballet (source 1).
+- Gender-neutral versions use two concerts, Bach and Stravinsky; the
+  Pisa paper cites Osborne and Rubinstein (1994), A Course in Game Theory, for
+  the concert version (source 1).
+- The game is used to illustrate multiple Nash equilibria and is often shown
+  alongside Hawk-Dove (source 1).
+- Originator: Luce and Raiffa. Popularizers: the textbook tradition including
+  Osborne and Rubinstein.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a two-player game in strategic form. Player 1 (the man) chooses a row,
+player 2 (the woman) a column. Strategies: F (fight) and B (ballet).
+   Payoff matrix, Luce and Raiffa as reproduced in source 1 (player 1's payoff
+   first):
+                    F          B
+        F         2, 1      -1, -1
+        B        -1, -1      1, 2
+General form: payoffs a > b > c, where a is the payoff for being together at
+your own favourite, b for being together at the other event, and c for being
+apart; here a = 2, b = 1, c = -1.
+Meaning: coordinating beats missing each other, and each player has a favourite
+coordination point.
+
+Results (standard):
+ - Pure equilibria: (F, F) and (B, B).
+ - Mixed equilibrium: each player makes the other indifferent. Let p be the
+   probability that player 1 plays F and q the probability that player 2 plays
+   F.
+   Player 2 is indifferent when p*1 + (1 - p)(-1) = p(-1) + (1 - p)*2, so p =
+   3/5.
+   Player 1 is indifferent when q*2 + (1 - q)(-1) = q(-1) + (1 - q)*1, so q =
+   2/5.
+ - Source 1 reports the same mixed equilibrium (3/5 and 2/5) for the Luce and
+   Raiffa payoffs.
+Assumptions: complete information, simultaneous choices, no communication, one
+shot.
+
+Worked example (all numbers computed).
+   Mixed equilibrium: p = 3/5 for the man, q = 2/5 for the woman.
+   Probability they meet at the fight: p*q = (3/5)(2/5) = 6/25.
+   Probability they meet at the ballet: (1 - p)(1 - q) = (2/5)(3/5) = 6/25.
+   Probability they meet: 12/25 = 0.48; miss each other: 13/25 = 0.52.
+   Expected payoff to the man: (6/25)(2) + (6/25)(1) + (13/25)(-1)
+   = (12 + 6 - 13)/25 = 5/25 = 1/5. By the same calculation the woman gets 1/5.
+   Compare: the worse pure equilibrium gives 1, the better gives 2.
+   Coin-toss alternative: a fair coin choosing (F, F) or (B, B) gives each
+   player (1/2)(2) + (1/2)(1) = 1.5, which beats 1/5 and is the same for both.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life: the evening out (ILLUSTRATIVE; invented scenario).
+ Where taught: the original story is from Luce and Raiffa (1957); it is the
+  standard example in game theory courses (source 1; also described in the
+  textbook of Osborne and Rubinstein, cited there).
+ Situation: two friends with no phone signal each decide between a concert
+  and a football match. Players: the two friends. Incentives: both prefer being
+  together to being apart; each has a favourite.
+ How the theory explains the outcome: the pairs (concert, concert) and (match,
+  match) are both stable; a custom such as "the person who chose last time
+  chooses this time" selects one, so the equilibrium that occurs is decided by a
+  convention.
+
+Example 2 - Business and policy: the government agreement between two parties
+(DOCUMENTED, as discussed in a source).
+ Where published: the 2018 working paper of the University of Pisa that revisits
+  the game applies its revised setting to the government agreement between Lega
+  and Movimento 5 Stelle (source 1).
+ Situation: the paper uses the Battle of the Sexes as a lens on a negotiation
+  in which two parties want an agreement and differ about its content. Details of
+  the political case are given in the paper; this entry reports only that the
+  paper uses the game for it.
+ How the theory explains it: both sides gain from a joint agreement, but each
+  prefers a different one, so the key problem is which agreement is chosen and
+  how the burden of compromise is shared.
+
+Example 3 - Technology: two firms choosing a file format (ILLUSTRATIVE; invented
+scenario).
+ Where taught: coordination in standards is a standard teaching application of
+  this game; the figures below are invented.
+ Situation: two software firms need their programs to exchange files. Firm A has
+  built its tools on format X and firm B on format Y. Payoffs: agreeing on one's own
+  format is worth 2 (agreeing on the other's is worth 1); using different formats
+  is worth -1 to each.
+ How the theory explains it: two stable outcomes exist, each favouring one firm.
+  A neutral standards body or a coin-toss style rule (alternate the choice each
+  year) shifts both firms to one outcome, and an agreed rotation gives each
+  firm the average of 1.5.
+
+7. RELATIONSHIPS
+- Contrasts with the Stag Hunt ([III.2]): the Stag Hunt has a best equilibrium
+  for both; here the equilibria favour different players.
+- Contrasts with Chicken ([III.3]): there the players want to do different
+  things; here they want to do the same thing.
+- Contrasts with the Prisoner's Dilemma ([III.1]): there a dominant strategy
+  exists; here none does.
+- Is resolved by correlated equilibrium ([II.7]) and focal points ([II.13]); uses
+  mixed strategies ([II.4]).
+- A different game also called "battle of the sexes" exists in the biological
+  literature and is structurally closer to Matching Pennies ([III.5]); it should
+  not be confused with this one.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- The story does not match its payoffs perfectly (source 1), and the gendered
+  framing is a historical artefact; many courses prefer Bach or Stravinsky.
+- The game does not predict an outcome; it describes several stable ones.
+- The mixed equilibrium is inefficient and rarely used by real people, who
+  coordinate by convention, turns or communication.
+- Payoff numbers vary between textbooks; the structure (a > b > c with a
+  favourite for each) is what defines the game.
+
+9. SOURCES
+ 1. "The Battle of the Sexes" working paper, University of Pisa (Department of
+    Economics), 2018, document 2018-239.
+    https://www.ec.unipi.it/documents/Ricerca/papers/2018-239.pdf [SECONDARY]
+ 2. Luce, R. D. and Raiffa, H. (1957). Games and Decisions: Introduction and
+    Critical Survey. New York: Wiley (the "Battle of the Sexes", Chapter 5).
+    [PRIMARY]
+ 3. Osborne, M. J. and Rubinstein, A. (1994). A Course in Game Theory.
+    Cambridge, MA: MIT Press (Bach or Stravinsky version). [PRIMARY]
+ 4. Wolfram MathWorld, "Battle of the Sexes".
+    https://mathworld.wolfram.com/BattleoftheSexes.html [SECONDARY]
+ 5. Conference paper on the Battle of the Sexes in traditional form (Luce and
+    Raiffa 1957, pp. 90-94), University of Muenster repository.
+    https://epflicht.ulb.uni-muenster.de/download/pdf/479727 [SECONDARY]
+ 6. "Evolutionary games on graphs" (arXiv cond-mat/0607344), appendix A, noting
+    that the biology literature uses the name for a different game.
+    https://arxiv.org/pdf/cond-mat/0607344 [SECONDARY]
+
+================================================================================
+[III.5] MATCHING PENNIES AND ROCK-PAPER-SCISSORS (odds and evens; hand game;
+  pure conflict of guessing)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Matching Pennies and Rock-Paper-Scissors are zero-sum guessing games in which
+no single choice is safe, so the only stable way to play is to randomise.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Two players each place a coin on the table, heads or tails, at the same time. If
+the coins match, player 1 wins a pound from player 2. If they differ, player 2
+wins a pound from player 1. This is Matching Pennies. What one player wins the
+other loses, so the game is zero-sum ([I.5]): interests are completely opposed.
+
+Suppose you always play heads. Your opponent soon notices and plays heads too,
+and you lose every round. Suppose you alternate heads and tails. A clever
+opponent spots the pattern and wins again. Any predictable rule can be
+exploited.
+The only way to protect yourself is to be unpredictable. If you choose heads and
+tails with equal probability, independently each time, then whatever your
+opponent does, you win half the rounds and lose half, so your average gain is
+zero. That is the best you can guarantee, and the opponent can guarantee the same
+from the other side.
+
+Game theory calls such a randomised plan a mixed strategy ([II.4]). The pair
+"each plays 50:50" is a Nash equilibrium: neither player can gain by changing
+their own plan alone. It is also the unique equilibrium, because if one player
+leaned towards heads the other could exploit that lean.
+
+Rock-Paper-Scissors extends the cycle to three options. Rock beats scissors,
+scissors beats paper, paper beats rock, and equal choices tie. No option beats
+all the others: every option is beaten by some other. As in Matching Pennies,
+the equilibrium is to randomise, now with probability one third on each option.
+Then every choice of the opponent gives you an expected score of zero.
+
+There is a subtle point about what "equilibrium" means. In equilibrium you are
+indifferent among the options you randomise over, so you have no reason to
+prefer one in particular. You randomise not because randomising pays more than
+any pure choice (at equilibrium it does not) but because any lean would be
+exploited. That is also why the randomness has to be real: a player who thinks
+"I will pick at random" but unconsciously avoids repeats can be beaten by an
+opponent who notices.
+
+Real people are poor at randomising. In large datasets of online
+Rock-Paper-Scissors, many players do play close to the equilibrium mix part of
+the time, but they also react to what they know about their opponent's past
+choices, and experienced players use that information more effectively
+(source 3). This is not an error in the theory: the equilibrium describes
+unexploitable play, and an opponent who is not unexploitable can be exploited by
+someone paying attention.
+
+The idea reaches beyond games. Sports serves and penalty kicks, tax audits,
+security patrols and the design of counter-systems in video games all contain
+the same cycle: if one choice becomes dominant or predictable, the other side
+adapts, and the advantage disappears. The model's lesson is that randomness is
+sometimes the rational strategy.
+
+The assumption that matters most is that the payoffs are exactly opposed and
+known. If the sides have common interests, the logic of pure conflict does not
+apply, and unpredictability may no longer be the goal.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Early game theory had to answer what a player should do in a game where every
+pure plan can be countered. Matching Pennies is the smallest example: no pure
+strategy is stable, so a theory of games needed mixed strategies to say anything.
+Von Neumann's minimax theorem ([II.5]) shows that every finite two-player
+zero-sum game has such a solution in mixed strategies (source 1).
+
+4. HISTORY
+- Emile Borel studied certain card games related to two-person zero-sum games in
+  the early 1920s, and posed the problem that von Neumann's proof later settled
+  (as described in the sources cited for [I.5] and [II.5]).
+- John von Neumann, "Zur Theorie der Gesellschaftsspiele", Mathematische Annalen
+  100 (1928), pp. 295-320, proved the minimax theorem, which guarantees the
+  value and the mixed-strategy solution (source 1).
+- Von Neumann and Morgenstern, Theory of Games and Economic Behavior (Princeton
+  University Press, 1944), presented the theory for a general audience and used
+  matching of coins as an early illustration of mixed strategies.
+- Modern teaching: the game is a standard illustration of mixed strategies in
+  introductory courses, for example in lectures titled "Mixed Strategies in
+  Theory
+  and Tennis" and "Mixed Strategies in Baseball, Dating and Paying Your Taxes"
+  in the Yale ECON 159 sequence (source 2).
+- Originator: Borel and von Neumann for the theory; the coin game and the
+  hand game are folk games without a known single inventor in the sources
+  consulted.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+Framework: a two-player zero-sum game in strategic form.
+   Matching Pennies, payoffs to player 1 (player 2 receives the negative):
+                    H        T
+         H         +1       -1
+         T         -1       +1
+   Rock-Paper-Scissors, payoffs to player 1:
+                   R     P     S
+         R         0    -1    +1
+         P        +1     0    -1
+         S        -1    +1     0
+Symbols: M is the payoff matrix, p a probability vector for player 1, q for
+player 2, value V = the common value of max-min and min-max.
+Meaning: the matrix lists player 1's winnings; player 2's are the opposite.
+
+Theorem (minimax; von Neumann 1928, source 1): in every finite two-player
+zero-sum game there are mixed strategies p* and q* and a number V such that
+   max over p of min over q of p^T M q = min over q of max over p of p^T M q =
+   V.
+Proof idea: player 1's maximin problem is a linear programme, player 2's
+minimin problem is its dual, and linear-programming duality makes the optimal
+values equal.
+Equilibrium facts:
+ - Matching Pennies has the unique equilibrium (1/2, 1/2) for each player and
+   value V = 0.
+ - Rock-Paper-Scissors has the unique equilibrium (1/3, 1/3, 1/3) and V = 0.
+ - Against an equilibrium strategy every pure reply earns exactly V, so no reply
+   exploits it.
+Assumptions: two players, perfect opposition of interests, one-shot simultaneous
+choice, known payoffs.
+
+Worked example (computed).
+   Matching Pennies: if player 2 plays H with probability q, player 1's
+   expected payoff from H is q - (1 - q) = 2q - 1 and from T is -q + (1 - q) =
+   1 - 2q. These are equal when q = 1/2, so player 2's equilibrium mix is
+   (1/2, 1/2), and the expected payoff is 0.
+   Rock-Paper-Scissors against the uniform mix: R earns (1/3)(0) + (1/3)(-1) +
+   (1/3)(1) = 0; P earns 0; S earns 0. Every reply earns 0.
+   Exploiting a lean: suppose the opponent plays rock with probability 0.4, paper
+   0.3 and scissors 0.3. Then rock earns 0.4(0) + 0.3(-1) + 0.3(1) = 0; paper
+   earns 0.4(1) + 0.3(0) + 0.3(-1) = 0.1; scissors earns 0.4(-1) + 0.3(1) +
+   0.3(0) = -0.1. Playing paper exploits the lean and gains 0.1 per round.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 - Everyday life: serving in tennis (ILLUSTRATIVE; invented numbers).
+ Where taught: Yale ECON 159, Lecture 9, "Mixed Strategies in Theory and Tennis"
+  (course syllabus at https://oyc.yale.edu/node/668, source 2). Only the lecture
+  topic was consulted; the scenario below is invented.
+ Situation: a server chooses to serve to the receiver's forehand or backhand,
+  and the receiver guesses which side to lean towards. Players: server and
+  receiver. Incentives: the server wants to be unreturnable, the receiver wants
+  to guess right.
+ How the theory explains it: a server who always serves to one side is
+  exploited, so good servers mix, and the mix is chosen so the receiver is
+  indifferent between leaning either way.
+
+Example 2 - Policy: auditing taxpayers (ILLUSTRATIVE; invented scenario).
+ Where taught: Yale ECON 159, Lecture 10 is titled "Mixed Strategies in
+ Baseball,
+  Dating and Paying Your Taxes" (source 2). The lecture content was not
+  consulted beyond the title; the scenario below is invented.
+ Situation: a revenue agency decides whether to audit returns, and taxpayers
+  decide whether to report honestly. Players: agency and taxpayer. Incentives: the
+  agency wants to catch cheating at low cost; the taxpayer wants to avoid both
+  paying and being caught.
+ How the theory explains it: if the agency never audits, everyone cheats; if it
+  always audits, auditing is wasteful. Mixing makes taxpayers indifferent
+  between honesty and cheating, so the audit rate is set by the incentives, not
+  by guesswork.
+
+Example 3 - Technology: a million online games (DOCUMENTED).
+ Where published: Batzilis, Jaffe, Levitt, List and Picel, "Behavior in
+ strategic
+  settings: evidence from a million rock-paper-scissors games", Games 10(2),
+  2019, article 18, https://doi.org/10.3390/g10020018 (source 3).
+ Situation: users of a Facebook Rock-Paper-Scissors application played more than
+  a million matches against each other, with information about the
+  opponent's past play shown before each match. Players: pairs of users.
+  Choices:
+  rock, paper or scissors. Incentive: win the match.
+ How the theory explains the result: the paper reports that most people play
+  strategies consistent with Nash equilibrium at least some of the time, that
+  they also use information about opponents' past play, which is not an
+  equilibrium behaviour, and that experienced players use it better and win more
+  often (source 3). The equilibrium describes unexploitable play; the data show
+  that real players depart from it in predictable ways.
+
+7. RELATIONSHIPS
+- Is a special case of zero-sum games ([I.5]) and the standard example of mixed
+  strategies ([II.4]); its solution is given by the minimax theorem ([II.5]).
+- Contrasts with the Prisoner's Dilemma ([III.1]) and the coordination games
+  ([III.2], [III.4]), where interests are partly aligned; here they are
+  perfectly opposed.
+- Connects to Chicken ([III.3]), whose mixed equilibrium also comes from
+  indifference, and to evolutionary dynamics: cyclic dominance underlies the
+  replicator dynamics of Rock-Paper-Scissors ([IV.9]).
+- A "battle of the sexes" in the biology literature has a structure close to
+  Matching Pennies, as noted in the entry [III.4].
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+- Equilibrium play is not the same as winning more often; at equilibrium the
+  expected result is zero.
+- People do not randomise well; pattern-spotting opponents can exploit
+  leaks (source 3).
+- Randomness is rational only because the opponent is trying to exploit
+  patterns; if the opponent is known to be naive, a fixed counter-strategy
+  does better.
+- The game is a pure-conflict model. Most real situations contain some common
+  interest and are not zero-sum.
+
+9. SOURCES
+ 1. von Neumann, J. (1928). Zur Theorie der Gesellschaftsspiele. Mathematische
+    Annalen 100, 295-320. [PRIMARY]
+ 2. Polak, B. Open Yale Courses, ECON 159 Game Theory, syllabus and lecture list
+    (Lectures 9 and 10 titles). https://oyc.yale.edu/node/668 [PRIMARY]
+ 3. Batzilis, D., Jaffe, S., Levitt, S., List, J. A. and Picel, J. (2019).
+    Behavior in strategic settings: evidence from a million rock-paper-scissors
+    games. Games 10(2), 18. https://doi.org/10.3390/g10020018 ;
+    https://mdpi.com/2073-4336/10/2/18 [PRIMARY]
+
+================================================================================
+End of Chapter III.
+================================================================================
