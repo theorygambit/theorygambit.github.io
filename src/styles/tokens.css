@@ -36,6 +36,13 @@
   --font-body: "Jost", "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  /* The accent is reserved for the hero, the logo and small marks. Never body text. */
+  --rose: #c4527f;
+  --rose-2: #e58aa9;
+  --tab-h: 64px;
+  --read-scale: 1;
+  --read-leading: 1.7;
+
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -52,6 +59,8 @@
   --bg-2: #dcd9cf;
   --bg-3: #d2cfc5;
   --accent: #3f484e;
+  --rose: #a82860;
+  --rose-2: #a82860;
   --line-strong: rgba(8, 9, 11, 0.34);
   --scrim: rgba(8, 9, 11, 0.5);
   --page-grad: radial-gradient(ellipse 120% 80% at 50% -10%, rgba(255, 255, 255, 0.5), transparent 60%);
