@@ -1,3 +1,4 @@
+import { PagerCard } from "../shared/PagerCard";
 import { library } from "../book";
 import type { Theory } from "../book/Theory";
 import { GameRegistry } from "../core/Registry";
@@ -5,7 +6,7 @@ import { progress } from "../core/Store";
 import { router } from "../app/Router";
 import { useStore } from "../app/useStore";
 import { Glyph } from "../shared/Glyph";
-import { ArrowLeftIcon, ArrowRightIcon, LockIcon, PlayIcon, SepIcon } from "../shared/Icons";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, LockIcon, PlayIcon, SepIcon } from "../shared/Icons";
 import { Teaser } from "./Teasers";
 
 /**
@@ -55,7 +56,12 @@ export function LockedTheory({ theory }: { theory: Theory }) {
               <PlayIcon />
               <span>Play the game</span>
             </a>
-            {understood && <span className="chip">You have proved it</span>}
+            {understood && (
+              <span className="chip chip-done">
+                <CheckIcon />
+                <span>You have proved it</span>
+              </span>
+            )}
           </div>
         </header>
 
@@ -95,26 +101,8 @@ export function LockedTheory({ theory }: { theory: Theory }) {
         </section>
 
         <nav className="pager" aria-label="Neighbouring theories">
-          {prev ? (
-            <a href={router.href(prev.href)}>
-              <ArrowLeftIcon />
-              <span>
-                <i>{prev.ref}</i>
-                {prev.title}
-              </span>
-            </a>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <a href={router.href(next.href)} className="next">
-              <span>
-                <i>{next.ref}</i>
-                {next.title}
-              </span>
-              <ArrowRightIcon />
-            </a>
-          )}
+          {prev && <PagerCard href={router.href(prev.href)} dir="prev" kicker={prev.ref} title={prev.title} />}
+          {next && <PagerCard href={router.href(next.href)} dir="next" kicker={next.ref} title={next.title} />}
         </nav>
       </div>
     </main>
