@@ -5,8 +5,9 @@ import { Feedback } from "../core/Feedback";
 import { GameRegistry } from "../core/Registry";
 import { GameRuntime } from "../core/Runtime";
 import { progress } from "../core/Store";
-import { PathRouter, router } from "./Router";
-import { TheorySheet, gambitUrl } from "./TheorySheet";
+import { AppRouter, router } from "../app/Router";
+import { library } from "../book";
+import { TheorySheet } from "./TheorySheet";
 
 const LEVEL = { 1: "Intro level", 2: "Core level", 3: "Advanced level" } as const;
 
@@ -48,7 +49,7 @@ export function GameScreen({ slug }: { slug: string }) {
   if (!mod) {
     return (
       <>
-        <EmptyScreen title={item.name} body={`This slot is empty for now. ${item.idea}`} link={gambitUrl(item)} parent={PathRouter.chapterHref(item.chapter)} />
+        <EmptyScreen title={item.name} body={`This slot is empty for now. ${item.idea}`} link={AppRouter.theory(item.slug)} parent={AppRouter.gamesChapter(item.chapter)} />
       </>
     );
   }
@@ -62,11 +63,14 @@ export function GameScreen({ slug }: { slug: string }) {
           <h1 className="game-title">{item.name}</h1>
           <p className="game-meta">
             {String(item.order).padStart(3, "0")} of {Curriculum.all().length},{" "}
-            <a className="meta-link" href={PathRouter.chapterHref(item.chapter)}>
+            <a className="meta-link" href={router.href(AppRouter.gamesChapter(item.chapter))}>
               {chapterOf(item.chapter).title}
             </a>
             , {LEVEL[item.level]}
           </p>
+          <a className="meta-link read-link" href={router.href(AppRouter.theory(slug))} data-motion="read">
+            Read the theory
+          </a>
         </header>
 
         <div className="stage" ref={box}>
@@ -77,7 +81,7 @@ export function GameScreen({ slug }: { slug: string }) {
         </p>
 
         <nav className="dock" aria-label="Game controls">
-          <button className="dock-btn" type="button" onClick={() => router.back(PathRouter.chapterHref(item.chapter))}>
+          <button className="dock-btn" type="button" onClick={() => router.back(AppRouter.gamesChapter(item.chapter))}>
             Menu
           </button>
           <button className="dock-btn" type="button" onClick={() => { runtime.current?.restart(); setDone(false); }}>
@@ -90,13 +94,13 @@ export function GameScreen({ slug }: { slug: string }) {
             className={`dock-btn${done ? " is-lit" : ""}`}
             type="button"
             disabled={!next && !done}
-            onClick={() => (next ? router.game(next.slug, true) : router.back(PathRouter.chapterHref(item.chapter)))}
+            onClick={() => (next ? router.go(AppRouter.game(next.slug), { replace: true }) : router.back(AppRouter.gamesChapter(item.chapter)))}
           >
             {next || !done ? "Next" : "Menu"}
           </button>
         </nav>
 
-        <TheorySheet open={sheet} onClose={closeSheet} item={item} theory={mod.theory} />
+        <TheorySheet open={sheet} onClose={closeSheet} item={item} theory={mod.theory} readable={library.theory(slug)?.ready ?? false} />
       </div>
     </main>
   );
@@ -110,8 +114,8 @@ function EmptyScreen({ title, body, link, parent = "/" }: { title: string; body:
           <h1 className="game-title">{title}</h1>
           <p className="game-meta">{body}</p>
           {link && (
-            <a className="sheet-link" href={link} target="_blank" rel="noreferrer">
-              Read the entry in The Gambit
+            <a className="btn btn-solid" href={router.href(link)} data-motion="read">
+              Read the theory
             </a>
           )}
         </header>

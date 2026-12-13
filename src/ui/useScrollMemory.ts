@@ -1,5 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { router } from "./Router";
+import { router } from "../app/Router";
 
 /** Keeps a scrolling screen's position, so Back returns to exactly where you were. */
 export function useScrollMemory(ref: RefObject<HTMLElement | null>): void {

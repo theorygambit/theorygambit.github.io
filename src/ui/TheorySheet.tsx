@@ -1,20 +1,22 @@
 import { useEffect, useRef } from "react";
 import { chapterOf } from "../catalog/chapters";
 import type { CatalogItem } from "../catalog/types";
+import { AppRouter, router } from "../app/Router";
 import type { TheoryEntry } from "../theory/types";
 
 const LEVEL = { 1: "Intro level", 2: "Core level", 3: "Advanced level" } as const;
-export const gambitUrl = (item: CatalogItem): string => (item.kind === "topic" ? `https://hassanireza.github.io/gambit/${item.slug}` : "https://hassanireza.github.io/gambit");
 
 interface Props {
   open: boolean;
   onClose: () => void;
   item: CatalogItem;
   theory?: TheoryEntry;
+  /** True when the book already has the full entry. */
+  readable?: boolean;
 }
 
 /** The theory window. It opens by growing its height, so its text is never in a transformed layer. */
-export function TheorySheet({ open, onClose, item, theory }: Props) {
+export function TheorySheet({ open, onClose, item, theory, readable = false }: Props) {
   const close = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
 
@@ -76,8 +78,8 @@ export function TheorySheet({ open, onClose, item, theory }: Props) {
               <p>{theory.origin}</p>
             </>
           )}
-          <a className="sheet-link" href={gambitUrl(item)} target="_blank" rel="noreferrer">
-            Read the full entry in The Gambit
+          <a className="sheet-link" href={router.href(AppRouter.theory(item.slug))} data-motion="read">
+            {readable ? "Read the full entry" : "Open this theory's page"}
           </a>
         </div>
       </section>
