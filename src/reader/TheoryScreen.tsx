@@ -71,7 +71,10 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
     const el = ref.current;
     const target = el?.querySelector<HTMLElement>(`[data-section="${key}"]`);
     if (!el || !target) return;
-    const top = target.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 112;
+    // Clear the reader bar and the part tabs, whatever height they have on this device (the safe area changes it).
+    const rail = el.querySelector(".rail");
+    const clear = rail ? rail.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 8 : 112;
+    const top = target.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - clear;
     el.scrollTo({ top: Math.max(0, top), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
   }, []);
 
@@ -276,10 +279,12 @@ function Reader({ theory, section }: { theory: Theory; section: string | null })
       </main>
 
       {fab && !src && !menu && (
-        <a className={`fab${chromeState.tabsHidden ? " is-low" : ""}`} href={router.href(theory.playHref)} data-motion="play">
-          <PlayIcon />
-          <span>Play</span>
-        </a>
+        <div className={`play-dock${chromeState.tabsHidden ? " is-hidden" : ""}`}>
+          <a className="btn btn-solid" href={router.href(theory.playHref)} data-motion="play">
+            <PlayIcon />
+            <span>Play the game</span>
+          </a>
+        </div>
       )}
       {src !== null && <SourceSheet theory={theory} n={src} onSelect={setSrc} onClose={() => setSrc(null)} />}
       {menu && <ReaderMenu initial={menu} current={cur} furthest={far} onJump={(k) => jump(k)} onClose={() => setMenu(null)} />}

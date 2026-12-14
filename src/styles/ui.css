@@ -176,3 +176,48 @@
 .card-link .eyebrow { grid-column: 1 / -1; margin: 0 0 var(--sp-1); }
 .card-link b { font: italic 300 22px/1.2 var(--font-display); }
 .card-link .ico { width: 18px; height: 18px; flex: none; }
+
+/* =========================================================== update 4 */
+
+/* ------------------------------------------------ Parts list and text settings: nothing runs together */
+.jump li button { align-items: center; gap: var(--sp-4); min-height: 64px; padding: var(--sp-4) 0; }
+.jump-n { flex: none; }
+.jump-t { display: grid; gap: var(--sp-1); flex: 1; min-width: 0; }
+.jump-t b { font: italic 300 22px/1.15 var(--font-display); }
+.jump-t i { font: 300 13px/1.4 var(--font-body); font-style: normal; color: var(--text-3); }
+.jump-d { flex: none; }
+
+.set-row { gap: var(--sp-4); min-height: 64px; padding: var(--sp-3) 0; }
+.set-row > span:first-child { display: grid; gap: var(--sp-1); flex: 1; min-width: 0; }
+.set-row > span:first-child > i { display: block; font: 300 13px/1.4 var(--font-body); font-style: normal; color: var(--text-3); }
+.set-row .seg, .set-row .stepper, .set-row .btn, .set-row .switch { flex: none; }
+
+/* ------------------------------------------------------------------ the switch, one drawing, both uses */
+/* The reader menu puts aria-checked on the switch itself; the You page puts it on the row around it. Both now move. */
+.switch { width: 52px; height: 32px; padding: 0; }
+.switch::after { top: 4px; left: 4px; width: 22px; height: 22px; }
+.switch > span { display: none; }
+.switch[aria-checked="true"], [aria-checked="true"] > .switch { border-color: var(--rose-2); }
+.switch[aria-checked="true"]::after, [aria-checked="true"] > .switch::after { left: 26px; background: var(--rose-2); }
+
+/* ----------------------------------------------------------- Play: a dock, not a floating square */
+/* It is the top layer of the tab bar. It sits flush on it, has the same surface and edge, and it rises and falls with
+   it: when the tab bar slides away to give the text room, so does the dock. It is never over the text, never under
+   the bar, and never alone in the middle of the screen. */
+.play-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tab-h) + var(--safe-bottom)); z-index: 29; padding: var(--sp-3) var(--gutter); background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); transition: transform .35s var(--ease-out), opacity .25s; }
+.play-dock > .btn { display: flex; width: 100%; max-width: 520px; margin: 0 auto; }
+.play-dock.is-hidden { transform: translateY(calc(100% + var(--tab-h) + var(--safe-bottom) + 2px)); opacity: 0; pointer-events: none; }
+.screen.read { padding-bottom: calc(var(--safe-bottom) + var(--tab-h) + var(--btn-h) + var(--sp-8) + var(--sp-6)); }
+
+/* ---------------------------------- top bars on an installed (home screen) app: solid, and a little lower */
+/* On the home screen the status bar area belongs to the page. A see-through bar with blur showed the text scrolling
+   under it as a smear, so these bars are opaque, and they start a step lower than the safe area. */
+.read-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: calc(var(--safe-top) + var(--sp-3)); }
+.rail { top: calc(52px + var(--sp-3) + var(--safe-top)); }
+.read-bar.static { padding-top: max(calc(var(--safe-top) + var(--sp-3)), 28px); }
+.top-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: calc(max(var(--safe-top), 12px) + var(--sp-4)); }
+
+/* ------------------------------------------------------------------- haptic overlay (core/HapticOverlay.ts) */
+:where(.tab, .btn, .icon-btn, .link-btn, .tool-btn, .dock-btn, .pager-card, .seg button, .stepper button, .rail button, .jump li button, .switch, .setting, .trow-play, .cdot) { position: relative; }
+.hx { position: absolute; inset: 0; z-index: 3; display: block; margin: 0; padding: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.hx > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
