@@ -5,7 +5,6 @@ import { router } from "../app/Router";
 import { ArrowRightIcon, EyeIcon, PlayIcon } from "../shared/Icons";
 import { clamp, follow } from "../ui/hero/clock";
 import { HyperScene, type HyperInk } from "./HyperScene";
-import type { ScrollBus } from "./ScrollBus";
 import { Stage } from "./Stage";
 
 const LEVELS = [
@@ -19,7 +18,7 @@ const LEVELS = [
 const SEATS: { who: string; text: string }[][] = [
   [
     { who: "Player A", text: "Both of you see the same game, so the picture looks the same from either seat." },
-    { who: "Player B", text: "Same game, same picture. Nothing is hidden yet, so switching changes nothing. Scroll to level 1." },
+    { who: "Player B", text: "Same game, same picture. Nothing is hidden yet, so only the point of view turns. Tap level 1 to see what changes." },
   ],
   [
     { who: "Player A", text: "B is looking at the dashed game and thinks it is the real one. B does not know it differs from yours. Switch eyes to see it from B's seat." },
@@ -38,12 +37,11 @@ const SEATS: { who: string; text: string }[][] = [
 const scene = new HyperScene();
 
 /**
- * Act two. A tall section with a pinned stage: as you scroll through it the hypergame deepens, one level at a time.
- * Drag on the picture to bend the frames. "Switch eyes" turns the picture around to the other player's seat: an eye hops
- * from corner A to corner B, the frames swap owners, and the caption says what that player can and cannot see.
+ * Act two. A normal section that scrolls like the rest of the page. Tap a level to deepen the hypergame, and the
+ * frames glide into place. Drag on the picture to bend them. "Switch eyes" moves you to the other player's seat: a real
+ * change of point of view. The picture turns so your corner is at the top again, and what you can see changes with it.
  */
-export function HyperAct({ bus }: { bus: ScrollBus }) {
-  const sec = useRef<HTMLElement>(null);
+export function HyperAct() {
   const target = useRef(0);
   const cur = useRef(0);
   const ptr = useRef({ x: 0, y: 0 });
@@ -68,102 +66,85 @@ export function HyperAct({ bus }: { bus: ScrollBus }) {
     return Palette.bus.on("change", read);
   }, []);
 
-  useEffect(
-    () =>
-      bus.subscribe(() => {
-        if (!sec.current) return;
-        target.current = bus.pinned(sec.current) * 3;
-        const n = Math.round(target.current);
-        setLvl((p) => (p === n ? p : n));
-        setVer((v) => v + 1);
-      }),
-    [bus],
-  );
-
   const goLevel = (i: number) => {
-    const el = sec.current;
-    const scroller = el?.closest<HTMLElement>(".screen");
-    if (!el || !scroller) return;
-    const r = el.getBoundingClientRect();
-    const span = r.height - scroller.clientHeight;
-    scroller.scrollTo({ top: scroller.scrollTop + r.top + (span * i) / 3 + 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    target.current = i;
+    setLvl(i);
+    setVer((v) => v + 1);
   };
 
   return (
-    <section className="act act-hyper" ref={sec} aria-labelledby="hyper-h">
-      <div className="act-pin">
-        <div className="act-viewport">
-          <p className="act-seat" aria-hidden="true">
-            <EyeIcon />
-            <span>
-              Seeing as <b>{SEATS[lvl]![who]!.who}</b>
-            </span>
-          </p>
+    <section className="act act-hyper" aria-labelledby="hyper-h">
+      <span className="eyebrow">Hypergame theory</span>
+      <h2 id="hyper-h" className="display">
+        Every player sees <em>a different game.</em>
+      </h2>
+      <div className="act-viewport">
+        <p className="act-seat" aria-hidden="true">
+          <EyeIcon />
+          <span>
+            Seeing as <b>{SEATS[lvl]![who]!.who}</b>
+          </span>
+        </p>
         <Stage
           className="act-stage"
           label={`Nested triangles showing hypergame level ${lvl}, seen from ${SEATS[lvl]![who]!.who}'s seat`}
           version={ver}
           onPointer={(x, y) => (ptr.current = { x, y })}
           draw={(ctx, w, h, t, dt) => {
-            cur.current = follow(cur.current, target.current, 7, dt);
-            ptr.current = { x: ptr.current.x, y: ptr.current.y };
+            cur.current = follow(cur.current, target.current, 5, dt);
+            if (Math.abs(cur.current - target.current) < 0.002) cur.current = target.current;
             const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
             clock.current = t;
-            flip.current = calm ? eyes.current : follow(flip.current, eyes.current, 5, dt);
+            flip.current = calm ? eyes.current : follow(flip.current, eyes.current, 3.4, dt);
             if (Math.abs(flip.current - eyes.current) < 0.002) flip.current = eyes.current;
             const burst = calm ? 1 : clamp((t - burstAt.current) / 0.9);
             scene.draw(ctx, w, h, { level: cur.current, t, eyes: eyes.current, flip: flip.current, burst, px: ptr.current.x, py: ptr.current.y, calm }, ink.current);
           }}
         />
-        </div>
-        <div className="act-copy">
-          <span className="eyebrow">Hypergame theory</span>
-          <h2 id="hyper-h" className="display">
-            Every player sees <em>a different game.</em>
-          </h2>
-          <ol className="levels" aria-label="Levels of a hypergame">
-            {LEVELS.map((l, i) => (
-              <li key={l.tag} className={i === lvl ? "is-on" : i < lvl ? "is-past" : ""}>
-                <button type="button" onClick={() => goLevel(i)} aria-current={i === lvl ? "step" : undefined}>
-                  <b>{l.tag}</b>
-                  <span>{l.s}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <p className="act-level">
-            <b>{LEVELS[lvl]!.t}.</b>
-          </p>
-          <p className="act-eyes" aria-live="polite">
-            <b>You are {SEATS[lvl]![who]!.who}.</b> {SEATS[lvl]![who]!.text}
-          </p>
-          <div className="btnrow">
-            <button
-              type="button"
-              className={`btn btn-eyes${!tried && lvl > 0 ? " is-hint" : ""}`}
-              aria-pressed={who === 1}
-              onClick={() => {
-                eyes.current = eyes.current === 0 ? 1 : 0;
-                burstAt.current = clock.current;
-                setWho(eyes.current);
-                setTried(true);
-                setVer((v) => v + 1);
-              }}
-            >
-              <EyeIcon />
-              <span>{who === 0 ? "Switch eyes" : "Back to A"}</span>
-            </button>
-            <a className="btn btn-solid" href={router.href("/theory/hypergame-levels")}>
-              <span>Read the levels</span>
-              <ArrowRightIcon />
+      </div>
+      <div className="act-copy">
+        <ol className="levels" aria-label="Levels of a hypergame">
+          {LEVELS.map((l, i) => (
+            <li key={l.tag} className={i === lvl ? "is-on" : i < lvl ? "is-past" : ""}>
+              <button type="button" onClick={() => goLevel(i)} aria-current={i === lvl ? "step" : undefined}>
+                <b>{l.tag}</b>
+                <span>{l.s}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className="act-level">
+          <b>{LEVELS[lvl]!.t}.</b>
+        </p>
+        <p className="act-eyes" aria-live="polite">
+          <b>You are {SEATS[lvl]![who]!.who}.</b> {SEATS[lvl]![who]!.text}
+        </p>
+        <div className="btnrow">
+          <button
+            type="button"
+            className={`btn btn-eyes${!tried && lvl > 0 ? " is-hint" : ""}`}
+            aria-pressed={who === 1}
+            onClick={() => {
+              eyes.current = eyes.current === 0 ? 1 : 0;
+              burstAt.current = clock.current;
+              setWho(eyes.current);
+              setTried(true);
+              setVer((v) => v + 1);
+            }}
+          >
+            <EyeIcon />
+            <span>{who === 0 ? "Switch eyes" : "Back to A"}</span>
+          </button>
+          <a className="btn btn-solid" href={router.href("/theory/hypergame-levels")}>
+            <span>Read the levels</span>
+            <ArrowRightIcon />
+          </a>
+          {item && (
+            <a className="btn" href={router.href("/g/hypergame-levels")} data-motion="play">
+              <PlayIcon />
+              <span>Play</span>
             </a>
-            {item && (
-              <a className="btn" href={router.href("/g/hypergame-levels")} data-motion="play">
-                <PlayIcon />
-                <span>Play</span>
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </section>
