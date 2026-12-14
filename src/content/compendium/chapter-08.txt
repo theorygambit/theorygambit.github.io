@@ -1,13 +1,16 @@
 THEORY GAMBIT COMPENDIUM
-Chapter VIII - Frames and Infinite Play (7 of 10 entries written)
+Chapter VIII - Frames and Infinite Play (10 of 10 entries written)
 ================================================================================
 
 Contents of this chapter
   [VIII.1] Hypergame Theory
   [VIII.2] The Levels of Hypergames
   [VIII.3] Metagames and the Metagame Theory
+  [VIII.4] Breaking Frames: Changing the Game
   [VIII.5] Finite and Infinite Games (James Carse)
+  [VIII.6] Choosing Your Game
   [VIII.7] Commitment and Credible Threats
+  [VIII.8] Multipolar Traps and Coordination Failures
   [VIII.9] Frames Within Frames
   [VIII.10] The Whole Board
 
@@ -1004,6 +1007,331 @@ contest ([III.14]) is the competitive-play intuition in miniature.
     [SECONDARY]
 
 ================================================================================
+[VIII.4] BREAKING FRAMES: CHANGING THE GAME (reframing; changing the structure
+of a game; frame-breaking)
+Status: EMERGING
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Breaking a frame, or changing the game, means altering one or more of the
+elements that define a strategic situation, such as its players, their added
+value, the rules, the information available or the scope of what is linked
+together, so that the play is no longer the one the participants first
+described.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most of this compendium treats a game as given. Someone hands over the players,
+the moves and the payoffs, and the task is to find a good strategy. Real
+decisions rarely arrive in that form. A manager, a negotiator or a householder
+usually holds a description of the situation in their head, a frame: a view of
+who is involved, what counts as a move and what counts as winning. A frame is
+useful because it makes a messy situation manageable, but it can also hide
+options. If the situation looks bad inside the frame, one possible response is
+to look for a better move. Another is to ask whether the frame itself can be
+changed.
+
+That second response is what this entry calls changing the game. The idea is
+simple to state. A game, in the textbook sense, is made of players, strategies,
+payoffs, information and timing. A player who cannot do well inside the current
+game may be able to alter one of those ingredients, and so move everyone to a
+different game in which the same person does better. The change must be
+something that really alters what the other participants face. Redescribing a
+situation in one's own head, without any effect on the others, does not change
+anyone's incentives.
+
+Two authors give this idea a practical shape. Adam Brandenburger and Barry
+Nalebuff, writing in 1995 and again in their 1996 book Co-opetition, suggested
+that managers ask whether they are playing the right game, and offered a
+checklist with the letters of the word PARTS. It asks who the players are and
+who should be; what each player adds to the game, which they call added value;
+what the rules are and whether they can be changed; what tactics are available,
+including how the situation is perceived; and what the scope of the game is,
+that is, whether it can be widened or narrowed. The authors also stress that
+moves can be cooperative as well as competitive: a firm may gain by helping
+another firm whose product makes its own more valuable.
+
+The second shape comes from negotiation. Fisher and Ury, in Getting to Yes,
+popularised the advice to prepare a best alternative to a negotiated agreement,
+usually shortened to BATNA: the best course a party can take if the talks fail.
+Improving that alternative changes the game, because the other side can no
+longer count on the first party accepting a poor deal. Later work has noted that
+the alternative may itself be another negotiation with a different party, which
+is a change to the set of players.
+
+Added value deserves a plain explanation, since the rest depends on it. Take the
+total value that all players create together, then remove one player and
+recompute. The difference is that player's added value. If a competitor can
+step in and create the same total, the player's added value is zero, and in a
+competitive market such a player cannot expect to keep any of the surplus. A
+player with positive added value has something the others cannot replace, and
+that is the source of bargaining strength. This is why one common way of
+changing the game is to create an asymmetry, for example by offering something
+rivals cannot match.
+
+Frame-breaking has an honest and a dishonest form. The honest form creates
+value: it finds trades both sides prefer, adds a partner whose product
+complements one's own, or sets rules that make cooperation easier. The dishonest
+form manipulates what others believe in order to exploit them. That is the use
+of a hypergame, described in [VIII.1], and in a long relationship it tends to
+destroy the trust on which later play depends.
+
+The assumption that matters most is that the change must be credible and
+affordable. The other players must be able to see it and have to respond to it
+as a change in their own incentives, and the benefit to the person making it
+must exceed what it costs. Changing a game also changes it for everyone,
+including those who did not ask for it, and they may respond by changing it
+again.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Classical game theory takes the structure of the game as fixed and asks what
+rational players will do in it. That is a poor description of practical
+strategy, where much of the effort goes into deciding which game to be in. The
+changing-the-game literature was developed to give managers and negotiators a
+systematic way of asking whether a bad outcome comes from poor play or from a
+poorly shaped game, and what could be altered to improve it. In the same
+period, work on mechanism design asked the same question from the side of a
+designer who chooses the rules so that self-interested players produce a
+desired result.
+
+4. HISTORY
+The strands of this idea have separate origins, and no single originator is
+known. The management strand is associated with Adam M. Brandenburger and
+Barry J. Nalebuff. Their article "The Right Game: Use Game Theory to Shape
+Strategy" appeared in the Harvard Business Review in July 1995 (HBR Store
+lists it as a 15-page article), and the book Co-opetition followed from
+Doubleday in 1996. A review of the book in the Journal of Marketing in 1997
+summarises PARTS as Players, Added values, Rules, Tactics and Scope, with a
+chapter on each, and notes the authors' encouragement to think about changing
+the rules as well as playing by them. The added-value notion has its own
+formal paper: Brandenburger and Stuart's "Value-based Business Strategy"
+(Journal of Economics and Management Strategy, 1996), whose abstract defines a
+firm's added value by analogy with the value created by the firm together with
+its suppliers and buyers, and says that under certain conditions it limits what
+the firm can capture.
+
+The negotiation strand runs through Fisher and Ury's Getting to Yes, which
+Sebenius credits with popularising the BATNA. Sebenius's 2017 paper in
+Negotiation Journal criticises common misreadings of it and, citing Lax and
+Sebenius's 3-D Negotiation (2006), argues that parties, issues, interests,
+no-deal options and sequence can all be deliberately changed rather than taken
+as fixed.
+
+A third strand is the theory of moves of the political scientist Steven J.
+Brams, summarised in American Scientist in 1993 ahead of the book Theory of
+Moves from Cambridge University Press. It replaces the single simultaneous
+choice of the textbook game by a sequence of moves and countermoves from an
+initial outcome, with players who look ahead, and so changes the rules of
+play rather than the payoffs.
+
+A fourth strand is mechanism design, whose foundations the Royal Swedish
+Academy of Sciences credited in the 2007 Prize in Economic Sciences to Leonid
+Hurwicz, who initiated the theory, and to Eric Maskin and Roger Myerson, who
+developed it. The Academy's 2020 prize to Paul Milgrom and Robert Wilson
+recognised new auction formats for selling many related objects, first used
+by US authorities in 1994 to sell radio frequencies. Schelling's work on
+commitment ([VIII.7]) can be read as an earlier example of changing the
+structure of a game by altering one's own options.
+
+The phrase 'changing the game' is a label for these results. This compendium
+treats it as an organising idea, not as a single theory with one author and one
+equation, which is the reason for the status above.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+There is no single canonical equation for changing the game. The mathematical
+frameworks involved are cooperative game theory for added value, the theory of
+moves for changing the order of play, and mechanism design for choosing rules.
+The following is a convention for this compendium, not a result of the
+literature.
+
+Game as a tuple: G = (N, S, u, I, T), where N is the set of players, S the
+strategy sets, u the payoff functions, I the information structure and T the
+timing. A frame break is a map from G to G' that changes at least one of N, S,
+u, I or T. Let c be the cost to the player of bringing the change about. The
+gain test is that the player's equilibrium payoff in G', after cost, exceeds
+the payoff in G:
+
+    u_i(G') - c  >  u_i(G),
+
+and that the other players' equilibrium responses in G' have been taken into
+account. In words: a change is worth making only if it still pays after what it
+costs and after the others have reacted to it.
+
+Added value. For a set of players N and a characteristic value function v(M)
+giving the total value that coalition M can create, the added value of player i
+is
+
+    AV_i = v(N) - v(N \ {i}).
+
+In words: what the whole game loses when i leaves. Brandenburger and Stuart's
+abstract states that under certain conditions added value caps what a firm can
+capture, and the strategy+business article by Brandenburger and Nalebuff states
+that, under unfettered competition, no player gets more than its added value.
+The worked example uses this bound.
+
+Theory of moves. Brams's six rules, stated in the American Scientist summary,
+are: play starts at an initial outcome in a payoff matrix; either player may
+switch; the other may respond; the players alternate until neither wishes to
+switch; a player moves only if the move leads to a better final outcome by
+anticipation; and a player considers the other's rational reply before moving,
+so that waiting can be better than moving first. Payoffs are ordinal rankings.
+
+Worked example: adding value by differentiation. One buyer wants one unit of a
+product. Seller A and Seller B each produce it at a cost of 40, and the buyer
+values either seller's product at 100. Total value with all three is
+100 - 40 = 60. If A is removed, B still supplies, so v = 60, and the added value
+of A is 60 - 60 = 0; the same holds for B. By the bound above, neither seller
+can expect to keep any surplus: if A asked for a price above 40, the buyer
+would buy from B.
+
+Frame break: A develops a feature that the buyer values at 130 when bought from
+A, at a development cost c = 12, while B's product stays at 100. Now v(N) =
+130 - 40 = 90. Without A the total is 60, so the added value of A is 90 - 60 =
+30. Without B the total is still 90, so the added value of B is 0. The buyer's
+alternative is B at price 40, a surplus of 100 - 40 = 60. The buyer therefore
+accepts A at any price p with 130 - p >= 60, that is p <= 70, and A's margin is
+at most 70 - 40 = 30, equal to its added value. After the development cost the
+gain is 30 - 12 = 18 > 0, so the gain test u_i(G') - c > u_i(G) = 0 holds. The
+buyer's added value rises from 60 to 90, since without the buyer there is no
+value at all in either game; the buyer still keeps at least 60. B's payoff
+stays at zero, which is why B may respond by developing a feature of its own
+and returning the game to zero added value for both. (All figures were checked
+by computation.)
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario. Two flatmates,
+Ana and Ben, each wish the other would do one chore. Ana would value a quiet
+flat in the evenings at 8 but it would cost Ben 3 to give up his music; Ben
+would value a cleaned kitchen at 8 but it would cost Ana 3 to clean. Taken as
+two separate disputes, each is a one-sided favour: the person asked to act bears
+a cost of 3 and receives nothing, so each declines and both get 0. Widening the
+scope, by linking the two issues in one agreement, changes the game: if both
+act, each gets 8 - 3 = 5. The theory explains why the move is the S in PARTS, a
+change of scope, and why it is honest: both sides prefer the new game. The
+scenario applies the Scope element of Brandenburger and Nalebuff's checklist
+(see sources 1 and 2).
+
+Example 2 (business or policy). DOCUMENTED. In his 2017 paper on BATNAs,
+Sebenius reports that Steve Holtzman, then Chief Business Officer at Millennium
+Pharmaceuticals, described the firm's practice of immediately calling six other
+people when a deal seemed possible, in order to strengthen its alternative to
+the deal in hand and make its position more credible. He also reports the view
+of the corporate lawyer Martin Lipton that bringing an additional competitor in
+early matters far more than skill late in the process, a gain he put at about
+50 per cent at the start against 1 to 2 per cent at the end. The theory explains
+the choice as a change to the set of players: with more possible partners, the
+other side's added value falls and the first party's alternative improves.
+The paper is available at
+https://dash.harvard.edu/bitstream/handle/1/30011594/sebenius_BATNAs-in-negotiation.pdf?sequence=4
+(source 4).
+
+Example 3 (history or technology). DOCUMENTED. According to the Royal Swedish
+Academy of Sciences, the 2020 laureates Paul Milgrom and Robert Wilson designed
+new auction formats for selling many related objects at once, such as radio
+frequencies, and US authorities first used one of these formats in 1994 to sell
+radio frequencies to telecom operators; many other countries have since adopted
+similar approaches. The theory explains the case as a change of the rules of
+the game by a designer: what changes is the procedure that turns bids
+into allocations, which is the subject of mechanism design ([V.7]) and auctions
+([V.9]). The press release is at
+https://nobelprize.org/prizes/economic-sciences/2020/press-release (source 7).
+The examples above are also close to the way the topic is taught: MIT's course
+15.025, Game Theory for Strategic Advantage (Spring 2015), opens with the 1995
+Harvard Business Review article and includes sessions on designing games and
+influencing outcomes and on designing auctions and other markets (source 6).
+
+7. RELATIONSHIPS
+Changing the game is the strategic use of ideas developed elsewhere in the
+compendium. Altering the information structure connects it to hypergames
+([VIII.1], [VIII.2]) and, when information is private, to signaling ([V.2]),
+persuasion ([V.6]) and Bayesian games ([V.1]). Altering the order of play or
+one's own options is commitment ([VIII.7]), which rests on subgame perfection
+([II.9]) and backward induction ([II.8]). Altering the horizon, for instance by
+making an interaction repeat, is the domain of repeated games ([IV.1]) and of
+the finite and infinite distinction ([VIII.5]). Added value comes from
+cooperative game theory ([VI.1]) and is close to the core ([VI.2]) and the
+Shapley value ([VI.3]), and the bargaining effect of a better outside option is
+the subject of Nash bargaining ([VI.6]) and alternating-offers bargaining
+([VI.7]). Choosing the rules from the designer's side is mechanism design
+([V.7]). The question of which game to enter, as opposed to how to change the
+one you are in, is treated in [VIII.6]; the metagame view of the options that
+players could add is in [VIII.3]; and a trap that no single player can escape
+by changing a frame alone is described in [VIII.8].
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+Changing the game is not a theorem and has no single formalisation, so the
+advice is only as good as the model it is applied to. The reviewer of Co-
+opetition in the Journal of Marketing presented the framework as useful, but the
+review gives no formal definitions or worked numbers for it, and its author
+doubts that game-theoretic reasoning matches real situations easily and offers
+no evidence that it improves predictions. Added value in particular is a bound
+that holds under conditions, and it does not predict how surplus is divided
+inside that bound.
+
+A change is not free, as the cost term c in the gain test shows, and it is not
+unilateral in its effects: rivals may copy it or answer with changes of their
+own, as seller B can in the worked example. A change that depends on others
+believing something false is exposed when they find out, and it is a hypergame
+exploit, not a creation of value. Sebenius's paper warns against reading the
+BATNA too narrowly, for example as an option that cannot itself be a negotiated
+deal, or as relevant only at the moment of impasse. A common misunderstanding is
+that every game can be changed in the player's favour. Many situations have no
+available change that passes the gain test, and a change that pleases one party
+may leave another worse off, so the others may block it.
+
+The status of this entry is EMERGING, not ESTABLISHED, for a reason: its
+components (added value, the BATNA, the theory of moves and mechanism design)
+each have an academic foundation, but the unified idea of frame-breaking is a
+practitioner synthesis and this compendium's organising convention.
+
+9. SOURCES
+1. Brandenburger, A. M. and Nalebuff, B. J. "The Right Game: Use Game Theory to
+Shape Strategy." Harvard Business Review, July 1995. Catalogue page:
+https://store.hbr.org/product/right-game-use-game-theory-to-shape-strategy/95402
+[PRIMARY]
+
+2. Brandenburger, A. M. and Nalebuff, B. J. Co-opetition. New York: Doubleday,
+1996. [PRIMARY]
+
+3. Armstrong, J. S. Review of Co-opetition by Adam M. Brandenburger and Barry J.
+Nalebuff. Journal of Marketing 61(2), 1997, pp. 92-95 (MPRA Paper No. 81675).
+https://mpra.ub.uni-muenchen.de/81675/1/MPRA_paper_81675.pdf [SECONDARY]
+
+4. Sebenius, J. K. "BATNAs in Negotiation: Common Errors and Three Kinds of
+'No'." Negotiation Journal 33(2), April 2017, pp. 89-99.
+https://dash.harvard.edu/bitstream/handle/1/30011594/sebenius_BATNAs-in-negotiation.pdf?sequence=4
+[PRIMARY]
+
+5. Brandenburger, A. M. and Stuart, H. W. "Value-based Business Strategy."
+Journal of Economics and Management Strategy 5(1), 1996. Abstract page:
+https://business.columbia.edu/faculty/research/value-based-business-strategy
+[PRIMARY]
+
+6. Bonatti, A. 15.025 Game Theory for Strategic Advantage, Spring 2015,
+readings. MIT OpenCourseWare.
+https://ocw.mit.edu/courses/15-025-game-theory-for-strategic-advantage-spring-2015/pages/readings
+[PRIMARY]
+
+7. Royal Swedish Academy of Sciences. Press release: the Sveriges Riksbank Prize
+in Economic Sciences 2020.
+https://nobelprize.org/prizes/economic-sciences/2020/press-release
+[SECONDARY]
+
+8. Royal Swedish Academy of Sciences. Press release: the Sveriges Riksbank Prize
+in Economic Sciences 2007 (mechanism design).
+https://nobelprize.org/prizes/economic-sciences/2007/press-release
+[SECONDARY]
+
+9. Brandenburger, A. M. and Nalebuff, B. J. strategy+business, Fourth Quarter
+1997, issue 9 (added value and the bound on what players can capture).
+https://strategy-business.com/article/12669 [SECONDARY]
+
+10. Brams, S. J. "Theory of Moves." American Scientist 81, November-December
+1993, pp. 562-570.
+https://www.acsu.buffalo.edu/~fczagare/Game Theory/Theory of Moves.pdf
+[PRIMARY]
+
+================================================================================
+
+================================================================================
 [VIII.5] FINITE AND INFINITE GAMES (JAMES CARSE) (finite and infinite play;
 Carse's distinction)
 Status: ESTABLISHED
@@ -1268,6 +1596,266 @@ https://oyc.yale.edu/node/1014 [PRIMARY]
 or as the probability that the game ends). University of Georgia, School of
 Public and International Affairs.
 https://spia.uga.edu/faculty_pages/dougherk/tpc_repeated_games.pdf [PRIMARY]
+
+================================================================================
+[VIII.6] CHOOSING YOUR GAME (game selection; entry and exit decisions; choosing
+which game to play)
+Status: EMERGING
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+Choosing your game is the strategic decision, made before any move inside a
+game, of which game to enter, stay in or leave, judged by what the game is
+expected to pay after entry costs, how many others compete for the same reward,
+what contribution the player adds, and what outside options remain.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Most of this compendium asks how to play well once a game is given. A prior
+question is whether to play it at all. A skilled player in a crowded contest can
+end up with less than an average player in a quiet one, so the choice of game
+can matter more than the choice of move. Game theory treats this choice as a
+game in its own right: the players decide whether to enter, and the payoffs they
+find on entering depend on who else enters.
+
+Four ideas make this precise. The first is the outside option, what a player
+gets by not entering, for instance a current job or a savings account. A game is
+worth entering only if its expected payoff, after paying any cost of entry,
+beats the outside option. The second is the entry cost, a payment made once to
+join, such as a licence, a factory or a year of training. If it cannot be
+recovered on leaving, economists call it a sunk cost. The third is that payoffs
+usually fall as more players enter. Ten bakeries in a village share the same
+customers, so each earns less than one or two would. The fourth is the player's
+added value, defined below.
+
+Put these together and a pattern appears in the economics of industries. Suppose
+firms enter one after another as long as entering is profitable. Entry stops at
+the point where one more firm would lose money. This is called a free-entry
+equilibrium. It predicts that the number of firms rises with the size of the
+market, falls with the cost of entry, and falls with the fierceness of
+competition. The prediction is useful beyond industry: wherever a prize is
+visible and entry is cheap, many people rush in and the expected reward per
+entrant is pushed down towards its cost.
+
+Timing and reversibility add a further layer. If leaving is costly, a player who
+enters now gives up the chance to wait and learn. Avinash Dixit's 1989 paper on
+entry and exit under uncertainty treats an idle firm and an active firm as
+options to switch into each other. Its main finding is that the price needed to
+justify entry lies above what a simple comparison of costs suggests, and the
+price at which a firm quits lies below it, so firms enter late and leave late.
+The practical lesson is that the option to wait and the cost of exit are part of
+the value of a game.
+
+A fifth idea comes from cooperative game theory ([VI.1]). The added value of a
+player is the value the whole group creates with that player, minus the value it
+would create without them. Adam Brandenburger and Harborne Stuart, in 1996, used
+this to argue that a firm can capture no more than what it adds, so a firm gains
+from games in which it is hard to replace. Where many rivals offer the same
+thing, each one's added value is close to zero, and so is what they can keep.
+This is the formal version of the advice to avoid direct competition: to be in a
+game where one is difficult to substitute.
+
+The last idea is older. David Ricardo's comparative advantage (1817) says that
+what matters is not whether a player is better than others at an activity in
+absolute terms, but how good they are at it compared with what else they could
+be doing. A player should enter the game in which their relative edge is
+largest, even if they are not the best at anything.
+
+These pieces fit together as a checklist. Is the game positive-sum or zero-sum
+([I.6], [I.5])? How many compete for the prize? Can the player be replaced? How
+much is lost on exit? Is there time to wait and learn? Does the skill built by
+playing carry over or compound ([I.11])? Who set the scoreboard? A scoreboard
+chosen by others is a game designed for the player, and choosing one's own
+measure is a way of changing the frame ([VIII.4]).
+
+The caution that matters most is that these tests apply to expected payoffs that
+the player must estimate, and the estimates are usually the weakest part. A
+crowded game may look attractive because only the winners are visible, and a
+niche may look safe because its size is unknown. The framework helps with asking
+the right questions; it does not remove the need for numbers.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Standard game theory takes the list of players and the rules as given and asks
+for equilibrium play. Real players first decide where to compete: which market,
+which career, which contest. Models of entry were developed in industrial
+organisation to explain how many firms a market supports and why entry and exit
+happen when they do. Value-based strategy was developed to explain why some
+firms keep most of the value they create and others do not. This entry brings
+these answers together as a way of choosing among strategic situations, which
+neither tradition states as a single theory.
+
+4. HISTORY
+There is no single originator of choosing a game as a topic; it is assembled
+from separate literatures, which is why the status above is EMERGING and not
+ESTABLISHED. Each part is established, but the combination is not a named
+theorem or model with one canonical form.
+
+Comparative advantage is usually credited to David Ricardo, in On the Principles
+of Political Economy and Taxation, published on 19 April 1817, where an exchange
+of wine and cloth between England and Portugal is the standard illustration. The
+free-entry model belongs to industrial organisation: a multi-stage game in which
+potential entrants decide whether to pay a fixed set-up cost and then play a
+market game, treated in the chapter by Michele Polo on entry games and
+free-entry equilibria in the Handbook of Game Theory and Industrial
+Organization. Empirical entry models of the Bresnahan and Reiss type, surveyed
+in lecture notes by Allan Collard-Wexler (2007), infer from the number of firms
+in each local market how profits fall as firms are added.
+
+Avinash Dixit published Entry and Exit Decisions under Uncertainty in the
+Journal of Political Economy, volume 97, number 3, in 1989, pages 620-638. Adam
+Brandenburger and Harborne Stuart published Value-based Business Strategy in the
+Journal of Economics and Management Strategy, volume 5, in 1996, pages 5-24;
+Brandenburger and Barry Nalebuff's book Co-opetition (Doubleday, 1996) presented
+the ideas to managers and was reviewed in the Journal of Marketing in 1997,
+where the reviewer found its advice often general. The advice to play long-term
+games with long-term people is popular, but no source for it was examined for
+this entry, and it is not attributed here to any person.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+No single equation defines the topic. Three standard models are combined; each
+is given with its symbols.
+
+(a) Expected value of entering. Let p be the probability of winning, W the prize
+and C the cost of entry. The expected net payoff is E = p W - C. Entering is
+worthwhile if E exceeds the outside option O. This is expected-value reasoning
+([I.3]) applied to a choice of game.
+
+(b) Free entry (symmetric model). There are many potential firms. Each pays a
+set-up cost F, and n entrants then earn profit pi(n) each. A free-entry
+equilibrium has the largest n such that pi(n) >= F, so that pi(n + 1) < F. With
+linear demand P = a - b Q and constant marginal cost c, Cournot competition
+([III.18]) gives pi(n) = (a - c)^2 / (b (n + 1)^2) before F. The conclusion that
+n rises with market size and falls with F and with competitive intensity is
+stated in the Polo chapter.
+
+(c) Added value. Let v(S) be the value created by a group S of players and N all
+of them. The added value of player i is AV(i) = v(N) - v(N without i). In the
+cooperative setting of the Brandenburger-Stuart paper, added value bounds what
+the player can capture under the conditions the paper states; the paper's own
+definitions are not reproduced here. The idea is related to the core ([VI.2]),
+the set of divisions no group can improve upon, and to the Shapley value
+([VI.3]), which averages a player's marginal contribution over all orders.
+
+Assumptions: risk-neutral players, symmetric firms in (b), and in (c) a value
+function v that is known. Dixit's results require a stochastic price and sunk
+costs and are not reproduced numerically.
+
+Worked example (all figures recomputed by script; the scenarios are invented,
+the formulas are those above).
+Part (a). A contest has 100 equal entrants, prize 1000, entry cost 8. Then p =
+1/100 and E = 1000/100 - 8 = 2. A niche has two equal players, prize 300, cost
+20: E = 300/2 - 20 = 130. If the outside option is 0, both are worth entering,
+but the niche pays 65 times as much.
+Part (b). Take a = 10, b = 1, c = 2, so pi(n) = 64 / (n + 1)^2. This gives pi(1)
+= 16, pi(2) = 7.11, pi(3) = 4, pi(4) = 2.56, pi(5) = 1.78, pi(6) = 1.31. With F
+= 3, pi(3) = 4 >= 3 and pi(4) = 2.56 < 3, so n = 3. With F = 1, pi(7) = 64/64 =
+1 >= 1 and pi(8) = 64/81 = 0.79 < 1, so n = 7. With F = 6, pi(2) = 7.11 >= 6 and
+pi(3) = 4 < 6, so n = 2. A lower entry cost brings in more firms.
+Part (c). A buyer values one unit at 10. Seller A can supply at cost 4 and
+seller B at cost 6. The value created is v(all) = 10 - 4 = 6. Without A, only B
+can serve: v = 10 - 6 = 4, so AV(A) = 6 - 4 = 2. Without B, v is still 6, so
+AV(B) = 0. Without the buyer, nothing is created, so AV(buyer) = 6. Seller B
+adds nothing and, in this setting, can capture nothing; seller A can capture at
+most 2. If both sellers had cost 4, each would add 0. Being replaceable is what
+empties a game of reward.
+Compounding. A skill valued at 100 that grows by 30 per cent a year is worth 100
+x 1.3^5 = 371.29 after 5 years, against 161.05 at 10 per cent; after 10 years
+the figures are 1378.58 and 259.37.
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, an invented scenario with the numbers
+of the worked example. Two people want to become known in a field. One enters an
+open contest with 100 entrants for a prize of 1000 at an entry cost of 8, and so
+expects 2. The other builds a small tool that only one rival has also built, a
+prize of 300 at a cost of 20, and expects 130. The second also builds a skill
+that grows by 30 per cent a year instead of 10. The theory explains the choice
+by the expected value of entering, the number of rivals and the compounding of
+an asset that others cannot copy.
+
+Example 2 (business or policy). DOCUMENTED as a method; the figures are not from
+a study. Collard-Wexler's lecture notes on static entry models describe how
+economists infer the intensity of competition from the number of firms in
+separate local markets, using profit as a function of the number of firms and of
+market characteristics, and the notes use data on ready-mix concrete. The theory
+explains the pattern: more firms are found where markets are larger and entry is
+cheaper, and entry stops when the next entrant would lose money. The worked
+example (b) above gives the same logic with invented numbers (n = 3 at F = 3, n
+= 7 at F = 1). Source: Collard-Wexler, Static Entry Models (2007),
+https://pages.stern.nyu.edu/~acollard/Static%20Entry%20Model.pdf
+
+Example 3 (history or technology). ILLUSTRATIVE, an invented scenario in the
+manner of Ricardo's 1817 illustration. Country A needs 10 hours to make a unit
+of cloth and 20 to make a unit of wine; country B needs 30 and 40. A is better
+at both. With 120 hours each, split equally between the goods, A makes 6 cloth
+and 3 wine and B makes 2 cloth and 1.5 wine: 8 cloth and 4.5 wine together. If B
+uses all 120 hours on wine (3 units) and A uses 30 hours on wine (1.5) and 90 on
+cloth (9), the total is 9 cloth and 4.5 wine, one more unit of cloth with no
+loss of wine. A has the smaller opportunity cost in cloth (half a unit of wine
+against three quarters), so cloth is the game it should enter, though it is
+better at both. The theory explains why the best player at everything still
+gains by choosing one game.
+
+7. RELATIONSHIPS
+Choosing a game generalises the expected-utility choice of an action ([I.3]) to
+the choice of a whole strategic situation. It uses the classification of games
+by sum and horizon ([I.5], [I.6], [I.11]). The free-entry model rests on market
+competition ([III.18], [III.19]) and on equilibrium ([II.3]). Sunk costs make
+exit hard to reverse and bias decisions ([VII.14]). The shadow of the future in
+repeated games ([IV.1]) is why long games reward reputation. Added value links
+to cooperative games ([VI.1]), the core ([VI.2]) and the Shapley value ([VI.3]).
+Within this chapter, the choice between finite and infinite play ([VIII.5]) is a
+choice of aim, and choosing a game is one of the ways of changing the frame
+([VIII.1], [VIII.4]); once in a game, commitment ([VIII.7]) shapes what others
+expect, and where many players enter for the same reason the result can be a
+trap ([VIII.8]). It differs from the choice of moves in a game, which is the
+subject of most other chapters, and from signalling ([V.2]), where the issue is
+what a choice reveals.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+The topic has no single theorem, and its parts rest on assumptions that real
+choices often violate: known probabilities, risk neutrality, symmetric firms, a
+known value function. Estimates of p, W and C are usually the weakest inputs,
+and survivorship makes crowded games look better than they are, because winners
+are seen and losers are not. Added value bounds capture only under conditions
+stated in the paper; a high added value does not guarantee a high payoff.
+Dixit's option logic applies when costs are sunk and the future is uncertain,
+and it can justify staying in a poor game. A common misunderstanding is that a
+niche is always better: a niche can be too small to pay, and a game with no
+rivals may have no customers. Another is that avoiding competition means
+avoiding rivals' reactions; others may follow into a niche once it pays. A
+reviewer of Co-opetition found its advice often general, so the managerial
+claims should not be read as results. Finally, many choices are not free: some
+players cannot pick their outside option or their entry cost.
+
+9. SOURCES
+1. Polo, M. Entry games and free entry equilibria. In Handbook of Game Theory
+and Industrial Organization: Theory. Chapter used from Bocconi University course
+materials.
+https://didattica.unibocconi.it/mypage/upload/48353_20190301_101037_11-ENTRYGAMESANDFREEENTRYEQUILIBRIA.PDF
+[PRIMARY]
+
+2. Collard-Wexler, A. Static Entry Models. Lecture notes, 16 November 2007.
+https://pages.stern.nyu.edu/~acollard/Static%20Entry%20Model.pdf [PRIMARY]
+
+3. Dixit, A. Entry and Exit Decisions under Uncertainty. Journal of Political
+Economy 97(3), 1989, 620-638. https://doi.org/10.1086/261619 (record:
+https://econpapers.repec.org/RePEc:ucp:jpolec:v:97:y:1989:i:3:p:620-38)
+[PRIMARY]
+
+4. Brandenburger, A. and Stuart, H. Value-based Business Strategy. Journal of
+Economics and Management Strategy 5, 1996, 5-24. Abstract:
+https://business.columbia.edu/faculty/research/value-based-business-strategy
+[PRIMARY]
+
+5. Brandenburger, A. and Nalebuff, B. Co-opetition. New York: Doubleday
+(Currency), 1996. Review by Noble, B. P., strategy+business, 1 July 1996.
+https://strategy-business.com/article/17483 [SECONDARY]
+
+6. Armstrong, J. S. Review of Co-opetition. Journal of Marketing 61, April 1997,
+92-95 (reprinted as MPRA paper 81675).
+https://mpra.ub.uni-muenchen.de/81675/1/MPRA_paper_81675.pdf [SECONDARY]
+
+7. Ricardo, D. On the Principles of Political Economy and Taxation. London,
+1817. Discussed in: Ricardo and comparative advantage at 200, CEPR VoxEU.
+https://cepr.org/voxeu/columns/ricardo-and-comparative-advantage-200 [SECONDARY]
 
 ================================================================================
 [VIII.7] COMMITMENT AND CREDIBLE THREATS (commitment; credible commitment;
@@ -1544,6 +2132,390 @@ and Liberty. https://www.econlib.org/library/Enc/bios/Schelling.html [SECONDARY]
 Times, 15 October 2005 (reprinted by the Belfer Center, Harvard Kennedy School).
 https://www.belfercenter.org/index%2ephp/publication/schelling-helped-stop-cold-war-turning-very-hot
 [SECONDARY]
+
+================================================================================
+[VIII.8] MULTIPOLAR TRAPS AND COORDINATION FAILURES (multipolar trap; race to
+the bottom; n-person social dilemma; collective action problem)
+Status: ESTABLISHED
+--------------------------------------------------------------------------------
+1. ONE-SENTENCE DEFINITION
+A multipolar trap is the popular name for a many-player situation in which each
+player's best reply to what the others do leads all players to an outcome that
+every one of them would rather avoid, and in which no single player can escape
+alone; the formal content is the n-person social dilemma and the coordination
+game with several equilibria.
+
+2. PLAIN-LANGUAGE EXPLANATION
+Picture six shops on one street. Each can keep its prices and its staff
+conditions as they are, or cut a corner: shave a safety check, squeeze a
+supplier, or add a pushy sales tactic. The corner-cutting shop gains a little at
+once. Its rivals each lose a little, because customers drift away and the
+street's reputation suffers. Every shop reasons the same way, so every shop cuts
+the corner, and the street ends up worse than if none had. No shop is foolish or
+wicked. Each is responding sensibly to what the others do.
+
+Three terms are needed. A player's best reply is the choice that serves that
+player best given what the others do. A dominant choice is a best reply whatever
+the others do ([II.1]). An outcome is Pareto efficient if nobody can be made
+better off without making someone worse off ([II.6]); an outcome is Pareto
+dominated if some other outcome would leave everyone better off. A trap, in this
+entry, is a game in which a dominant choice exists for every player and the
+outcome that results is Pareto dominated.
+
+The word 'multipolar' stresses that there are many centres of decision rather
+than two. That matters for a practical reason. Two players can often sort out a
+dilemma by talking, by watching one another and by repeating the game ([IV.1]).
+As the number of players grows, each player's own contribution becomes small, it
+is harder to see who has restrained, and it is harder to punish anyone who has
+not. The same logic was named by Garrett Hardin as the tragedy of the commons
+([III.10]) and by Mancur Olson as the difficulty of collective action in large
+groups: a benefit shared by everyone gives each member little reason to pay for
+it.
+
+The term 'multipolar trap' itself comes from popular writing. Scott Alexander
+used it in his essay 'Meditations on Moloch' (2014) for competition in which a
+player who defects gains an advantage, so that others must follow or be
+outcompeted, and everyone ends worse off. The essay gathers many examples, from
+arms races to tax competition between jurisdictions, and uses the figure of
+Moloch to personify the system-level pressure. It is an essay, not a theorem.
+What is established in the literature is the machinery underneath it, which is
+older, more precise and better tested: n-person social dilemmas, public goods
+and commons, and coordination games.
+
+Two different failures are blended under the popular label, and it helps to
+separate them. In a social dilemma the harmful choice is dominant: each player
+is better off defecting whatever the others do, so defection is the only
+equilibrium. In a coordination failure there are several equilibria, some better
+for everyone than others, and the players can be stuck in a poor one because
+each will move only if enough others move too. Russell Cooper and Andrew John
+gave this second case a general form in 1988. The remedies differ. A dominant
+harmful choice has to be made unattractive by changing payoffs. A bad
+equilibrium of a coordination game may need only a shared signal, a convention
+or a first group large enough to tip the rest.
+
+The remedies studied in the literature fall into groups. Motivational ones
+change what players care about. Strategic ones rely on repetition and reputation
+among self-interested players. Structural ones change the rules: binding
+agreements, regulation with monitoring, taxes and fines. Hardin's own proposal
+was mutual coercion, mutually agreed upon by those affected. Elinor Ostrom's
+work showed that groups sometimes build such rules themselves, without handing
+control to the state or to private owners, and that this works best when users
+are clearly defined, monitor one another and take part in making the rules.
+Smaller groups within the larger one often carry this out best, which is why
+trust inside small groups is a recurring theme.
+
+Last, the idea is easy to overuse. Calling every bad collective outcome a trap
+hides the question of whether the payoffs really make restraint costly to the
+restrainer. The assumption that matters most is that unilateral restraint is
+punished, meaning that the player who holds back is strictly worse off than if
+it had defected, given what the others do. Where that fails, the situation is a
+different game and different remedies apply.
+
+3. THE PROBLEM IT WAS CREATED TO SOLVE
+Two-player dilemmas ([III.1]) were understood by the 1950s, but many of the most
+important cases involve large numbers of people: grazing land, fisheries, air,
+public safety, arms races, wages and prices. Different literatures noticed the
+same structure from different sides. Hardin, a biologist, argued in 1968 that a
+shared pasture invites each herdsman to add animals, because he keeps the whole
+gain from each animal while the cost of overgrazing is shared among all. Olson,
+in 1965, asked why groups with a common interest so often fail to act on it, and
+argued that large groups usually need compulsion or special incentives.
+Schelling, in 1973, studied binary choices in which each person's choice affects
+everyone else. Cooper and John, in 1988, asked why an economy can stay at a poor
+level of activity when a better equilibrium exists. The problem was to describe,
+in one framework, how individually sensible choices in a crowd produce
+collectively poor outcomes, and what kinds of rule or arrangement can repair
+them. The popular essay of 2014 gave the pattern a name and a wide audience, but
+did not create a new mathematical problem.
+
+4. HISTORY
+Mancur Olson published The Logic of Collective Action: Public Goods and the
+Theory of Groups (Harvard University Press, 1965). Its core claim, as described
+by the publisher's summary of a later edition, is that most organisations
+provide public goods, benefits that reach all members whether or not they
+contributed, so large private groups such as unions and lobbies often need
+compulsion or selective incentives, while small groups can organise more easily
+but tend to underprovide.
+
+Garrett Hardin, a professor of biology at the University of California, Santa
+Barbara, published 'The Tragedy of the Commons' in Science, volume 162, pages
+1243-1248, on 13 December 1968. The article opens by quoting an earlier remark
+that the arms-race dilemma has no technical solution and argues that population
+growth belongs to the same class of problems. It recommends mutual coercion,
+mutually agreed upon by the majority of those affected.
+
+Thomas Schelling's 'Hockey Helmets, Concealed Weapons, and Daylight Saving'
+appeared in the Journal of Conflict Resolution, volume 17, number 3, 1973, pages
+381-428. It treats binary choices with externalities, in which each person picks
+one of two options and the value of each option depends on how many others pick
+it. Cooper and John's 'Coordinating Coordination Failures in Keynesian Models'
+appeared in the Quarterly Journal of Economics, volume 103, number 3, 1988,
+pages 441-463. Its abstract describes strategic complementarity, where an
+agent's best action rises with what others do, producing multiple equilibria
+that can often be ranked, and a multiplier effect. John Bryant's 1983 note 'A
+Simple Rational Expectations Keynes-Type Model' (Quarterly Journal of Economics,
+volume 98, number 3, pages 525-528) is an earlier contribution to the same
+literature.
+
+Elinor Ostrom's Governing the Commons: The Evolution of Institutions for
+Collective Action (Cambridge University Press, 1990) examined cases in which
+communities had managed shared resources for long periods. She shared the 2009
+Nobel Memorial Prize in Economic Sciences with Oliver Williamson. The Library of
+Economics and Liberty summarises her results as showing that communities can
+sanction free riders themselves and that successful arrangements used property
+systems other than private ownership. Peter Kollock's 1998 survey in the Annual
+Review of Sociology, 'Social Dilemmas: The Anatomy of Cooperation', organises
+the field into motivational, strategic and structural solutions.
+
+Scott Alexander posted 'Meditations on Moloch' on his blog Slate Star Codex in
+2014; a copy on LessWrong carries the date 30 July 2014. The title borrows the
+figure of Moloch from a poem by Allen Ginsberg. The essay is the main source of
+the phrase 'multipolar trap' in popular use. Later speakers and writers have
+used the phrase in discussions of technology and artificial intelligence; this
+entry does not trace those uses. The distinction between originator and popular
+source is therefore clear: the formal structure belongs to the authors above,
+and the phrase to Alexander's essay and its readers.
+
+5. FORMAL DEFINITION AND MATHEMATICS
+No single canonical equation defines a multipolar trap. The mathematical
+framework is the n-player normal-form game ([I.4], [I.10]) with symmetric
+players, and the two properties below.
+
+Setting. There are n players. Each chooses restraint (R) or defection (D). Write
+k for the number of other players who defect, k = 0, 1, ..., n-1, and u(x, k)
+for the payoff of a player who plays x in {R, D} when k others defect.
+
+    Social dilemma (trap) condition:
+      (a) u(D, k) > u(R, k) for every k       (defection is strictly dominant)
+      (b) u(R, 0) > u(D, n-1)                 (all restrain beats all defect)
+
+In words: whatever the others do, defecting pays more, yet the outcome in which
+everyone defects is worse for every player than the outcome in which everyone
+restrains. Together these make all-defect the unique Nash equilibrium ([II.3])
+and make it Pareto dominated ([II.6]).
+
+    Coordination-failure condition (strategic complementarity):
+      u(D, k) - u(R, k) is increasing in the number of players taking D,
+      with u(D, k) > u(R, k) for large k and u(D, k) < u(R, k) for small k.
+
+In words: an action is worth more the more others take it, so there is an
+equilibrium where almost nobody acts and another where almost everybody does,
+and the second can be better for all. This is the structure analysed by Cooper
+and John. It is the many-player relative of the Stag Hunt ([III.2]).
+
+Relation to the price of anarchy. The cost of the trap can be measured by the
+ratio of the best attainable total payoff to the total payoff at the worst
+equilibrium ([II.14]).
+
+Collective commitment condition. If all players agree to a fine f on defection,
+collected only from those who defect, restraint becomes dominant when u(D, k) -
+f < u(R, k) for every k. The fine is never paid at the resulting equilibrium, so
+it costs nothing there; what it needs is credible monitoring and enforcement.
+
+Worked example: six firms. Six firms (n = 6) each choose Standard (R), which
+keeps a safety check, or Cut (D), which skips it. A firm that cuts saves 4 in
+cost. Each cut harms each of the other firms by 1.5, through lost customer trust
+in the whole street. Every firm earns a base profit of 10. Then, for a firm
+whose k rivals cut,
+
+    u(R, k) = 10 - 1.5 k          u(D, k) = 10 + 4 - 1.5 k = 14 - 1.5 k
+
+Dominance. u(D, k) - u(R, k) = 4 for every k from 0 to 5, so cutting is strictly
+better for a firm whatever its rivals do. Cut is dominant, and all-Cut is the
+unique Nash equilibrium.
+
+Outcomes. If all six keep the Standard, each earns 10 and the total is 60. If
+all six cut, each earns 14 - 1.5 x 5 = 6.5 and the total is 39. Condition (b)
+holds, because 10 > 6.5. The cost of the trap is 60 - 39 = 21 in total, or 3.5
+per firm. Each firm gains 4 from cutting but receives 1.5 x 5 = 7.5 of harm from
+its five rivals, a net loss of 3.5. Equivalently, each cut causes 7.5 of harm to
+others for a private gain of 4, a net loss to the group of 3.5 per cut.
+
+Step by step as firms switch. With one firm cutting (k = 1 for the others), the
+cutter earns 14 and each of the other five earns 10 - 1.5 = 8.5, so the total is
+14 + 42.5 = 56.5. With two cutting, the totals are 25 for the cutters (each 14 -
+1.5 = 12.5) and 28 for the other four (each 10 - 3 = 7), a total of 53. With
+three cutting the total is 49.5, with four 46, with five 42.5, and with six 39.
+The total falls by 3.5 with every extra cutter.
+
+Group size. All-Cut is better for a firm than all-Standard only if the harm it
+suffers is smaller than its gain, that is 1.5 (n - 1) < 4, so n - 1 < 8/3, which
+means n <= 3. With n = 3 all-Cut gives each firm 14 - 1.5 x 2 = 11 > 10, so the
+outcome is not a trap. With n = 4 it gives 14 - 1.5 x 3 = 9.5 < 10, and the trap
+appears. The same restraint that is harmless in a small group becomes a trap in
+a larger one. In general the trap condition (b) here is h (n - 1) > b, with b =
+4 the private gain and h = 1.5 the harm per rival.
+
+Collective commitment. A fine f paid by any firm that cuts changes the payoff to
+u(D, k) - f. Restraint is dominant if 14 - 1.5 k - f < 10 - 1.5 k, that is f >
+4. At f = 4 a firm is exactly indifferent; at f = 4.5, cutting when no rival
+cuts gives 14 - 4.5 = 9.5 against 10 for keeping the standard. Once every firm
+keeps the standard no fine is collected, so the arrangement costs nothing at
+equilibrium, apart from the cost of monitoring. A bilateral promise between two
+of the six firms does not solve the problem: the other four still cut, and the
+pair, if bound, still lose.
+
+A coordination failure with the same six firms. Suppose instead that each firm
+decides whether to join a shared safety scheme (J) or not (N). A firm that joins
+pays 5 and gains 2 for each other firm that also joins. Not joining pays 0. A
+joiner's payoff is therefore 2m - 5 when m other firms join. Joining is worth it
+only if 2m > 5, that is m >= 3. Checking every possible number of joiners k:
+with k = 0 nobody wishes to join, since joining alone gives 2 x 0 - 5 = -5 < 0.
+With k = 6 nobody wishes to leave, since leaving gives 0 against 2 x 5 - 5 = 5.
+For k = 1 to 5 a joiner needs 2(k - 1) - 5 >= 0, which needs k >= 4, while a
+non-joiner needs 2k - 5 <= 0, which needs k <= 2, and these cannot both hold. So
+the pure-strategy equilibria are exactly 'nobody joins', with total payoff 0,
+and 'everybody joins', with 5 each and a total of 30. Both are equilibria. A
+first group of three joiners is enough to make every remaining firm want to
+join. (All numbers in this example were checked by computation.)
+
+6. THREE EXAMPLES FOR A GENERAL AUDIENCE
+Example 1 (everyday life). ILLUSTRATIVE, invented, using the payoff structure of
+the worked example. Six people sit in one row at an outdoor concert, and
+everyone can see well when all are seated. A person who stands up sees a little
+better, and a seated person behind loses some view. Suppose standing is worth 4
+to the stander, costs each of the five neighbours 1.5 and the baseline view is
+worth 10. Then standing is the better choice whatever the neighbours do, yet if
+all six stand each has 6.5 instead of 10 and nobody sees more than before,
+because the gain is relative. The theory explains why asking one person to stay
+seated does not help: that person loses 4 and everyone else's choices stay the
+same. A rule for the whole row, such as a venue's seated-only area enforced by
+staff, is a collective commitment device that makes sitting the best reply.
+
+Example 2 (business or policy). DOCUMENTED. In 'Hockey Helmets, Concealed
+Weapons, and Daylight Saving' (Journal of Conflict Resolution, 1973), Schelling
+analyses choices in which each person's decision between two options affects the
+others, and uses the question whether hockey players should be required to wear
+helmets as one of his cases. A set of reading notes on the paper, written by a
+reader and not by Schelling, records that he argued that helmet rules may be
+necessary and even desirable, and that Milton Friedman objected that regulation
+is justified only when someone's actions harm others. The summary also states
+the paper's general finding, that individually rational choices can lead to an
+equilibrium worse for everyone than another outcome, and that some payoff
+configurations have two stable equilibria. The theory explains why the policy
+question is not only a matter of paternalism: when each person's best choice
+depends on how many others make the same choice, a rule agreed by all can
+improve every person's position. Sources: the RePEc record of the article
+(https://econpapers.repec.org/RePEc:sae:jocore:v:17:y:1973:i:3:p:381-428) and
+the notes at https://orenbochman.github.io/blog/reviews/1973/schelling-
+externalities. The article text itself was not consulted for the details of the
+helmet argument, so only the points above are claimed.
+
+Example 3 (history). DOCUMENTED. The Swiss mountain village of Torbel has
+regulated the collective use of meadows, forests and water channels since a
+contract of 1483 on water and pasture use, which swissinfo describes as roughly
+500 years of collectively managed common land. The American anthropologist
+Robert Netting studied the village from 1970 for about a decade and wrote
+Balancing on an Alp. Torbel is the first case study in Ostrom's Governing the
+Commons (1990), from which she drew principles such as clear boundaries between
+users and non-users and rules adapted to local conditions. The theory explains
+why a commons can survive without either privatisation or a central state: the
+users built a collective commitment device, with defined membership and rules,
+that changes the payoff to taking more than a share. It does not show that all
+such arrangements succeed; Ostrom's own work records cases where they failed.
+Sources: the swissinfo article (https://www.swissinfo.ch/eng/swiss-
+democracy/the-swiss-mountain-village-that-inspired-a-nobel-prize-and-digital-
+governance/89529395) and the Library of Economics and Liberty entry on Ostrom
+(https://www.econlib.org/library/Enc/bios/Ostrom.html).
+
+7. RELATIONSHIPS
+The two-player core of a social dilemma is the Prisoner's Dilemma ([III.1]); the
+many-player forms are the Public Goods Game ([III.9]) and the Tragedy of the
+Commons ([III.10]), where the cost of defection is shared. The Volunteer's
+Dilemma ([III.13]) is a neighbour in which a single contribution suffices. The
+many-player coordination form is the Stag Hunt ([III.2]), and focal points
+([II.13]) are one way a group selects among equilibria. The Dollar Auction
+([III.15]) and price competition ([III.19]) show racing dynamics of the same
+kind. The cost of a bad equilibrium is measured by the price of anarchy
+([II.14]), and the failure is a failure of Pareto efficiency ([II.6]) at a Nash
+equilibrium ([II.3]).
+
+The usual remedies are other entries. Repetition and reputation ([IV.1]) work
+best in small, stable groups, as Axelrod's tournaments ([IV.3]) show for two
+players. Designing the rules so that the individually best choice is also the
+collectively good one is mechanism design ([V.7]). Norms and reciprocity
+([VII.11]) supply motivational solutions. A single player's commitment
+([VIII.7]) is not enough in a many-player trap, so collective commitment devices
+are needed. Changing the game itself is the subject of [VIII.4] and [VIII.6],
+and the forces of this chapter are combined in [VIII.10]. Some many-player games
+with aligned incentives are potential games ([IV.6]), in which a single function
+tracks every player's gain; such games have equilibria, but those equilibria can
+still be poor ones.
+
+8. LIMITATIONS AND COMMON MISUNDERSTANDINGS
+The first caution is about the name. 'Multipolar trap' is a popular term from an
+essay and is not a standard term of game theory; its defined content is the
+n-person social dilemma and the coordination game. The second is that not every
+race or crowd is a trap. If restraint is not punished, or if all-defect is not
+worse than all-restrain, as with n = 3 in the worked example, there is no
+dilemma. A third is that traps are not inevitable. Hardin's claim that commons
+are always ruined has been contradicted by documented long-lived commons, and
+Ostrom's work lists conditions under which users manage them well. Her cases
+also include failures, so the correct summary is that the outcome depends on the
+institutions.
+
+A fourth is that the model assumes the payoffs are known and fixed. Real payoffs
+include reputation, norms and conscience, and players who value them may not
+face the dilemma at all. A fifth is that popular uses stretch the metaphor to
+systems with no clear payoffs, such as civilisation as a whole, and draw
+conclusions that the formal results do not support. Finally, a remedy imposed
+from outside can create new problems: monitoring costs, capture of the regulator
+and the risk that the agreed rules themselves become a contest. The essay that
+popularised the label discusses a trade-off between coordination and tyranny,
+which is a reminder that structural solutions have costs.
+
+9. SOURCES
+1. Hardin, G. The Tragedy of the Commons. Science 162 (1968), 1243-1248.
+https://web.mit.edu/2.813/www/readings/HardinCommons.pdf [PRIMARY]
+
+2. Olson, M. The Logic of Collective Action: Public Goods and the Theory of
+Groups. Cambridge, MA: Harvard University Press, 1965 (later edition with a new
+preface and appendix, 2009; publisher page
+https://www.degruyterbrill.com/document/doi/10.4159/9780674041660/html).
+[PRIMARY]
+
+3. Schelling, T. C. Hockey Helmets, Concealed Weapons, and Daylight Saving: A
+Study of Binary Choices with Externalities. Journal of Conflict Resolution 17(3)
+(1973), 381-428.
+https://econpapers.repec.org/RePEc:sae:jocore:v:17:y:1973:i:3:p:381-428
+[PRIMARY]
+
+4. Cooper, R. and John, A. Coordinating Coordination Failures in Keynesian
+Models. Quarterly Journal of Economics 103(3) (1988), 441-463.
+https://econpapers.repec.org/RePEc:oup:qjecon:v:103:y:1988:i:3:p:441-463.
+[PRIMARY]
+
+5. Bryant, J. A Simple Rational Expectations Keynes-Type Model. Quarterly
+Journal of Economics 98(3) (1983), 525-528.
+https://econpapers.repec.org/RePEc:oup:qjecon:v:98:y:1983:i:3:p:525-528.
+[PRIMARY]
+
+6. Ostrom, E. Governing the Commons: The Evolution of Institutions for
+Collective Action. New York: Cambridge University Press, 1990. [PRIMARY]
+
+7. Kollock, P. Social Dilemmas: The Anatomy of Cooperation. Annual Review of
+Sociology 24 (1998), 183-214.
+https://annualreviews.org/content/journals/10.1146/annurev.soc.24.1.183
+[SECONDARY]
+
+8. Alexander, S. Meditations on Moloch. Slate Star Codex, 2014 (copy dated 30
+July 2014). https://www.lesswrong.com/posts/TxcRbCYHaeL59aY7E/meditations-on-
+moloch [PRIMARY]
+
+9. Reading notes on Schelling (1973), Hockey Helmets, Concealed Weapons, and
+Daylight Saving (orenbochman.github.io).
+https://orenbochman.github.io/blog/reviews/1973/schelling-externalities
+[SECONDARY]
+
+10. Ostrom, Elinor. Concise Encyclopedia of Economics, Library of Economics and
+Liberty. https://www.econlib.org/library/Enc/bios/Ostrom.html [SECONDARY]
+
+11. The Swiss mountain village that inspired a Nobel Prize and digital
+governance. swissinfo.ch. https://www.swissinfo.ch/eng/swiss-democracy/the-
+swiss-mountain-village-that-inspired-a-nobel-prize-and-digital-
+governance/89529395 [SECONDARY]
+
+================================================================================
 
 ================================================================================
 [VIII.9] FRAMES WITHIN FRAMES (nested perception; layered beliefs and depth)

@@ -60,11 +60,11 @@ test("entries I.1 to I.5 are ready and land on the right theories", () => {
     assert.equal(t.ref, `I.${i + 1}`);
     assert.equal(lib.ref("I", i + 1), t);
   });
-  assert.equal(lib.readyCount, 44);
+  assert.equal(lib.readyCount, 47);
   assert.ok(lib.theory("positive-sum")!.ready);
   assert.equal(lib.ref("VIII", 10)!.slug.length > 0, true);
   const waiting = lib.theories.filter((x) => !x.ready);
-  assert.equal(waiting.length, 118 - 44);
+  assert.equal(waiting.length, 118 - 47);
   assert.equal(waiting[0]!.state, "soon");
   assert.equal(waiting[0]!.content, null);
 });
@@ -211,7 +211,7 @@ test("a new part activates its theories without touching code", () => {
     .find((b) => b.startsWith("[I.1]"))!
     .replace("[I.1] WHAT IS A GAME? (game; strategic interaction; game of strategy)", "[VII.3] ELLSBERG PARADOX (ambiguity aversion)");
   const lib2 = BookLibrary.build({ ...parts, "part-02.txt": `\n${"=".repeat(80)}\n${six}\n${"=".repeat(80)}\n` });
-  assert.equal(lib2.readyCount, 45);
+  assert.equal(lib2.readyCount, 48);
   assert.ok(lib2.theory("ellsberg-ambiguity")!.ready);
   assert.deepEqual(lib2.warnings, []);
   assert.ok(lib2.related(lib2.theory("ellsberg-ambiguity")!).length >= 1);
