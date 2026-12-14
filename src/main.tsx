@@ -7,6 +7,7 @@ import "./styles/home.css";
 import "./styles/ui.css";
 import App from "./App";
 import { installGestureGuard } from "./core/GestureGuard";
+import { installHapticOverlay } from "./core/HapticOverlay";
 import { Feedback } from "./core/Feedback";
 import { theme } from "./core/Theme";
 import { installViewportSync } from "./core/Viewport";
@@ -16,6 +17,7 @@ installViewportSync();
 installGestureGuard();
 theme.start();
 Feedback.arm();
+installHapticOverlay();
 // Every real control press gives a tap. Clicks count as a user gesture on iOS, so haptics and audio work here.
 document.addEventListener("click", (e) => {
   if ((e.target as HTMLElement | null)?.closest?.("button, a[href], summary")) Feedback.tap();
