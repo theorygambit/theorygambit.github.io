@@ -16,8 +16,8 @@ One file per chapter, named `chapter-01.txt` to `chapter-10.txt`. A chapter file
 every entry written so far, in order. When more entries of a chapter arrive, add them to that chapter's file (do not
 start a new file for the same chapter).
 
-44 entries are ready: Chapter I (1-12), II (1-3), III (1-5), IV (1-9), V (1-2), VII (1, 2, 4, 5, 6, 11) and
-VIII (1, 2, 3, 5, 7, 9, 10). Chapters VI, IX and X have no text yet. Example headings in any of the four styles used so
+47 entries are ready: Chapter I (1-12), II (1-3), III (1-5), IV (1-9), V (1-2), VII (1, 2, 4, 5, 6, 11) and
+VIII (1-10, complete). Chapters VI, IX and X have no text yet. Example headings in any of the four styles used so
 far are accepted, and so are "Worked example" and "Fully worked numerical example".
 
 ## Portraits
