@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import type { Theory } from "../book/Theory";
 import type { Block, ExampleCase, SourceItem, SourceKind, WorkedExample } from "../book/types";
 import { Blocks, BlockView, Inline } from "./Prose";
@@ -9,13 +9,30 @@ import { useReader } from "./ReaderContext";
 import { ExternalIcon, SepIcon } from "../shared/Icons";
 import { InlineParser } from "../book/InlineParser";
 
-/** Long text sits behind "More" so a page never opens as a wall. */
-function Clamp({ children, long }: { children: React.ReactNode; long: boolean }) {
+/**
+ * Long text sits behind "More" so a page never opens as a wall. The text is clamped only while it is collapsed, and "More"
+ * appears only when the text really is cut off. That is measured, not guessed from the number of characters, so it stays
+ * right when the text size, the line spacing or the screen width change.
+ */
+function Clamp({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [cut, setCut] = useState(false);
+  const body = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = body.current;
+    if (!el || open) return;
+    const measure = () => setCut(el.scrollHeight > el.clientHeight + 1);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open, children]);
   return (
-    <div className={`clamp${long && !open ? " is-clamped" : ""}`}>
-      <div className="clamp-body">{children}</div>
-      {long && (
+    <div className={`clamp${open ? "" : " is-clamped"}`}>
+      <div className="clamp-body" ref={body}>
+        {children}
+      </div>
+      {(cut || open) && (
         <button type="button" className="more" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? "Less" : "More"}
         </button>
@@ -67,7 +84,7 @@ export function History({ blocks }: { blocks: readonly Block[] }) {
               return (
                 <Reveal as="li" key={k}>
                   {m && <span className="plist-l">{m[1]}</span>}
-                  <Clamp long={(m ? m[2]! : it).length > 260}>
+                  <Clamp>
                     <span className="plist-t">
                       <Inline text={m ? m[2]! : it} />
                     </span>
@@ -157,7 +174,7 @@ function ExampleCard({ e }: { e: ExampleCase }) {
           <div key={i}>
             <dt>{f.label}</dt>
             <dd>
-              <Clamp long={f.text.length > 230}>
+              <Clamp>
                 <Inline text={f.text} />
               </Clamp>
             </dd>
