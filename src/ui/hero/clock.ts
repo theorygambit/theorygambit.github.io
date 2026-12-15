@@ -43,37 +43,54 @@ export const hash = (i: number): number => {
 export const follow = (cur: number, target: number, rate: number, dt: number): number => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 
 /**
- * The story, in beats. One bar is four beats (1.76 s).
+ * The story, in beats. One bar is four beats (1.76 s). The order is the one in the promo film's finale: the title, then
+ * Hypergames, the Levels of hypergames, Metagames, and Synthetic theories, which end by building the mark.
  *
- *   0  - 16   Title. The first run builds the mark, then the wordmark slams in on beat 3.5.
- *   16 - 40   Levels. L0 shared reality, L1 unaware misperception, L2 knowing that others
- *             misperceive, L3+ and knowing that they know. A hypergame, drawn as nested triangles.
- *   40 - 54   Synthesis. The levels collapse into one point and the metal mark is built from it (40 - 44). The
- *             finished frame then HOLDS for ten beats (about 4.4 s) so the four frame names can be read.
- *   54 - 66   Title again, then the loop returns to LOOP_TO (the build-up is only for the first run).
+ *    0 - 16   Title. The first run builds the mark, then the wordmark slams in on beat 3.5.
+ *   16 - 28   HYPERGAMES. Frames nested inside frames, one new frame per half beat, all around one centre.
+ *   28 - 48   LEVELS. L0 shared reality, L1 unaware misperception, L2 knowing that others misperceive, L3+ and knowing
+ *             that they know. Five beats each.
+ *   48 - 60   METAGAMES. A game whose cells are themselves games, answered by a rule: if you play X, I play Y.
+ *   60 - 76   SYNTHETIC THEORIES. Six theories orbit and are lit one by one (60 - 64.5), converge on one point (64.5 - 67),
+ *             and the metal mark is built from that point (67 - 70.4). The finished frame holds until 76.
+ *   76 - 88   Title again, then the loop returns to LOOP_TO (the build-up is only for the first run).
  */
 export const STORY = {
   title: 0,
-  levels: [16, 22, 28, 34] as const,
-  synth: 40,
-  back: 54,
-  loop: 66,
+  hyper: 16,
+  levels: [28, 33, 38, 43] as const,
+  meta: 48,
+  synth: 60,
+  /** The beat the six theories land on one point and the mark begins to build. */
+  build: 67,
+  back: 76,
+  loop: 88,
   loopTo: 8,
-  /** Where a tap lands next, in order. */
-  stops: [16, 22, 28, 34, 40, 54] as const,
+  /** Where a tap lands next, in order: the start of each chapter, then the title. */
+  stops: [16, 28, 48, 60, 76] as const,
   /** Resting frames used for reduced motion. */
   still: 7.6,
 } as const;
 
-export type SceneId = "title" | "levels" | "synth";
+export type SceneId = "title" | "hyper" | "levels" | "meta" | "synth";
+
+/** The four chapters that the top right indicator counts, with their beat spans. */
+export const CHAPTERS = [
+  { id: "hyper", name: "HYPERGAMES", from: STORY.hyper, to: STORY.levels[0] },
+  { id: "levels", name: "HYPERGAME LEVELS", from: STORY.levels[0], to: STORY.meta },
+  { id: "meta", name: "METAGAMES", from: STORY.meta, to: STORY.synth },
+  { id: "synth", name: "SYNTHETIC THEORIES", from: STORY.synth, to: STORY.back },
+] as const;
 
 export function sceneAt(b: number): SceneId {
   if (b >= STORY.synth && b < STORY.back) return "synth";
-  if (b >= STORY.levels[0] && b < STORY.synth) return "levels";
+  if (b >= STORY.meta && b < STORY.synth) return "meta";
+  if (b >= STORY.levels[0] && b < STORY.meta) return "levels";
+  if (b >= STORY.hyper && b < STORY.levels[0]) return "hyper";
   return "title";
 }
 
-/** Index 0..3 of the hypergame level on screen, with a fractional part for the cross-over. */
+/** Index 0..3 of the hypergame level on screen. */
 export function levelAt(b: number): number {
   const L = STORY.levels;
   if (b < L[1]) return 0;
@@ -84,13 +101,15 @@ export function levelAt(b: number): number {
 
 const CUTS: readonly (readonly [number, number])[] = [
   [3.9, 0.55],
-  [16, 1],
-  [22, 0.6],
-  [28, 0.6],
-  [34, 0.6],
-  [40, 1],
-  [41.2, 0.7],
-  [54, 1],
+  [STORY.hyper, 1],
+  [STORY.levels[0], 1],
+  [STORY.levels[1], 0.6],
+  [STORY.levels[2], 0.6],
+  [STORY.levels[3], 0.6],
+  [STORY.meta, 1],
+  [STORY.synth, 1],
+  [STORY.build, 0.7],
+  [STORY.back, 1],
 ];
 
 /** Glitch energy: spikes on a scene cut and decays in about a third of a bar. */

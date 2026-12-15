@@ -18,7 +18,7 @@ import { HeroScene, type Fx, type RGB } from "./hero/scene";
  * Reduced motion: no clock at all. The hero shows resting frames of the story and a tap steps
  * through them, without post effects.
  */
-const STILLS = [STORY.still, 18.5, 24.5, 30.5, 36.5, 49] as const;
+const STILLS = [STORY.still, 24, 35, 54, 66, 72] as const;
 
 export class HeroRenderer {
   private readonly canvas: HTMLCanvasElement;
