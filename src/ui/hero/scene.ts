@@ -1,16 +1,15 @@
-import { BEAT, STORY, TAU, clamp, cutEnv, ease, hash, kickEnv, lerp, onAir, sceneAt, seg, levelAt } from "./clock";
+import { BEAT, CHAPTERS, STORY, TAU, clamp, cutEnv, ease, hash, kickEnv, lerp, onAir, sceneAt, seg, levelAt } from "./clock";
 import { MARK } from "./markData";
 import { buildSprites, type Sprites } from "./sprites";
 
 /**
  * The Theory Gambit hero. A pure function of the program beat: `render(ctx, b, fx)`.
  *
- * Story (see clock.ts for the beat map): the mark builds, the name lands, then the mark comes
- * apart into the thing it was always drawing, a hypergame. Its two nested triangles are the first
- * two levels of belief. Level 0 is shared reality. Level 1 is a second player who sees the world
- * slightly out of register and does not know it. Level 2 knows about that gap. Level 3 and up
- * knows that they know, and the triangles recurse inward without end. Then the levels collapse
- * to a point and the metal mark is rebuilt from it: a synthetic theory.
+ * Story (see clock.ts for the beat map), in the order of the promo film's finale: the mark builds and the name lands,
+ * then HYPERGAMES (frames nested inside frames around one centre), the LEVELS of a hypergame (L0 shared reality, L1 a
+ * second player slightly out of register who does not know it, L2 knows about the gap, L3 and up knows that they know),
+ * METAGAMES (a game whose cells are themselves games, answered by a rule), and SYNTHETIC THEORIES (six theories orbit,
+ * converge on one point, and the metal mark is built from it). Every chapter answers the pointer.
  *
  * Layout: one text column on the left, one square stage on the right, a hairline HUD above and
  * below. Nothing but the stage is allowed to move into the stage, and nothing draws outside the
@@ -178,9 +177,9 @@ export class HeroScene {
   frame(b: number, extraCut = 0, extraKick = 0): FrameFx {
     const sc = sceneAt(b);
     const { stage } = this.L;
-    const mesh = sc === "levels" ? 0.95 : sc === "synth" ? 0.75 : 0.5;
-    const f = Math.exp(-Math.max(0, b - 41.2) * 5);
-    return { kick: Math.min(1, kickEnv(b) + extraKick), cut: Math.min(1, cutEnv(b) + extraCut), mesh, flash: b >= 41.2 && b < 43 ? f * 0.6 : 0, stage: [stage.cx, stage.cy, stage.s * 0.56, stage.s * 0.56] };
+    const mesh = sc === "levels" ? 0.95 : sc === "hyper" ? 0.9 : sc === "meta" ? 0.85 : sc === "synth" ? 0.75 : 0.5;
+    const f = Math.exp(-Math.max(0, b - STORY.build) * 5);
+    return { kick: Math.min(1, kickEnv(b) + extraKick), cut: Math.min(1, cutEnv(b) + extraCut), mesh, flash: b >= STORY.build && b < STORY.build + 1.8 ? f * 0.6 : 0, stage: [stage.cx, stage.cy, stage.s * 0.56, stage.s * 0.56] };
   }
 
   /* ------------------------------------------------------------------ text */
@@ -292,36 +291,49 @@ export class HeroScene {
     const ink = this.look.ink;
     const dim = rgba(ink, 0.5);
     this.text(ctx, { s: "THEORY GAMBIT", x: m, y: 20, face: "s4", size: 8.5, col: dim, a, track: 2.4, id: "hud-name" });
-    const bar = Math.floor(b / 4) + 1;
-    const beat = Math.floor(b) % 4;
-    const label = `BAR ${String(bar).padStart(2, "0")}`;
+    // Top right: four segments, one per chapter (Hypergames, Levels, Metagames, Synthetic theories). The one playing fills as
+    // it plays, finished ones stay lit, and the number says which chapter this is. It is the story's clock, not the beat's.
+    const ch = CHAPTERS.findIndex((c) => b >= c.from && b < c.to);
+    const finished = ch === -1 && b >= STORY.back;
     let x = w - m;
-    for (let i = 3; i >= 0; i--) {
-      ctx.fillStyle = i === beat ? hex(PAL.rose2, 0.95 * a) : rgba(ink, 0.2 * a);
-      ctx.fillRect(x - 5, 16, 5, 5);
-      x -= 9;
+    const segW = 16;
+    for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+      const c = CHAPTERS[i]!;
+      const pr = i === ch ? seg(b, c.from, c.to - c.from) : i < ch || finished ? 1 : 0;
+      const x0 = x - segW;
+      ctx.fillStyle = rgba(ink, 0.2 * a);
+      ctx.fillRect(x0, 17, segW, 2);
+      if (pr > 0) {
+        ctx.fillStyle = i === ch ? hex(PAL.rose2, 0.95 * a) : rgba(ink, 0.55 * a);
+        ctx.fillRect(x0, 17, segW * pr, 2);
+      }
+      x = x0 - 4;
     }
-    this.text(ctx, { s: label, x: x - 4, y: 20.5, face: "m", size: 8.5, col: dim, a, track: 1, align: "r", id: "hud-bar" });
-    const sc = sceneAt(b);
-    const name = sc === "levels" ? "HYPERGAME LEVELS" : sc === "synth" ? "SYNTHETIC THEORIES" : "HYPERGAMES AND SYNTHETIC THEORIES";
+    const n = finished ? CHAPTERS.length : ch + 1;
+    this.text(ctx, { s: `${String(n).padStart(2, "0")} / ${String(CHAPTERS.length).padStart(2, "0")}`, x: x - 4, y: 20.5, face: "m", size: 8.5, col: dim, a, track: 1, align: "r", id: "hud-bar" });
+    const name = ch >= 0 ? CHAPTERS[ch]!.name : "HYPERGAMES AND SYNTHETIC THEORIES";
     this.text(ctx, { s: name, x: m, y: h - 10, face: "s4", size: 8, col: dim, a, track: 2, id: "hud-scene" });
     const t = b * BEAT;
     const tc = `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(1).padStart(4, "0")} 136 BPM`;
     this.text(ctx, { s: tc, x: w - m, y: h - 10, face: "m", size: 8, col: dim, a, track: 0.8, align: "r", id: "hud-time" });
-    // Loop progress: one hairline under the footer.
-    const prog = clamp(b / STORY.loop);
+    // Story progress: one hairline under the footer, with a tick where each chapter begins.
+    const prog = clamp(b / STORY.back);
     ctx.fillStyle = rgba(ink, 0.12 * a);
     ctx.fillRect(m, h - 22, w - 2 * m, 1);
     ctx.fillStyle = hex(PAL.rose2, 0.8 * a);
     ctx.fillRect(m, h - 22, (w - 2 * m) * prog, 1);
+    for (const c of CHAPTERS) {
+      ctx.fillStyle = rgba(ink, 0.35 * a);
+      ctx.fillRect(m + (w - 2 * m) * (c.from / STORY.back), h - 24, 1, 5);
+    }
   }
 
   private titleBlock(ctx: Ctx, b: number, cut: number): void {
     const { col, top, fh } = this.L;
     const first = b < STORY.loopTo;
     const p = first ? seg(b, 3.5, 1.5) : b >= STORY.back ? seg(b, STORY.back, 1.3) : 1;
-    const out = clamp((STORY.levels[0] - b) / 0.7);
-    if (p <= 0 || out <= 0 || (b >= STORY.synth && b < STORY.back)) return;
+    const out = b >= STORY.back ? 1 : clamp((STORY.hyper - b) / 0.7);
+    if (p <= 0 || out <= 0 || (b >= STORY.hyper && b < STORY.back)) return;
     const ink = this.look.ink;
     const flick = out >= 1 ? 1 : hash(Math.floor(b * 40)) < out ? 1 : 0.12;
     const sizeFit = (word: string, face: FaceId, max: number) => Math.min(max, (col.wTitle * 0.97) / (this.textWidth(this.ctx, face, 100, word) / 100));
@@ -345,13 +357,13 @@ export class HeroScene {
   }
 
   private levelsBlock(ctx: Ctx, b: number, cut: number): void {
-    if (b < STORY.levels[0] || b >= STORY.synth - 0.6) return;
+    if (b < STORY.levels[0] || b >= STORY.meta - 0.6) return;
     const { col, top, fh } = this.L;
     const ink = this.look.ink;
     const k = levelAt(b);
     const t0 = STORY.levels[k]!;
     const inP = seg(b, t0, 0.9);
-    const out = clamp((STORY.synth - 0.1 - b) / 0.5);
+    const out = clamp((STORY.meta - 0.1 - b) / 0.5);
     const air = out >= 1 ? 1 : hash(Math.floor(b * 40) + 5) < out ? 1 : 0.1;
     const lev = LEVELS[k]!;
     const numSize = 46;
@@ -451,21 +463,22 @@ export class HeroScene {
 
   /** Progress of each mark layer at beat b, plus how far the whole mark has exited. */
   private markProgress(b: number): { cres: number; star: number; outer: number; inner: number; pearl: number; out: number; up: boolean } {
+    const B = STORY.build;
     if (b < STORY.loopTo) {
       return { cres: ease.o3(seg(b, 1.2, 1.6)), star: ease.o3(seg(b, 0.8, 1.2)), outer: ease.io3(seg(b, 2.2, 1.8)), inner: ease.io3(seg(b, 3.4, 1.4)), pearl: ease.o3(seg(b, 4.6, 0.8)), out: 0, up: false };
     }
-    if (b < STORY.levels[0]) {
-      return { cres: 1, star: 1, outer: 1, inner: 1, pearl: 1, out: seg(b, STORY.levels[0] - 0.9, 0.9), up: false };
+    if (b < STORY.hyper) {
+      return { cres: 1, star: 1, outer: 1, inner: 1, pearl: 1, out: seg(b, STORY.hyper - 0.9, 0.9), up: false };
     }
-    if (b < 41.2) return { cres: 0, star: 0, outer: 0, inner: 0, pearl: 0, out: 1, up: false };
+    if (b < B) return { cres: 0, star: 0, outer: 0, inner: 0, pearl: 0, out: 1, up: false };
     if (b < STORY.back) {
-      return { cres: ease.o3(seg(b, 42.0, 1.4)), star: ease.o3(seg(b, 42.5, 1.0)), outer: ease.io3(seg(b, 41.2, 1.6)), inner: ease.io3(seg(b, 42.0, 1.2)), pearl: ease.o3(seg(b, 43.2, 0.6)), out: 0, up: true };
+      return { cres: ease.o3(seg(b, B + 0.8, 1.4)), star: ease.o3(seg(b, B + 1.3, 1.0)), outer: ease.io3(seg(b, B, 1.6)), inner: ease.io3(seg(b, B + 0.8, 1.2)), pearl: ease.o3(seg(b, B + 2.0, 0.6)), out: 0, up: true };
     }
     return { cres: 1, star: 1, outer: 1, inner: 1, pearl: 1, out: 0, up: false };
   }
 
   private sheenAt(b: number): number {
-    for (const s of [5.6, 10, 43.1, 48.2, 60]) {
+    for (const s of [5.6, 10, STORY.build + 1.9, STORY.build + 6.5, STORY.back + 6]) {
       const p = (b - s) / 1.7;
       if (p >= 0 && p <= 1) return ease.io3(p);
     }
@@ -685,7 +698,7 @@ export class HeroScene {
     if (P[1]! > 0.001) {
       const a1 = air(1);
       const drift = 0.26 * P[1]! + Math.sin(b * 0.55) * 0.025;
-      const off = 5 * P[1]!;
+      const off = 0; // one centre: the frames differ by a turn, never by a shift
       this.poly(ctx, H0, wob + drift, off, -off * 0.7, ice, 0.85 * a1, lw * 1.2, 0.04);
       const n1 = -2.5 - b * 0.16;
       const p1x = Math.cos(n1) * rr[1]!;
@@ -700,12 +713,12 @@ export class HeroScene {
       const a2 = air(2);
       const drift = 0.26 * P[1]! + Math.sin(b * 0.55) * 0.025;
       const h2 = H0 * 0.6 * P[2]!;
-      this.poly(ctx, h2, wob + drift, 4, -3, rose, 0.95 * a2, lw * 1.3, 0.08);
+      this.poly(ctx, h2, wob + drift, 0, 0, rose, 0.95 * a2, lw * 1.3, 0.08);
       const n2 = 0.7 + b * 0.13;
       const p2x = Math.cos(n2) * rr[2]!;
       const p2y = Math.sin(n2) * rr[2]!;
       const vReal = this.nearest(H0, wob, 0, 0, p2x, p2y);
-      const vGhost = this.nearest(H0, wob + drift, 5, -3.5, p2x, p2y);
+      const vGhost = this.nearest(H0, wob + drift, 0, 0, p2x, p2y);
       this.line(ctx, p2x, p2y, vReal[0], vReal[1], bone, 0.34 * a2, true);
       this.line(ctx, p2x, p2y, vGhost[0], vGhost[1], ice, 0.34 * a2, true);
       this.dot(ctx, p2x, p2y, 2.6, rose, a2, 8);
@@ -734,10 +747,10 @@ export class HeroScene {
   }
 
   private drawLevels(ctx: Ctx, b: number, fx: Fx, cut: number): void {
-    if (b < STORY.levels[0] - 0.02 || b >= 41.6) return;
+    if (b < STORY.levels[0] - 0.02 || b >= STORY.meta + 0.1) return;
     const { stage } = this.L;
-    const collapse = ease.io3(seg(b, STORY.synth, 1.2));
-    const alpha = 1 - ease.o3(seg(b, 40.8, 0.5));
+    const collapse = ease.io3(seg(b, STORY.meta - 1.0, 1.0));
+    const alpha = 1 - ease.o3(seg(b, STORY.meta - 0.5, 0.5));
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.translate(stage.cx, stage.cy);
@@ -765,9 +778,264 @@ export class HeroScene {
     }
     ctx.restore();
     ctx.globalAlpha = 1;
-    // The point everything collapses to.
-    if (b >= STORY.synth + 0.4 && b < 43.4) {
-      const f = Math.exp(-Math.max(0, b - 41.2) * 4.5) * seg(b, 40.4, 0.8);
+  }
+
+  /* ------------------------------------------------------------------ chapters */
+
+  /**
+   * The text side of a chapter: a small rose tag, two stacked display words, one line of idea. Returns the baseline below
+   * the idea (for rows a chapter adds), or -1 when the chapter is not on screen.
+   */
+  private chapterText(ctx: Ctx, b: number, cut: number, o: { from: number; to: number; tag: string; w1: string; w2: string; idea: string; seed: number; extra?: number }): number {
+    if (b < o.from || b >= o.to) return -1;
+    const { col, top, fh } = this.L;
+    const ink = this.look.ink;
+    const out = clamp((o.to - 0.1 - b) / 0.5);
+    const air = out >= 1 ? 1 : hash(Math.floor(b * 40) + o.seed) < out ? 1 : 0.1;
+    const fit = (word: string) => Math.min(46, (col.w * 0.98) / (this.textWidth(this.ctx, "d", 100, word) / 100));
+    const size = Math.floor(Math.min(fit(o.w1), fit(o.w2)));
+    const lh = size * 0.88;
+    const lines = this.wrap(ctx, "s", 12, o.idea, col.w);
+    const blockH = 10 + lh * 2 + 18 + lines.length * 17 + (o.extra ?? 0);
+    let y = top + (fh - blockH) / 2 + 8;
+    this.text(ctx, { s: o.tag, x: col.x, y, face: "m", size: 8, col: hex(PAL.rose2, 1), a: air, track: 1.2, p: seg(b, o.from, 0.5), fx: "type", id: "ch-tag" });
+    y += 6 + size * 0.75;
+    this.text(ctx, { s: o.w1, x: col.x - 1, y, face: "d", size, col: rgba(ink, 0.96), a: air, p: seg(b, o.from + 0.3, 1.1), fx: "slam", cut, seed: o.seed, id: "ch-1" });
+    y += lh;
+    this.text(ctx, { s: o.w2, x: col.x - 1, y, face: "d", size, col: rgba(ink, 0.96), a: air, p: seg(b, o.from + 0.6, 1.1), fx: "slam", cut, seed: o.seed + 1, id: "ch-2" });
+    y += 24;
+    const ip = seg(b, o.from + 1.4, 1.4);
+    for (const ln of lines) {
+      this.text(ctx, { s: ln, x: col.x, y, face: "s", size: 12, col: rgba(ink, 0.7), a: air, p: ip, fx: "type", cut: cut * 0.5, seed: o.seed + 2, id: "ch-i" });
+      y += 17;
+    }
+    return y;
+  }
+
+  private hyperBlock(ctx: Ctx, b: number, cut: number): void {
+    this.chapterText(ctx, b, cut, { from: STORY.hyper, to: STORY.levels[0], tag: "HYPERGAME THEORY", w1: "Hyper", w2: "games", idea: "Everyone plays their own version of the game, and frames sit inside frames.", seed: 80 });
+  }
+
+  private metaBlock(ctx: Ctx, b: number, cut: number): void {
+    const rows = [
+      ["if you play X", "I play Y"],
+      ["if you play Y", "I play X"],
+      ["if you play Z", "I play Y"],
+    ] as const;
+    const y0 = this.chapterText(ctx, b, cut, { from: STORY.meta, to: STORY.synth, tag: "METAGAME THEORY", w1: "Meta", w2: "games", idea: "A game about the game: you commit to a rule, and the reply follows it.", seed: 90, extra: rows.length * 15 + 8 });
+    if (y0 < 0) return;
+    const { col } = this.L;
+    const ink = this.look.ink;
+    const out = clamp((STORY.synth - 0.1 - b) / 0.5);
+    const air = out >= 1 ? 1 : hash(Math.floor(b * 40) + 95) < out ? 1 : 0.1;
+    const act = b > STORY.meta + 4 ? Math.floor((b - STORY.meta - 4) / 1.6) % rows.length : -1;
+    rows.forEach(([l, r], k) => {
+      const p = seg(b, STORY.meta + 3.4 + k * 0.5, 0.8);
+      if (p <= 0) return;
+      const y = y0 + 8 + k * 15;
+      const on = k === act;
+      const colr = on ? hex(PAL.rose2, 1) : rgba(ink, 0.62);
+      const wl = this.text(ctx, { s: l, x: col.x, y, face: "m", size: 8.5, col: colr, a: air, p, fx: "type", id: "mt-l" });
+      // the arrow is drawn, not typed
+      const ax = col.x + wl + 5;
+      ctx.save();
+      ctx.globalAlpha = air * p * (on ? 1 : 0.6);
+      ctx.strokeStyle = on ? hex(PAL.rose2, 1) : rgba(ink, 0.8);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ax, y - 3);
+      ctx.lineTo(ax + 11, y - 3);
+      ctx.moveTo(ax + 8, y - 5.6);
+      ctx.lineTo(ax + 11, y - 3);
+      ctx.lineTo(ax + 8, y - 0.4);
+      ctx.stroke();
+      ctx.restore();
+      this.text(ctx, { s: r, x: ax + 17, y, face: "m", size: 8.5, col: colr, a: air, p, fx: "type", id: "mt-r" });
+    });
+  }
+
+  /** Draw `fn` once, and again as two colour-split ghosts while a cut is tearing the picture. */
+  private split(ctx: Ctx, cut: number, fn: () => void): void {
+    this.tint = null;
+    fn();
+    if (cut > 0.12) {
+      const sh = cut * 5;
+      ctx.globalCompositeOperation = this.look.light ? "multiply" : "lighter";
+      this.tint = { col: PAL.fog, mul: 0.5 * cut };
+      ctx.save();
+      ctx.translate(-sh, 0);
+      fn();
+      ctx.restore();
+      this.tint = { col: PAL.rose, mul: 0.55 * cut };
+      ctx.save();
+      ctx.translate(sh, 0);
+      fn();
+      ctx.restore();
+      this.tint = null;
+      ctx.globalCompositeOperation = "source-over";
+    }
+  }
+
+  /**
+   * HYPERGAMES. Frames nested inside frames, one more every half beat, every one around the same centre, so the dot in
+   * the middle is the centre of all of them. Each beat one frame is lit. Move your finger across the picture and the
+   * frames twist after it, each a little more than the one outside, like a spiral staircase. Press and the nest rings.
+   */
+  private drawHyper(ctx: Ctx, b: number, fx: Fx, cut: number): void {
+    const a0 = STORY.hyper;
+    const a1 = STORY.levels[0];
+    if (b < a0 - 0.02 || b >= a1 + 0.3) return;
+    const air = onAir(b, a0 - 0.05, a1 + 0.3, 0.3, 31);
+    if (air <= 0) return;
+    const { stage } = this.L;
+    const R = stage.r;
+    const ink = this.look.ink;
+    const bone = rgba(ink, 1);
+    const rose = hex(PAL.rose2, 1);
+    const ice = hex(PAL.fog, 1);
+    const lw = 1 / this.L.dpr;
+    const lb = b - a0;
+    const n = 8;
+    const H0 = R * 1.12;
+    const cur = Math.floor(lb) % n;
+    const twist = fx.ptr * clamp((fx.px - stage.cx) / stage.s, -1, 1) * 0.55;
+    const kick = kickEnv(b);
+    ctx.save();
+    ctx.translate(stage.cx, stage.cy);
+    ctx.globalAlpha = air;
+    this.split(ctx, cut, () => {
+      // the ring the frames live in, drawn in as the chapter opens
+      ctx.globalAlpha = 0.3 * air * (this.tint ? this.tint.mul : 1);
+      ctx.strokeStyle = this.tint ? this.tint.col : bone;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 0.98, -Math.PI / 2, -Math.PI / 2 + TAU * ease.o5(seg(lb, 0, 1.6)));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      this.dot(ctx, 0, -R * 0.98, 2, bone, 0.9 * seg(lb, 0.2, 0.6) * air);
+      this.dot(ctx, 0, R * 0.98, 2, bone, 0.9 * seg(lb, 0.2, 0.6) * air);
+      for (let k = 0; k < n; k++) {
+        const u = ease.o5(seg(lb, 0.3 + k * 0.5, 0.9));
+        if (u <= 0) continue;
+        const h = H0 * Math.pow(0.76, k) * u * (1 + 0.04 * kick * (1 - k / n));
+        const rot = Math.sin(b * 0.5 + k) * 0.035 + twist * k * 0.16;
+        const lit = k === cur;
+        const a = (k === 0 ? 0.95 : 0.85 - k * 0.07) * air;
+        this.poly(ctx, h, rot, 0, 0, lit ? rose : k % 2 ? ice : bone, a, lw * (k === 0 ? 1.5 : 1.1) * (1 + fx.hold * 0.9 * (1 - k / n)), 0.03);
+        if (lit) {
+          for (let v = 0; v < 3; v++) {
+            const [vx, vy] = this.vertex(h, rot, 0, 0, v);
+            this.line(ctx, 0, 0, vx, vy, rose, 0.28 * air, true);
+            this.dot(ctx, vx, vy, 2, rose, air, 6);
+          }
+        }
+      }
+      this.dot(ctx, 0, 0, 1.8 + 1.4 * kick, rose, clamp(lb - 1.2) * air, 9);
+    });
+    // a pressed finger sends a ring out through the nest
+    if (fx.hold > 0.05) {
+      ctx.globalAlpha = 0.4 * fx.hold * air;
+      ctx.strokeStyle = rose;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * (0.2 + 0.8 * ((b * 0.9) % 1)), 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  /**
+   * METAGAMES. A game whose cells are themselves games: a grid inside a grid inside a grid. Cells light on the beat, each
+   * one a rule the other player could answer with. Put a finger on a cell and it names its reply, the cell across the
+   * board, joined to it by a dotted line: if you play there, I play there.
+   */
+  private drawMeta(ctx: Ctx, b: number, fx: Fx, cut: number): void {
+    const a0 = STORY.meta;
+    const a1 = STORY.synth;
+    if (b < a0 - 0.02 || b >= a1 + 0.3) return;
+    const air = onAir(b, a0 - 0.05, a1 + 0.3, 0.3, 41);
+    if (air <= 0) return;
+    const { stage } = this.L;
+    const ink = this.look.ink;
+    const bone = rgba(ink, 1);
+    const rose = hex(PAL.rose2, 1);
+    const S = stage.s * 0.8;
+    const x0 = stage.cx - S / 2;
+    const y0 = stage.cy - S / 2 - 6;
+    const cs = S / 8;
+    const lb = b - a0;
+    this.split(ctx, cut, () => {
+      const rec = (x: number, y: number, sz: number, d: number, id: number): void => {
+        const u = ease.o5(seg(lb, d * 0.9 + (id % 4) * 0.06, 0.8));
+        if (u <= 0) return;
+        const h = sz / 2;
+        const a = (0.55 - d * 0.12) * u * air;
+        this.line(ctx, x + h, y + (sz * (1 - u)) / 2, x + h, y + sz - (sz * (1 - u)) / 2, bone, a);
+        this.line(ctx, x + (sz * (1 - u)) / 2, y + h, x + sz - (sz * (1 - u)) / 2, y + h, bone, a);
+        if (d < 2) for (let q = 0; q < 4; q++) rec(x + (q % 2) * h, y + Math.floor(q / 2) * h, h, d + 1, id * 4 + q + 1);
+      };
+      rec(x0, y0, S, 0, 1);
+      // corner brackets
+      const e = seg(lb, 0, 1) * air;
+      for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x0 + S, y0, -1, 1], [x0, y0 + S, 1, -1], [x0 + S, y0 + S, -1, -1]] as const) {
+        this.line(ctx, cx, cy, cx + sx * 12, cy, bone, 0.7 * e);
+        this.line(ctx, cx, cy, cx, cy + sy * 12, bone, 0.7 * e);
+      }
+    });
+    if (!this.tint) {
+      // rules lit on the beat: the reply a player could commit to
+      const bt = Math.floor(lb);
+      if (lb > 2.5) {
+        for (let k = 0; k < 6; k++) {
+          const id = bt * 7 + k * 13;
+          const gx = Math.floor(hash(id) * 8);
+          const gy = Math.floor(hash(id + 3) * 8);
+          ctx.globalAlpha = (k === 0 ? 0.3 : 0.12) * (1 - k * 0.1) * (0.5 + 0.5 * (1 - (lb % 1))) * air;
+          ctx.fillStyle = k === 0 ? rose : bone;
+          ctx.fillRect(x0 + gx * cs + 1, y0 + gy * cs + 1, cs - 2, cs - 2);
+        }
+        ctx.globalAlpha = 1;
+      }
+      // the touched cell and its reply
+      if (fx.ptr > 0.3) {
+        const gx = Math.floor((fx.px - x0) / cs);
+        const gy = Math.floor((fx.py - y0) / cs);
+        if (gx >= 0 && gx < 8 && gy >= 0 && gy < 8) {
+          const rx = 7 - gx;
+          const ry = 7 - gy;
+          ctx.globalAlpha = 0.4 * fx.ptr * air;
+          ctx.fillStyle = rose;
+          ctx.fillRect(x0 + gx * cs + 1, y0 + gy * cs + 1, cs - 2, cs - 2);
+          ctx.globalAlpha = 0.9 * fx.ptr * air;
+          ctx.strokeStyle = rose;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x0 + rx * cs + 1.5, y0 + ry * cs + 1.5, cs - 3, cs - 3);
+          ctx.globalAlpha = 1;
+          this.line(ctx, x0 + (gx + 0.5) * cs, y0 + (gy + 0.5) * cs, x0 + (rx + 0.5) * cs, y0 + (ry + 0.5) * cs, rose, 0.6 * fx.ptr * air, true);
+        }
+      }
+      ctx.save();
+      ctx.font = FACE.m(7);
+      ctx.textAlign = "center";
+      ctx.fillStyle = rose;
+      ctx.globalAlpha = seg(lb, 3, 0.6) * air;
+      ctx.fillText("A GAME ABOUT THE GAME", stage.cx, y0 + S + 14);
+      ctx.restore();
+    }
+  }
+
+  /**
+   * SYNTHETIC THEORIES. Six theories orbit, one lit on every beat. Touch near one and it tells you its name and leans
+   * toward you. Then they converge on one point (the light at the centre), and the mark is built out of it.
+   */
+  private drawFusion(ctx: Ctx, b: number, fx: Fx, cut: number): void {
+    const a0 = STORY.synth;
+    const B = STORY.build;
+    const { stage } = this.L;
+    // the point they land on: a bloom of rose light, around the moment the mark starts to build
+    if (b >= B - 0.8 && b < B + 2.4) {
+      const f = Math.exp(-Math.max(0, b - B) * 4.5) * seg(b, B - 0.8, 0.8);
       if (f > 0.01) {
         const g = ctx.createRadialGradient(stage.cx, stage.cy, 0, stage.cx, stage.cy, stage.r * 0.7);
         g.addColorStop(0, hex(PAL.rose2, 0.55 * f));
@@ -777,6 +1045,93 @@ export class HeroScene {
         ctx.fillRect(stage.cx - stage.r, stage.cy - stage.r, stage.r * 2, stage.r * 2);
       }
     }
+    if (b < a0 - 0.02 || b >= B + 0.9) return;
+    const air = onAir(b, a0 - 0.05, B + 0.9, 0.3, 51) * (1 - ease.o3(seg(b, B, 0.9)));
+    if (air <= 0) return;
+    const R = stage.r;
+    const ink = this.look.ink;
+    const bone = rgba(ink, 1);
+    const rose = hex(PAL.rose2, 1);
+    const lw = 1 / this.L.dpr;
+    const lb = b - a0;
+    const conv = ease.io3(seg(b, B - 2.5, 2.5));
+    const names = ["level-k", "bayesian", "chicken", "dictator", "hypergame", "signaling"];
+    const lit = b < B - 2.5 ? Math.floor(Math.max(0, lb - 0.2)) % 6 : -1;
+    const lx = fx.px - stage.cx;
+    const ly = fx.py - stage.cy;
+    ctx.save();
+    ctx.translate(stage.cx, stage.cy);
+    ctx.globalAlpha = air;
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 0.9);
+    glow.addColorStop(0, hex(PAL.rose, (0.1 + 0.2 * conv) * air));
+    glow.addColorStop(1, hex(PAL.rose, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(-R, -R, R * 2, R * 2);
+    let near = -1;
+    let nd = 30;
+    const pos: [number, number][] = [];
+    for (let k = 0; k < 6; k++) {
+      const a = -Math.PI / 2 + (k * Math.PI) / 3 + b * BEAT * 0.08 * (1 - conv);
+      const r = R * 0.84 * (1 - conv * 0.8);
+      let x = Math.cos(a) * r;
+      let y = Math.sin(a) * r;
+      x += (lx - x) * 0.07 * fx.ptr * (1 - conv);
+      y += (ly - y) * 0.07 * fx.ptr * (1 - conv);
+      pos.push([x, y]);
+      if (fx.ptr > 0.3 && conv < 0.5) {
+        const d = Math.hypot(lx - x, ly - y);
+        if (d < nd) {
+          nd = d;
+          near = k;
+        }
+      }
+    }
+    this.split(ctx, cut, () => {
+      ctx.globalAlpha = 0.16 * air * (this.tint ? this.tint.mul : 1);
+      ctx.strokeStyle = this.tint ? this.tint.col : bone;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 0.98, 0, TAU);
+      ctx.moveTo(R * 0.55, 0);
+      ctx.arc(0, 0, R * 0.55, 0, TAU);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      for (let k = 0; k < 6; k++) {
+        const u = ease.o5(seg(lb, k * 0.5 + 0.2, 0.7));
+        if (u <= 0) continue;
+        const [x, y] = pos[k]!;
+        const on = k === lit || k === near;
+        this.line(ctx, 0, 0, x * u, y * u, on ? rose : bone, (on ? 0.9 : 0.3) * air);
+        if (u > 0.6) {
+          this.dot(ctx, x, y, on ? 5 : 3.4, on ? rose : bone, 0.95 * air, on ? 9 : 0);
+          if (k === lit) {
+            const f = (lb - 0.2) % 1;
+            ctx.globalAlpha = 0.5 * (1 - f) * air * (this.tint ? this.tint.mul : 1);
+            ctx.strokeStyle = this.tint ? this.tint.col : rose;
+            ctx.beginPath();
+            ctx.arc(x, y, 9 + 26 * f, 0, TAU);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+      // the synthesis taking shape in the middle
+      const sc = lerp(0.6, 1, conv);
+      this.poly(ctx, R * 0.46 * sc * (1 + 0.06 * kickEnv(b)), 0, 0, 0, rose, (0.35 + 0.65 * conv) * air, lw * 1.4, 0.05);
+      this.poly(ctx, R * 0.28 * sc, 0, 0, 0, bone, conv * air, lw, 0);
+    });
+    // the name of the theory under your finger
+    if (near >= 0 && !this.tint) {
+      const [x, y] = pos[near]!;
+      ctx.font = FACE.m(8);
+      ctx.fillStyle = rose;
+      ctx.globalAlpha = air * fx.ptr;
+      ctx.textAlign = x >= 0 ? "left" : "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(names[near]!, x + (x >= 0 ? 9 : -9), y);
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
   }
 
   /* ------------------------------------------------------------------ frame */
@@ -794,9 +1149,14 @@ export class HeroScene {
     ctx.clearRect(0, 0, w, h);
     this.hud(ctx, b, b < STORY.loopTo ? seg(b, 2, 1.5) : 1);
     this.titleBlock(ctx, b, cut);
+    this.hyperBlock(ctx, b, cut);
     this.levelsBlock(ctx, b, cut);
+    this.metaBlock(ctx, b, cut);
     this.synthBlock(ctx, b, cut);
+    this.drawHyper(ctx, b, fx, cut);
     this.drawLevels(ctx, b, fx, cut);
+    this.drawMeta(ctx, b, fx, cut);
+    this.drawFusion(ctx, b, fx, cut);
     this.drawMark(ctx, b, fx, cut, kick);
     ctx.restore();
   }
