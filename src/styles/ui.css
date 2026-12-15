@@ -254,3 +254,11 @@
 /* -------------------------------------------- segmented controls: room to press and room to read */
 .seg button, .seg-tight button { min-height: var(--btn-h); padding: 0 var(--sp-5); }
 .set-row .seg button { padding: 0 var(--sp-4); }
+
+/* =========================================================== update 6 */
+
+/* "More" / "Less": the clamp exists only while the text is collapsed. (The old rule clamped it always, so opening
+   changed the label but never the text.) */
+.clamp-body { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.clamp.is-clamped .clamp-body { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp .more { display: inline-flex; align-items: center; margin-top: var(--sp-1); }
